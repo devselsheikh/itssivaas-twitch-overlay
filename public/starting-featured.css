@@ -1,0 +1,97 @@
+/* ARABWEST STARTING SOON — tilted-frame chapter cards
+   Reference: Yashhh710/gta-6 tilted loading stage + opposite-direction character parallax.
+   Translated to the Arabwest identity; no reference artwork or source is copied. */
+
+:root{--tilt-paper:#f2efe8;--tilt-gold:#ffbd69;--tilt-red:#ff4567;--tilt-cyan:#64e4e6;--tilt-ink:#030405}
+
+/* Stage + chapter geometry */
+.stage{background:#030405!important}
+.scene{background:#030405;overflow:hidden}
+
+/* The frame holds the artwork and tilts differently for every chapter. */
+.scene-frame{
+  position:absolute;z-index:1;left:5%;top:5%;width:90%;height:90%;
+  overflow:hidden;background:#000;
+  transform:rotateZ(var(--angle,-2.5deg)) scale(.95);
+  box-shadow:0 0 120px rgba(0,0,0,.9);
+  border:1px solid rgba(255,255,255,.06);
+}
+.scene.active .scene-frame,.scene.outgoing .scene-frame{will-change:transform}
+.scene-frame .scene-art{
+  position:absolute;inset:0;
+  background-position:var(--position,center)!important;
+  filter:saturate(.82) contrast(1.16) brightness(.7)!important;
+  transform-origin:50% 50%;animation:none!important;
+}
+/* Artwork travels right-to-left across the chapter. */
+.scene.active .scene-frame .scene-art{animation:tiltPan var(--chapter-duration,14.8s) linear both!important}
+@keyframes tiltPan{from{transform:scale(1.1) translate3d(2%,0,0)}to{transform:scale(1.1) translate3d(-5%,0,0)}}
+
+/* Foreground cutout travels the opposite way, outside the frame, for depth. */
+.character{
+  position:absolute;z-index:2;
+  left:var(--char-left,62%);bottom:var(--char-bottom,-5vh);
+  height:var(--char-height,94vh);width:auto;max-width:none;
+  opacity:0;
+  transform:translateX(-54%) scale(var(--char-scale,1));
+  filter:drop-shadow(0 26px 34px rgba(0,0,0,.72)) drop-shadow(0 0 18px rgba(255,189,105,.08));
+  pointer-events:none;
+}
+.scene.active .character,.scene.character-exit .character{will-change:transform,opacity}
+.scene.active .character{animation:charTravel var(--chapter-duration,14.8s) linear both,charReveal 1.25s cubic-bezier(.23,1,.32,1) both}
+.scene.character-exit .character{animation:charExit .32s cubic-bezier(.4,0,1,1) both!important}
+@keyframes charTravel{
+  from{transform:translateX(-54%) scale(var(--char-scale,1))}
+  to{transform:translateX(-48%) scale(var(--char-scale,1))}
+}
+@keyframes charReveal{0%{opacity:0}22%{opacity:1}86%{opacity:1}100%{opacity:.9}}
+@keyframes charExit{
+  from{opacity:.9;transform:translateX(-48%) scale(var(--char-scale,1))}
+  to{opacity:0;transform:translateX(-44%) scale(calc(var(--char-scale,1) * .98))}
+}
+
+/* Frame optics */
+.vignette{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at center,transparent 42%,rgba(0,0,0,.78) 100%)}
+.scanlines{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:.26;background:linear-gradient(rgba(18,16,16,0) 50%,rgba(0,0,0,.16) 50%),linear-gradient(90deg,rgba(255,0,0,.02),rgba(0,255,0,.01),rgba(0,0,255,.02));background-size:100% 2px,3px 100%}
+.scene-frame::after{content:'';position:absolute;inset:0;z-index:4;pointer-events:none;background:linear-gradient(90deg,rgba(3,4,7,.34),transparent 34%,transparent 68%,rgba(3,4,7,.28)),linear-gradient(0deg,rgba(3,4,7,.42),transparent 38%)}
+
+/* Grade + grain sit above the composition */
+.shade{z-index:3;background:linear-gradient(90deg,rgba(3,4,7,.86) 0,rgba(3,4,7,.42) 30%,transparent 64%),linear-gradient(0deg,rgba(3,4,7,.72),transparent 46%)!important}
+.grain{z-index:9;opacity:.075!important;background-size:5px 5px!important}
+.police-glow{z-index:4;opacity:.07!important;animation-duration:12s!important}
+.light-leak{z-index:5;opacity:.5}
+
+/* Broadcast text stays minimal and readable. */
+.surface-depth,.depth-compass,.counter,.clock,.status,.mission-card,.rail,.frame{display:none!important}
+.brand{left:5.2%!important;top:auto!important;bottom:11.5%!important;width:min(920px,62vw)!important;z-index:9}
+.eyebrow{font:700 12px/1 monospace!important;letter-spacing:.34em!important;color:var(--tilt-gold)!important}
+.brand h1{max-width:920px;margin:15px 0 0!important;font:clamp(74px,7.5vw,145px)/.78 Shoulders,Impact,sans-serif!important;letter-spacing:-.015em!important;color:var(--tilt-paper);text-shadow:5px 5px 0 rgba(119,23,42,.82)!important}
+.chapter{display:grid!important;gap:6px;width:min(670px,55vw)!important;margin-top:27px!important;padding:13px 0 0!important;border-top:1px solid rgba(255,189,105,.62)!important}
+.chapter strong{color:#fff!important;font:700 12px/1 monospace;letter-spacing:.24em}
+.chapter span{display:block!important;color:rgba(242,239,232,.64);font:10px/1.4 monospace;letter-spacing:.18em}
+.chapter br{display:none!important}
+.brand.enter .eyebrow{animation:tiltRise .55s both!important}
+.brand.enter h1{animation:tiltTitle .78s .08s both!important}
+.brand.enter .chapter{animation:tiltRise .55s .28s both!important}
+@keyframes tiltRise{from{opacity:0;transform:translate3d(0,18px,0)}to{opacity:1;transform:none}}
+@keyframes tiltTitle{from{opacity:0;clip-path:inset(0 100% 0 0);transform:translate3d(-25px,0,0)}to{opacity:1;clip-path:inset(0);transform:none}}
+.brand.exiting{opacity:0;transform:translate3d(-12px,0,0);transition:opacity 160ms cubic-bezier(.23,1,.32,1),transform 160ms cubic-bezier(.23,1,.32,1)}
+
+.live-soon{position:absolute;z-index:10;left:5.2%;bottom:4.6%;display:flex;align-items:center;gap:10px;color:rgba(242,239,232,.76);font:9px monospace;letter-spacing:.2em}
+.live-soon i{width:7px;height:7px;border-radius:50%;background:#d72f48;box-shadow:0 0 12px rgba(215,47,72,.75);animation:livePulse 1.4s ease-in-out infinite}
+@keyframes livePulse{50%{opacity:.32;transform:scale(.75)}}
+
+/* Burn stays behind the title so the broadcast label never blinks out. */
+.burn-canvas{z-index:6}
+.post-burn{z-index:7}
+.scene-props{z-index:7!important}
+.featured-seal{z-index:8;opacity:0;transition:opacity .45s ease,transform .45s ease}
+.stage[data-chapter="featured"] .featured-seal,.stage[data-chapter="finale"] .featured-seal{opacity:.92;transform:none}
+
+body.performance-mode .police-glow,body.performance-mode .light-leak,.performance-mode .grain,body.performance-mode .dust{display:none!important}
+body.performance-mode .stage::after{animation:none!important;opacity:.2}
+body.performance-mode .scene-prop{animation:none!important;opacity:.42!important}
+@media(prefers-reduced-motion:reduce){
+  .scene.active .scene-frame .scene-art,.scene.active .character,.police-glow,.live-soon i{animation:none!important}
+  .character{opacity:.72!important}
+}

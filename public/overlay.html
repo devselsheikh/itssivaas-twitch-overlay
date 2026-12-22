@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+  <title>Arabwest Live Overlay</title>
+</head>
+<body class="overlay-page">
+  <div class="grain"></div>
+  <header class="command-bar">
+    <div class="brand-lockup">
+      <svg class="crown" viewBox="0 0 64 42" aria-hidden="true"><path d="M5 34 1 8l17 13L32 2l14 19L63 8l-5 26zM7 39h50"/></svg>
+      <div><b>ARABWEST</b><span>DAVIS // PATROL FEED</span></div>
+    </div>
+    <div class="status"><i></i> ON DUTY <span id="clock">00:00</span></div>
+  </header>
+
+  <section class="goals" aria-label="Stream goals">
+    <div class="goal"><div><span>FOLLOWER UNIT</span><b id="followersText">257 / 300</b></div><div class="track"><i id="followersBar"></i></div></div>
+    <div class="goal"><div><span>SUPPORT FUND</span><b id="donationsText">43 / 100</b></div><div class="track"><i id="donationsBar"></i></div></div>
+  </section>
+
+  <div class="dispatch" id="dispatch">
+    <span class="dispatch-code">DISPATCH // PRIORITY</span>
+    <strong id="dispatchTitle">NEW SUPPORTER</strong>
+    <p id="dispatchMessage">Welcome to the patrol.</p>
+  </div>
+
+  <div class="chat" id="chat">
+    <span>RADIO MESSAGE</span>
+    <b id="chatUser">Viewer</b>
+    <p id="chatMessage">Locked in for tonight's patrol.</p>
+  </div>
+
+  <div class="camera-frame">
+    <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+    <div class="cam-label"><span>CAM 01</span><b>ARABWEST</b><i>LIVE</i></div>
+  </div>
+
+  <aside class="server-mark">
+    <svg viewBox="0 0 64 42" aria-hidden="true"><path d="M5 34 1 8l17 13L32 2l14 19L63 8l-5 26z"/></svg>
+    <b>PMA NETWORK</b><span>DAVIS POLICE</span>
+  </aside>
+
+  <div class="emergency" id="emergency"><i></i><b>CODE 3</b><i></i></div>
+  <script src="overlay.js"></script>
+</body>
+</html>

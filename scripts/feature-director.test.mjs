@@ -1,0 +1,21 @@
+import assert from "node:assert/strict";
+import { join } from "node:path";
+import { tmpdir } from "node:os";
+import { rm } from "node:fs/promises";
+import { createFeatureDirector } from "../feature-director.mjs";
+
+const file = join(tmpdir(), `arabwest-feature-${Date.now()}.json`);
+const events = [];
+const director = await createFeatureDirector({ persistPath: file, broadcast: (type,data) => events.push({type,data}), getCoreState: () => ({ shiftScore:{alpha:7,bravo:2,startedAt:Date.now()-3600000},impounds:{count:419},supporters:{a:{},b:{}} }), getHealth: () => ({kick:{chat:true}}) });
+const poll = await director.createPoll({ question:"Arrest?", options:["Yes","No"], durationSeconds:20, kind:"prediction" });
+assert.equal(poll.options.length,2);
+await director.vote({username:"UnitOne",choice:1});
+await director.vote({username:"UnitOne",choice:2});
+assert.equal(director.pollPublic().options[0].votes,0); assert.equal(director.pollPublic().options[1].votes,1);
+await director.closePoll(); assert.equal(director.pollPublic().result,"No");
+await director.addMarker({category:"pursuit",note:"Canal chase"});
+await director.showLocation({district:"Davis",street:"Innocence Boulevard"});
+const report=await director.generateReport(); assert.equal(report.alpha,7); assert.ok(report.outroMode);
+assert.equal(director.profile("UnitOne").points,4); assert.ok(events.some(e=>e.type==="poll-result"));
+await rm(file,{force:true});
+console.log("feature-director tests passed");

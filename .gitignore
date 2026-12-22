@@ -1,0 +1,7 @@
+node_modules/
+private/*.json
+!private/*.example.json
+public/generated/tts/
+*.log
+.chrome-preview-profile/
+.edge-preview-profile/

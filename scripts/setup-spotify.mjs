@@ -1,0 +1,12 @@
+import { mkdir, writeFile } from "node:fs/promises";
+import { join } from "node:path";
+import readline from "node:readline/promises";
+const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
+const clientId = (await rl.question("Spotify application Client ID: ")).trim();
+const clientSecret = (await rl.question("Spotify application Client Secret: ")).trim();
+if (!clientId || !clientSecret) throw new Error("Client ID and Client Secret are required");
+const privateDir = join(process.cwd(), "private");
+await mkdir(privateDir, { recursive: true });
+await writeFile(join(privateDir, "spotify-credentials.json"), JSON.stringify({ clientId, clientSecret, accessToken: "", refreshToken: "", tokenExpiresAt: 0, scope: "" }, null, 2), { mode: 0o600 });
+console.log("Spotify app saved. Start the overlay, open Live Control, then choose Connect Spotify.");
+rl.close();

@@ -1,0 +1,111 @@
+/* Minimal Rockstar gameplay layer: identity, camera, live events. Nothing else competes. */
+:root{--mini-paper:#f3eadb;--mini-muted:#aaa398;--mini-gold:#e2a94f;--mini-red:#df3550;--mini-blue:#438adf;--mini-teal:#62c8be;--mini-ease:cubic-bezier(.23,1,.32,1)}
+body.gameplay-view::after,.gameplay-view .surface-hud,.gameplay-view .telemetry-scan,.gameplay-view .cam-scan,.gameplay-view .cam-signal,.gameplay-view .cam-corner,.gameplay-view .activity-chip{display:none!important}
+
+/* One channel signature. */
+.gameplay-view .bodycam-bar{top:28px!important;left:34px!important;right:34px!important;height:46px!important;min-height:46px!important;background:none!important;border:0!important;box-shadow:none!important;filter:none!important;contain:layout style!important}
+.gameplay-view .street-identity{top:0!important;left:0!important;height:35px!important;gap:9px!important;padding:7px 16px 0 0!important;border-top:1px solid rgba(243,234,219,.35)!important;background:linear-gradient(90deg,rgba(6,8,9,.5),transparent)!important}
+.gameplay-view .street-identity::before{width:48px!important;height:2px!important;box-shadow:none!important}.gameplay-view .street-identity>b{font-size:27px!important;letter-spacing:.045em!important}.gameplay-view .street-identity>i{display:none!important}.gameplay-view .street-identity>small{padding-left:10px!important;font-size:7px!important;border-left-color:rgba(255,255,255,.16)!important}
+
+/* One clock and one recording state, with no panel. */
+.gameplay-view .street-times{top:0!important;right:250px!important;display:block!important;height:32px!important;padding:7px 12px 0 24px!important;border-top:1px solid rgba(243,234,219,.25)!important;background:linear-gradient(90deg,transparent,rgba(6,8,9,.28))!important}.gameplay-view .street-times span:first-child{display:none!important}.gameplay-view .street-times span{min-width:110px!important}.gameplay-view .street-times small{display:inline!important;margin-right:7px!important;font-size:6px!important}.gameplay-view .street-times b{display:inline!important;margin:0!important;font-size:18px!important}
+.gameplay-view .axon-readout{top:0!important;right:0!important;width:228px!important;height:36px!important;padding:6px 42px 4px 14px!important;display:grid!important;grid-template-columns:1fr!important;grid-template-rows:12px 13px!important;gap:0!important;background:linear-gradient(90deg,transparent,rgba(6,8,9,.48))!important;border:0!important;border-top:1px solid rgba(243,234,219,.25)!important;border-right:2px solid rgba(98,200,190,.7)!important;box-shadow:none!important;clip-path:none!important}.gameplay-view .axon-date{display:none!important}.gameplay-view .axon-device{grid-column:1!important;grid-row:1!important;margin:0!important;font-size:7px!important;line-height:12px!important}.gameplay-view .axon-record{position:static!important;grid-column:1!important;grid-row:2!important;font-size:6px!important;line-height:13px!important}.gameplay-view .axon-mark{top:4px!important;right:6px!important;width:29px!important;height:29px!important;opacity:.9!important}.gameplay-view .axon-readout::after{display:none!important}
+
+/* Heat is absent at idle. */
+.gameplay-view .patrol-heat{top:75px!important;left:34px!important;width:215px!important;min-height:26px!important;padding:3px 8px!important;opacity:0!important;transform:translate3d(0,-5px,0)!important;background:linear-gradient(90deg,rgba(6,8,9,.72),transparent)!important;border:0!important;border-left:2px solid var(--mini-gold)!important;box-shadow:none!important;clip-path:none!important;transition:opacity 180ms var(--mini-ease),transform 220ms var(--mini-ease)!important}.gameplay-view .patrol-heat:not([data-level="0"]){opacity:1!important;transform:none!important}.gameplay-view .patrol-heat small,.gameplay-view .patrol-heat b{font-size:7px!important}.gameplay-view .heat-stars{font-size:12px!important}
+
+/* Quiet data rail aligned to the camera. */
+.gameplay-view .shift-score{left:34px!important;bottom:362px!important;width:536px!important;height:32px!important;min-height:32px!important;display:grid!important;grid-template-columns:44px 44px 58px 64px minmax(0,1fr)!important;grid-template-rows:1fr!important;align-items:center!important;padding:3px 7px!important;overflow:hidden!important;background:linear-gradient(90deg,rgba(6,8,9,.76),rgba(6,8,9,.28) 78%,transparent)!important;border:0!important;border-top:1px solid rgba(243,234,219,.25)!important;border-bottom:1px solid rgba(226,169,79,.3)!important;box-shadow:none!important;clip-path:none!important;filter:none!important;contain:layout paint style!important}.gameplay-view .shift-score header{display:none!important}.gameplay-view .shift-score>*{grid-row:1!important;grid-column:auto!important;align-self:center!important}.gameplay-view .shift-stat{width:auto!important;min-height:25px!important;display:grid!important;grid-template-columns:20px 1fr!important;gap:4px!important;margin:0!important;padding:0!important;border:0!important}.gameplay-view .shift-stat>i{width:20px!important;height:20px!important;font-size:12px!important;clip-path:none!important}.gameplay-view .shift-stat>i svg{width:12px!important;height:12px!important}.gameplay-view .shift-stat span{display:block!important}.gameplay-view .shift-stat small{display:none!important}.gameplay-view .shift-stat b{font-size:16px!important;line-height:20px!important}.gameplay-view .impound-economy{margin:0!important;padding:0 0 0 10px!important;border:0!important;border-left:1px solid rgba(243,234,219,.12)!important;display:flex!important;align-items:baseline!important;gap:8px!important}.gameplay-view .impound-economy small{font-size:6px!important}.gameplay-view .impound-economy b{font-size:17px!important}
+
+/* Camera: edges, state, one-line recap. */
+.gameplay-view .facecam{left:34px!important;bottom:34px!important;width:536px!important;height:318px!important;background:transparent!important;border:0!important;border-top:1px solid rgba(243,234,219,.28)!important;border-bottom:1px solid rgba(226,169,79,.28)!important;box-shadow:none!important;filter:none!important;contain:layout style!important}.gameplay-view .facecam::before{inset:0 0 44px!important;border:0!important;border-left:1px solid rgba(223,53,80,.72)!important;border-right:1px solid rgba(67,138,223,.72)!important}.gameplay-view .facecam::after{display:none!important}.gameplay-view .cam-lightbar{height:17px!important;background:linear-gradient(90deg,rgba(6,8,9,.45),transparent 72%)!important;border-bottom:0!important}.gameplay-view .cam-lightbar span{line-height:17px!important;font-size:6px!important;opacity:.72!important}.gameplay-view .cam-emergency{bottom:44px!important;left:0!important;right:0!important;width:auto!important;height:2px!important;gap:0!important;transform:none!important;overflow:hidden!important}.gameplay-view .cam-emergency>span,.gameplay-view .cam-emergency i{height:2px!important}.gameplay-view .cam-emergency>span{animation:none!important;opacity:.14!important;transform:none!important}body[data-patrol-state="priority"] .cam-emergency-red,body.recent-call-live .cam-emergency-red{animation:miniRed 2.8s steps(1,end) infinite!important}body[data-patrol-state="priority"] .cam-emergency-blue,body.recent-call-live .cam-emergency-blue{animation:miniBlue 2.8s steps(1,end) infinite!important}
+.gameplay-view .support-rotation{inset:auto 0 0!important;height:44px!important;display:grid!important;grid-template-columns:92px minmax(0,1fr)!important;gap:10px!important;padding:5px 9px 5px 0!important;background:linear-gradient(90deg,rgba(6,8,9,.9),rgba(6,8,9,.58) 78%,transparent)!important;border:0!important;border-top:1px solid rgba(226,169,79,.34)!important;contain:layout paint style!important}.gameplay-view .support-rotation::before,.gameplay-view .support-rotation::after,.gameplay-view .support-light{animation:none!important;opacity:.03!important}.gameplay-view .support-class{display:grid!important;align-content:center!important;padding:4px 8px 3px 10px!important;background:transparent!important;border:0!important;border-right:1px solid rgba(226,169,79,.26)!important}.gameplay-view .support-class::after,.gameplay-view .support-class small,.gameplay-view .support-class em{display:none!important}.gameplay-view .support-class b{font-size:15px!important}.gameplay-view .support-copy{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:2px!important;overflow:hidden!important}.gameplay-view .support-copy small{display:none!important}.gameplay-view .support-copy strong,.gameplay-view .support-copy strong[data-length="long"],.gameplay-view .support-copy strong[data-length="very-long"]{font-size:19px!important;line-height:20px!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}.gameplay-view .support-copy em{font-size:7px!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}.gameplay-view .support-rotation>time{display:none!important}
+
+/* Only the two newest radio calls stay visible. */
+.gameplay-view .game-chat{right:34px!important;bottom:34px!important;width:405px!important;filter:none!important}.gameplay-view .radio-stack{gap:5px!important}.gameplay-view .radio-message:nth-last-child(n+3){display:none!important}.gameplay-view .radio-message,.gameplay-view .radio-message:nth-last-child(2),.gameplay-view .radio-message:nth-last-child(3){min-width:205px!important;max-width:395px!important;padding:7px 11px 8px 13px!important;background:linear-gradient(100deg,rgba(6,8,9,.85),rgba(14,17,18,.62))!important;border:0!important;border-right:2px solid var(--sender,var(--mini-gold))!important;border-bottom:1px solid rgba(243,234,219,.1)!important;box-shadow:none!important;transition:transform 200ms var(--mini-ease),opacity 150ms var(--mini-ease)!important;contain:layout paint style!important}.gameplay-view .radio-meta{margin-bottom:4px!important}.gameplay-view .radio-rank{padding:2px 4px!important;font-size:6px!important}.gameplay-view .radio-message .radio-meta b{font-size:12px!important}.gameplay-view .radio-message>span{max-width:370px!important;font-size:14px!important;line-height:1.25!important}
+
+/* Hidden systems own no animation work. */
+.gameplay-view [aria-hidden="true"] .community-siren i,.gameplay-view [aria-hidden="true"] .now-bars i,.gameplay-view [aria-hidden="true"] .now-scan,.gameplay-view .reward-fx:not(.play) *,.gameplay-view .break-card:not(.show) *{animation:none!important}
+@keyframes miniRed{0%,10%,28%,38%,58%,68%{opacity:1}5%,15%,33%,43%,63%,73%,100%{opacity:.12}}@keyframes miniBlue{15%,25%,43%,53%,73%,83%{opacity:1}20%,30%,48%,58%,78%,88%,100%{opacity:.12}}
+@media(prefers-reduced-motion:reduce){.gameplay-view .cam-emergency>span{animation:none!important}.gameplay-view .patrol-heat{transform:none!important}}
+
+/* Readability pass: fewer elements, broadcast-scale type. */
+.gameplay-view .street-identity>small{font-size:9px!important;letter-spacing:.11em!important}
+.gameplay-view .street-times small{font-size:8px!important;letter-spacing:.11em!important}
+.gameplay-view .street-times b{font-size:22px!important}
+.gameplay-view .axon-readout{width:250px!important;height:40px!important;padding:6px 46px 4px 15px!important;grid-template-rows:14px 15px!important}
+.gameplay-view .axon-device{font-size:9px!important;line-height:14px!important;letter-spacing:.07em!important}
+.gameplay-view .axon-record{font-size:8px!important;line-height:15px!important}
+.gameplay-view .axon-mark{width:33px!important;height:33px!important}
+
+.gameplay-view .shift-score{height:42px!important;min-height:42px!important;grid-template-columns:62px 62px 84px 88px minmax(0,1fr)!important;padding:4px 8px!important;background:linear-gradient(90deg,rgba(6,8,9,.82),rgba(6,8,9,.38) 78%,transparent)!important}
+.gameplay-view .shift-stat{min-height:32px!important;grid-template-columns:25px 1fr!important;gap:6px!important}
+.gameplay-view .shift-stat>i{width:25px!important;height:25px!important;font-size:15px!important}
+.gameplay-view .shift-stat>i svg{width:15px!important;height:15px!important}
+.gameplay-view .shift-stat span{display:grid!important;align-content:center!important;gap:2px!important}
+.gameplay-view .shift-stat small{display:block!important;font-size:7px!important;line-height:7px!important;letter-spacing:.03em!important}
+.gameplay-view .shift-stat b{font-size:19px!important;line-height:18px!important}
+.gameplay-view .impound-economy{padding-left:12px!important;display:grid!important;align-content:center!important;gap:3px!important}
+.gameplay-view .impound-economy small{font-size:8px!important;letter-spacing:.06em!important}
+.gameplay-view .impound-economy b{font-size:22px!important}
+
+.gameplay-view .facecam::before{inset:0 0 50px!important}
+.gameplay-view .cam-lightbar{height:21px!important}
+.gameplay-view .cam-lightbar span{line-height:21px!important;font-size:8px!important;letter-spacing:.11em!important;opacity:.82!important}
+.gameplay-view .cam-emergency{bottom:50px!important}
+.gameplay-view .support-rotation{height:50px!important;grid-template-columns:112px minmax(0,1fr)!important;gap:12px!important;padding:6px 10px 6px 0!important}
+.gameplay-view .support-class b{font-size:18px!important}
+.gameplay-view .support-copy{gap:3px!important}
+.gameplay-view .support-copy strong,.gameplay-view .support-copy strong[data-length="long"]{font-size:24px!important;line-height:23px!important}
+.gameplay-view .support-copy strong[data-length="very-long"]{font-size:19px!important;line-height:23px!important}
+.gameplay-view .support-copy em{font-size:9px!important}
+.gameplay-view .radio-message .radio-meta b{font-size:14px!important}
+.gameplay-view .radio-rank{font-size:8px!important}
+.gameplay-view .radio-message>span{font-size:16px!important;line-height:1.3!important}
+
+/* DPD radio lower-third: transient music information, not another dashboard. */
+.gameplay-view .now-playing{
+  left:594px!important;bottom:34px!important;width:430px!important;height:76px!important;
+  display:grid!important;grid-template-columns:58px minmax(0,1fr) 44px!important;align-items:center!important;gap:12px!important;
+  padding:8px 12px 8px 8px!important;overflow:hidden!important;
+  color:var(--mini-paper)!important;background:linear-gradient(96deg,rgba(6,8,9,.93),rgba(6,8,9,.68) 76%,rgba(6,8,9,.18))!important;
+  border:0!important;border-left:2px solid var(--mini-gold)!important;border-top:1px solid rgba(243,234,219,.16)!important;
+  box-shadow:none!important;clip-path:none!important;opacity:0!important;
+  transform:translate3d(0,12px,0) scale(.985)!important;transform-origin:0 100%!important;
+  transition:opacity 150ms ease-out,transform 240ms var(--mini-ease)!important;contain:layout paint style!important
+}
+.gameplay-view .now-playing.show{opacity:1!important;transform:translate3d(0,0,0) scale(1)!important}
+.gameplay-view .now-playing::before{content:"DPD RADIO // NOW PLAYING"!important;position:absolute!important;left:78px!important;top:10px!important;color:var(--mini-teal)!important;font:700 8px/1 Consolas,monospace!important;letter-spacing:.14em!important}
+.gameplay-view .now-playing::after{content:"LIVE AUDIO"!important;position:absolute!important;right:12px!important;top:11px!important;color:rgba(243,234,219,.52)!important;font:700 7px/1 Consolas,monospace!important;letter-spacing:.1em!important}
+.gameplay-view .now-cover{width:58px!important;height:58px!important;overflow:hidden!important;border:0!important;border-right:1px solid rgba(226,169,79,.55)!important;background:rgba(255,255,255,.04)!important}
+.gameplay-view .now-cover img{width:100%!important;height:100%!important;object-fit:cover!important;filter:saturate(.82) contrast(1.08)!important}
+.gameplay-view .now-copy{align-self:end!important;min-width:0!important;padding:0 0 4px!important}
+.gameplay-view .now-copy small{display:none!important}
+.gameplay-view .now-copy b{display:block!important;max-width:290px!important;overflow:hidden!important;color:#fff!important;font:22px/1 Shoulders,Impact,sans-serif!important;letter-spacing:.025em!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+.gameplay-view .now-copy em{display:block!important;max-width:290px!important;margin-top:4px!important;overflow:hidden!important;color:var(--mini-gold)!important;font:700 9px/1 Consolas,monospace!important;font-style:normal!important;letter-spacing:.08em!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+.gameplay-view .now-bars{align-self:end!important;width:36px!important;height:24px!important;display:flex!important;align-items:flex-end!important;justify-content:flex-end!important;gap:3px!important;padding-bottom:5px!important}
+.gameplay-view .now-bars i{width:3px!important;background:linear-gradient(180deg,var(--mini-teal),var(--mini-gold))!important;transform-origin:50% 100%!important;animation:miniRadioBar 1.15s steps(4,end) infinite!important}
+.gameplay-view .now-bars i:nth-child(2){animation-delay:-.42s!important}.gameplay-view .now-bars i:nth-child(3){animation-delay:-.72s!important}.gameplay-view .now-bars i:nth-child(4){animation-delay:-.2s!important}
+.gameplay-view .now-progress{left:78px!important;right:12px!important;bottom:0!important;height:2px!important;background:linear-gradient(90deg,var(--mini-gold),var(--mini-teal),transparent)!important;transform-origin:0 50%!important}
+.gameplay-view .now-scan{display:none!important}
+@keyframes miniRadioBar{0%,100%{height:5px}25%{height:17px}50%{height:9px}75%{height:22px}}
+
+/* Live comms: editorial transcript, with space around each voice. */
+.gameplay-view .game-chat{width:430px!important}
+.gameplay-view .radio-stack{gap:10px!important}
+.gameplay-view .radio-message,.gameplay-view .radio-message:nth-last-child(2){
+  width:fit-content!important;min-width:235px!important;max-width:420px!important;padding:9px 14px 10px 15px!important;
+  background:linear-gradient(100deg,rgba(6,8,9,.88),rgba(6,8,9,.5) 78%,transparent)!important;
+  border:0!important;border-left:2px solid var(--sender,var(--mini-gold))!important;border-bottom:1px solid rgba(243,234,219,.12)!important;
+  border-radius:0!important;clip-path:none!important;box-shadow:none!important;
+  transform-origin:100% 100%!important;transition:opacity 150ms ease-out,transform 220ms var(--mini-ease)!important
+}
+.gameplay-view .radio-message:nth-last-child(2){opacity:.72!important;transform:scale(.97)!important;transform-origin:100% 100%!important}
+.gameplay-view .radio-message:nth-last-child(2).is-visible{transform:scale(.97)!important}
+.gameplay-view .radio-meta{display:flex!important;align-items:center!important;gap:8px!important;margin:0 0 5px!important}
+.gameplay-view .radio-rank{padding:3px 6px!important;color:#071011!important;font-size:8px!important;line-height:1!important;letter-spacing:.1em!important}
+.gameplay-view .radio-message .radio-meta b{max-width:310px!important;overflow:hidden!important;color:var(--sender,var(--mini-gold))!important;font-size:15px!important;line-height:1!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+.gameplay-view .radio-message>span{max-width:390px!important;color:#fff!important;font-size:17px!important;line-height:1.32!important;letter-spacing:.005em!important;text-shadow:0 1px 2px rgba(0,0,0,.72)!important}
+.gameplay-view .chat-emote{width:28px!important;height:28px!important}
+
+@media(prefers-reduced-motion:reduce){.gameplay-view .now-playing{transform:none!important;transition:opacity 120ms linear!important}.gameplay-view .now-bars i{animation:none!important;height:10px!important}.gameplay-view .radio-message{transition:opacity 120ms linear!important}}

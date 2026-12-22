@@ -1,0 +1,670 @@
+/* ARABWEST 2.0 — Midnight Vice Dispatch. Final presentation layer only. */
+:root{
+  --aw-ink:#080b10;--aw-wine:#22090a;--aw-coral:#ff4f91;--aw-cyan:#59e1e6;
+  --aw-gold:#f5bd63;--aw-paper:#fff1dc;--aw-muted:#b9b3ae;
+  --aw-glass:linear-gradient(112deg,rgba(21,24,32,.82),rgba(8,11,16,.58));
+  --aw-edge:rgba(255,241,220,.19);--aw-out:cubic-bezier(.23,1,.32,1);
+  --aw-move:cubic-bezier(.77,0,.175,1)
+}
+
+/* Never paint over gameplay. */
+html,body.gameplay-view{background:transparent!important}
+.gameplay-view{--aw-state:var(--aw-cyan)}
+.gameplay-view[data-broadcast-state="alert"],.gameplay-view[data-patrol-state="pursuit"]{--aw-state:var(--aw-coral)}
+.gameplay-view[data-broadcast-state="community"]{--aw-state:var(--aw-gold)}
+
+/* Identity rail: one continuous broadcast line, three readable anchors. */
+.gameplay-view .bodycam-bar{top:24px!important;left:32px!important;right:32px!important;height:58px!important}
+.gameplay-view .street-identity{
+  width:390px!important;height:50px!important;padding:8px 38px 6px 14px!important;
+  align-items:center!important;gap:12px!important;overflow:hidden!important;
+  background:linear-gradient(103deg,rgba(34,9,10,.93),rgba(20,20,29,.72) 70%,transparent)!important;
+  border:1px solid var(--aw-edge)!important;border-left:4px solid var(--aw-coral)!important;
+  clip-path:polygon(0 0,calc(100% - 22px) 0,100% 50%,calc(100% - 22px) 100%,0 100%)!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.055),0 10px 24px rgba(0,0,0,.14)!important
+}
+.gameplay-view .street-identity::after{content:""!important;position:absolute!important;left:0!important;right:38px!important;bottom:0!important;height:2px!important;background:linear-gradient(90deg,var(--aw-coral),var(--aw-gold),var(--aw-cyan),transparent)!important;opacity:.9!important}
+.gameplay-view .street-identity>b{font:34px/.84 Shoulders,Impact,sans-serif!important;letter-spacing:.035em!important;color:var(--aw-paper)!important;text-shadow:2px 2px 0 rgba(255,79,145,.25)!important}
+.gameplay-view .street-identity>small{font:8px/1.2 Consolas,monospace!important;letter-spacing:.13em!important;color:var(--aw-gold)!important}
+.gameplay-view .street-times{top:2px!important;right:382px!important;height:46px!important;display:flex!important;gap:8px!important;padding:0!important;background:none!important;border:0!important}
+.gameplay-view .street-times span,.gameplay-view .street-times span:first-child{
+  display:grid!important;grid-template-columns:auto!important;align-content:center!important;min-width:138px!important;height:46px!important;padding:6px 14px!important;
+  background:var(--aw-glass)!important;border:1px solid var(--aw-edge)!important;border-bottom:2px solid rgba(245,189,99,.5)!important;
+  border-radius:2px!important;box-shadow:inset 0 1px rgba(255,255,255,.05)!important
+}
+.gameplay-view .street-times small{display:block!important;margin:0 0 2px!important;color:rgba(255,241,220,.56)!important;font:7px/1 Consolas,monospace!important;letter-spacing:.15em!important}
+.gameplay-view .street-times b{display:block!important;color:var(--aw-paper)!important;font:23px/.9 Shoulders,Impact,sans-serif!important;letter-spacing:.035em!important;text-shadow:0 2px 4px rgba(0,0,0,.65)!important}
+.gameplay-view .axon-readout{
+  top:2px!important;right:0!important;width:356px!important;height:46px!important;padding:7px 54px 6px 16px!important;
+  grid-template-columns:95px minmax(0,1fr)!important;grid-template-rows:18px 15px!important;
+  background:linear-gradient(105deg,rgba(8,11,16,.42),rgba(20,24,31,.85))!important;
+  border:1px solid var(--aw-edge)!important;border-right:4px solid var(--aw-cyan)!important;border-radius:2px!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.05)!important;clip-path:polygon(14px 0,100% 0,100% 100%,0 100%)!important
+}
+.gameplay-view .axon-date{display:block!important;grid-column:1!important;grid-row:1!important;color:rgba(89,225,230,.62)!important;font:7px/18px Consolas,monospace!important;text-align:left!important}
+.gameplay-view .axon-device{grid-column:2!important;grid-row:1!important;color:var(--aw-paper)!important;font:14px/18px Shoulders,Impact,sans-serif!important;letter-spacing:.055em!important}
+.gameplay-view .axon-record{grid-column:2!important;grid-row:2!important;color:rgba(255,241,220,.68)!important;font:7px/15px Consolas,monospace!important;letter-spacing:.08em!important}
+.gameplay-view .axon-record b{color:var(--aw-gold)!important}.gameplay-view .axon-mark{top:6px!important;right:8px!important;width:34px!important;height:34px!important;opacity:.86!important;filter:none!important}
+
+/* Camera is the hero: transparent center, precise color perimeter, no dark veil. */
+.gameplay-view .facecam{
+  left:34px!important;bottom:30px!important;width:540px!important;height:318px!important;overflow:hidden!important;
+  border:1px solid rgba(255,241,220,.22)!important;border-left:3px solid var(--aw-coral)!important;border-right:3px solid var(--aw-cyan)!important;
+  border-radius:7px!important;background:transparent!important;box-shadow:0 14px 34px rgba(0,0,0,.13)!important;filter:none!important
+}
+.gameplay-view .facecam::before{inset:0 0 54px!important;border:0!important;border-top:2px solid var(--aw-gold)!important;border-bottom:1px solid rgba(255,241,220,.2)!important;box-shadow:none!important}
+.gameplay-view .facecam::after{
+  content:""!important;display:block!important;position:absolute!important;z-index:12!important;left:-42%!important;top:0!important;width:38%!important;height:2px!important;
+  background:linear-gradient(90deg,transparent,#fff,var(--aw-cyan),var(--aw-coral),transparent)!important;
+  opacity:.9!important;transform:translate3d(0,0,0)!important;animation:awCameraSweep 6.4s linear infinite!important;pointer-events:none!important
+}
+@keyframes awCameraSweep{to{transform:translate3d(390%,0,0)}}
+.gameplay-view .cam-emergency{inset:2px 0 54px!important;overflow:hidden!important;opacity:.46!important;mix-blend-mode:screen!important}
+.gameplay-view .cam-emergency>span{width:26%!important;filter:blur(10px)!important}
+.gameplay-view .support-rotation{
+  inset:auto 0 0!important;height:54px!important;grid-template-columns:124px minmax(0,1fr)!important;gap:12px!important;padding:7px 12px 7px 0!important;
+  background:linear-gradient(98deg,rgba(8,11,16,.96),rgba(20,24,32,.88))!important;
+  border:0!important;border-top:1px solid var(--aw-edge)!important;box-shadow:none!important
+}
+.gameplay-view .support-class{height:40px!important;padding:6px 13px!important;background:linear-gradient(105deg,rgba(34,9,10,.95),rgba(255,79,145,.32))!important;border-right:2px solid var(--aw-gold)!important;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%)!important}
+.gameplay-view .support-class b{color:#fff!important;font-size:20px!important}.gameplay-view .support-copy strong,.gameplay-view .support-copy strong[data-length="long"]{color:#fff!important;font-size:25px!important;line-height:24px!important}.gameplay-view .support-copy strong[data-length="very-long"]{font-size:20px!important}.gameplay-view .support-copy small{color:var(--aw-cyan)!important;font-size:7px!important}.gameplay-view .support-copy em{color:rgba(255,241,220,.68)!important;font-size:9px!important}
+
+/* Shift ledger docks to the camera instead of floating as another panel. */
+.gameplay-view .shift-score{
+  top:auto!important;left:34px!important;bottom:348px!important;width:540px!important;height:48px!important;min-height:48px!important;
+  grid-template-columns:66px 66px 88px 92px minmax(0,1fr)!important;gap:4px!important;padding:6px 10px!important;
+  background:linear-gradient(100deg,rgba(8,11,16,.9),rgba(25,29,38,.72) 78%,rgba(8,11,16,.4))!important;
+  border:1px solid var(--aw-edge)!important;border-top:2px solid var(--aw-gold)!important;border-radius:6px 6px 2px 2px!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.045),0 8px 20px rgba(0,0,0,.12)!important
+}
+.gameplay-view .shift-score::after{height:2px!important;width:34%!important;background:linear-gradient(90deg,transparent,var(--aw-coral),var(--aw-gold),var(--aw-cyan),transparent)!important;animation-duration:8.4s!important}
+.gameplay-view .shift-stat{min-height:34px!important;grid-template-columns:27px 1fr!important;gap:7px!important}.gameplay-view .shift-stat>i{width:27px!important;height:27px!important;border-radius:4px!important;font-size:16px!important;box-shadow:inset 0 1px rgba(255,255,255,.22)!important}.gameplay-view .shift-stat small{font-size:7px!important;color:rgba(255,241,220,.62)!important}.gameplay-view .shift-stat b{font-size:21px!important;color:#fff!important}.gameplay-view .impound-economy{padding-left:14px!important;border-left:1px solid rgba(255,241,220,.12)!important}.gameplay-view .impound-economy small{font-size:7px!important;color:rgba(255,241,220,.58)!important}.gameplay-view .impound-economy b{font-size:23px!important;color:var(--aw-gold)!important}
+
+/* Contextual heat only appears when relevant. */
+.gameplay-view .patrol-heat{top:92px!important;left:34px!important;width:280px!important;min-height:34px!important;padding:5px 11px!important;background:linear-gradient(90deg,rgba(8,11,16,.84),rgba(34,9,10,.48),transparent)!important;border:0!important;border-left:3px solid var(--aw-state)!important;box-shadow:none!important}
+.gameplay-view .patrol-heat:not([data-level="0"]){opacity:1!important}.gameplay-view .patrol-heat small{color:var(--aw-state)!important;font-size:8px!important}.gameplay-view .patrol-heat b{font-size:8px!important}.gameplay-view .heat-stars{font-size:14px!important}.gameplay-view .patrol-heat[data-level] .heat-stars i{filter:none!important}
+
+/* Chat is a radio transcript, not a permanent opaque column. */
+.gameplay-view .game-chat{right:34px!important;bottom:34px!important;width:470px!important}
+.gameplay-view .game-chat footer{opacity:.58!important;color:var(--aw-paper)!important}
+.gameplay-view .radio-stack{gap:9px!important}
+.gameplay-view .radio-message,.gameplay-view .radio-message:nth-last-child(2){
+  min-width:250px!important;max-width:460px!important;padding:10px 15px 11px 16px!important;
+  background:linear-gradient(105deg,rgba(25,29,38,.88),rgba(8,11,16,.66) 76%,rgba(8,11,16,.2))!important;
+  border:1px solid rgba(255,241,220,.11)!important;border-left:3px solid var(--sender,var(--aw-cyan))!important;border-radius:5px 0 0 5px!important;
+  box-shadow:0 9px 22px rgba(0,0,0,.15)!important;backdrop-filter:blur(6px)!important;
+  transition:opacity 180ms var(--aw-out),transform 260ms var(--aw-out)!important
+}
+.gameplay-view .radio-message:nth-last-child(2){opacity:.66!important;transform:translate3d(8px,0,0) scale(.97)!important}.gameplay-view .radio-message .radio-meta b{font-size:17px!important}.gameplay-view .radio-rank{font-size:8px!important}.gameplay-view .radio-message>span{font-size:18px!important;line-height:1.28!important;color:#fff!important}
+
+/* Transient media and alerts share the same cinematic grammar. */
+.gameplay-view .now-playing{left:594px!important;bottom:34px!important;width:452px!important;height:80px!important;background:linear-gradient(100deg,rgba(34,9,10,.92),rgba(16,20,28,.82) 76%,rgba(8,11,16,.25))!important;border-left:3px solid var(--aw-coral)!important;border-top:1px solid var(--aw-edge)!important;border-bottom:2px solid var(--aw-cyan)!important;border-radius:5px!important;backdrop-filter:blur(6px)!important}
+.gameplay-view .now-playing::before{color:var(--aw-cyan)!important}.gameplay-view .now-copy em{color:var(--aw-gold)!important}.gameplay-view .now-bars i{background:linear-gradient(180deg,var(--aw-coral),var(--aw-cyan))!important}
+.gameplay-view .alert-card,.alerts-view .alert-card{
+  width:720px!important;min-height:204px!important;padding:28px 40px 27px 220px!important;
+  background:linear-gradient(105deg,rgba(34,9,10,.97),rgba(16,20,28,.94) 72%,rgba(8,11,16,.78))!important;
+  border:1px solid var(--aw-edge)!important;border-left:6px solid var(--aw-coral)!important;border-bottom:3px solid var(--aw-gold)!important;
+  clip-path:polygon(0 0,calc(100% - 30px) 0,100% 30px,100% 100%,18px 100%,0 calc(100% - 18px))!important;
+  box-shadow:12px 12px 0 rgba(89,225,230,.12),0 22px 48px rgba(0,0,0,.26)!important
+}
+.gameplay-view .alert-card.show,.alerts-view .alert-card.show{animation:awAlertIn 7.2s var(--aw-out) both!important}
+@keyframes awAlertIn{0%{opacity:0;transform:translate3d(-60px,10px,0) scale(.96);clip-path:inset(0 100% 0 0)}7%,88%{opacity:1;transform:none;clip-path:inset(0)}100%{opacity:0;transform:translate3d(35px,-5px,0) scale(.985);clip-path:inset(0 0 0 100%)}}
+.gameplay-view .alert-card h1,.alerts-view .alert-card h1{color:#fff!important;font-size:56px!important;text-shadow:3px 3px 0 rgba(255,79,145,.27)!important}.gameplay-view .alert-card small,.alerts-view .alert-card small{color:var(--aw-cyan)!important}.gameplay-view .alert-card p,.alerts-view .alert-card p{color:var(--aw-paper)!important}
+
+/* Performance mode keeps all data and removes continuous decoration. */
+body.performance-mode .facecam::after,body.performance-mode .shift-score::after,body.performance-mode .now-bars i{animation:none!important}
+body.performance-mode .radio-message,body.performance-mode .now-playing{backdrop-filter:none!important}
+@media(prefers-reduced-motion:reduce){.gameplay-view .facecam::after,.gameplay-view .shift-score::after,.gameplay-view .now-bars i{animation:none!important}.gameplay-view .alert-card.show{animation:awAlertFade 7.2s linear both!important}@keyframes awAlertFade{0%,100%{opacity:0}8%,90%{opacity:1}}}
+
+/* Shared brand alignment for secondary sources. */
+.just-chatting-view{--coral:var(--aw-coral);--cyan:var(--aw-cyan);--sunset:var(--aw-gold);--paper:var(--aw-paper)}
+.just-chatting-view .jc-camera,.just-chatting-view .jc-chat{border-color:var(--aw-edge)!important;box-shadow:0 20px 50px rgba(0,0,0,.22)!important}
+.just-chatting-view .jc-camera{border-left-color:var(--aw-coral)!important;border-right-color:var(--aw-cyan)!important}
+.just-chatting-view .jc-chat{background:linear-gradient(140deg,rgba(34,9,10,.62),rgba(8,11,16,.7))!important;backdrop-filter:blur(8px)!important}
+.just-chatting-view .radio-message{background:linear-gradient(105deg,rgba(25,29,38,.9),rgba(8,11,16,.7))!important;border-color:rgba(255,241,220,.12)!important;backdrop-filter:blur(6px)!important}
+
+body:has(.sting){--coral:var(--aw-coral);--cyan:var(--aw-cyan);--gold:var(--aw-gold);--paper:var(--aw-paper)}
+body:has(.sting) .lockup{filter:none!important}
+body:has(.sting) .copy{background:linear-gradient(110deg,rgba(34,9,10,.88),rgba(8,11,16,.72))!important;border-color:var(--aw-edge)!important;backdrop-filter:blur(7px)!important}
+
+@media(max-width:1280px){.gameplay-view .street-times span:first-child{display:none!important}.gameplay-view .street-times{right:362px!important}.gameplay-view .axon-readout{width:340px!important}.gameplay-view .street-identity{width:360px!important}}
+
+/* Daylight glass correction: preserve the game feed and let color live in edges. */
+.gameplay-view .street-identity{background:linear-gradient(103deg,rgba(72,20,39,.56),rgba(30,35,47,.3) 70%,transparent)!important;box-shadow:inset 0 1px rgba(255,255,255,.11),0 8px 20px rgba(0,0,0,.08)!important;backdrop-filter:blur(5px)!important}
+.gameplay-view .street-times span,.gameplay-view .street-times span:first-child{background:linear-gradient(112deg,rgba(37,43,55,.48),rgba(17,22,31,.25))!important;box-shadow:inset 0 1px rgba(255,255,255,.1),0 7px 18px rgba(0,0,0,.07)!important;backdrop-filter:blur(5px)!important}
+.gameplay-view .axon-readout{background:linear-gradient(105deg,rgba(25,30,42,.18),rgba(38,44,56,.45))!important;box-shadow:inset 0 1px rgba(255,255,255,.1),0 7px 18px rgba(0,0,0,.07)!important;backdrop-filter:blur(5px)!important}
+.gameplay-view .shift-score{background:linear-gradient(100deg,rgba(31,37,49,.58),rgba(47,53,67,.39) 78%,rgba(18,23,32,.16))!important;box-shadow:inset 0 1px rgba(255,255,255,.1),0 8px 20px rgba(0,0,0,.07)!important;backdrop-filter:blur(5px)!important}
+.gameplay-view .shift-stat small{color:rgba(255,241,220,.78)!important;font-size:8px!important}.gameplay-view .impound-economy{border-left-color:rgba(255,241,220,.22)!important}.gameplay-view .impound-economy small{color:rgba(255,241,220,.78)!important;font-size:8px!important}.gameplay-view .impound-economy b{color:#ffd083!important}
+.gameplay-view .support-rotation{background:linear-gradient(98deg,rgba(20,25,34,.76),rgba(43,49,62,.57))!important;backdrop-filter:blur(6px)!important}.gameplay-view .support-class{background:linear-gradient(105deg,rgba(94,24,54,.72),rgba(255,79,145,.22))!important}
+.gameplay-view .patrol-heat{background:linear-gradient(90deg,rgba(36,42,54,.52),rgba(75,25,45,.2),transparent)!important;backdrop-filter:blur(4px)!important}
+.gameplay-view .radio-message,.gameplay-view .radio-message:nth-last-child(2){background:linear-gradient(105deg,rgba(40,47,60,.62),rgba(19,24,34,.39) 76%,rgba(8,11,16,.1))!important;border-color:rgba(255,241,220,.17)!important;box-shadow:0 9px 22px rgba(0,0,0,.09),inset 0 1px rgba(255,255,255,.07)!important;backdrop-filter:blur(7px)!important}
+.gameplay-view .now-playing{background:linear-gradient(100deg,rgba(80,21,48,.63),rgba(38,44,56,.48) 76%,rgba(18,23,32,.14))!important;box-shadow:0 10px 24px rgba(0,0,0,.09)!important;backdrop-filter:blur(7px)!important}
+.gameplay-view .alert-card,.alerts-view .alert-card{background:linear-gradient(105deg,rgba(86,20,47,.86),rgba(35,41,53,.76) 72%,rgba(16,21,30,.47))!important}
+.just-chatting-view .jc-chat{background:linear-gradient(140deg,rgba(77,18,43,.34),rgba(26,32,43,.42))!important;backdrop-filter:blur(8px)!important}.just-chatting-view .radio-message{background:linear-gradient(105deg,rgba(45,52,66,.6),rgba(20,25,35,.4))!important;border-color:rgba(255,241,220,.18)!important;backdrop-filter:blur(7px)!important}
+body:has(.sting) .copy{background:linear-gradient(110deg,rgba(80,19,45,.56),rgba(31,37,49,.39))!important;border-color:rgba(255,241,220,.28)!important;backdrop-filter:blur(7px)!important}
+body.performance-mode .street-identity,body.performance-mode .street-times span,body.performance-mode .axon-readout,body.performance-mode .shift-score,body.performance-mode .support-rotation,body.performance-mode .patrol-heat{backdrop-filter:none!important}
+
+/* Readability + motion pass: fewer competing surfaces, stronger information hierarchy. */
+.gameplay-view .activity-chip{display:none!important}
+.gameplay-view .shift-score{
+  height:56px!important;min-height:56px!important;bottom:348px!important;
+  grid-template-columns:72px 72px 96px 104px minmax(0,1fr)!important;
+  gap:5px!important;padding:7px 10px!important
+}
+.gameplay-view .shift-stat{min-height:40px!important;grid-template-columns:30px minmax(0,1fr)!important;gap:8px!important}
+.gameplay-view .shift-stat>i{
+  width:30px!important;height:30px!important;display:grid!important;place-items:center!important;
+  color:var(--aw-paper)!important;background:rgba(8,11,16,.46)!important;border:1px solid rgba(255,241,220,.18)!important
+}
+.gameplay-view .shift-stat>i svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.gameplay-view .shift-alpha>i{color:var(--aw-cyan)!important}.gameplay-view .shift-bravo>i{color:var(--aw-coral)!important}.gameplay-view .shift-doorcheck>i{color:var(--aw-gold)!important}.gameplay-view .shift-impound>i{color:#fff!important}
+.gameplay-view .shift-stat small,.gameplay-view .impound-economy small{font-size:9px!important;line-height:1!important;letter-spacing:.08em!important;text-shadow:0 1px 2px rgba(0,0,0,.8)!important}
+.gameplay-view .shift-stat b{font-size:24px!important;line-height:23px!important}.gameplay-view .impound-economy{display:grid!important;align-content:center!important;padding:2px 0 1px 15px!important;overflow:visible!important}
+.gameplay-view .impound-economy b{font-size:25px!important;line-height:25px!important;white-space:nowrap!important}
+
+.gameplay-view .game-chat{width:500px!important}
+.gameplay-view .radio-stack{gap:7px!important}
+.gameplay-view .radio-message,.gameplay-view .radio-message:nth-last-child(2){
+  min-width:310px!important;max-width:490px!important;padding:11px 16px 12px 17px!important;
+  background:linear-gradient(105deg,rgba(24,29,39,.9),rgba(9,13,20,.76) 86%,rgba(9,13,20,.48))!important;
+  border-color:rgba(255,255,255,.17)!important;box-shadow:0 8px 18px rgba(0,0,0,.18),inset 0 1px rgba(255,255,255,.06)!important;
+  backdrop-filter:blur(4px)!important
+}
+.gameplay-view .radio-message:nth-last-child(2){opacity:.82!important;transform:translate3d(4px,0,0) scale(.985)!important}
+.gameplay-view .radio-message .radio-meta{display:flex!important;align-items:center!important;gap:8px!important;margin-bottom:5px!important}
+.gameplay-view .radio-message .radio-meta b{font-size:19px!important;line-height:1!important;letter-spacing:.02em!important;text-shadow:0 1px 3px #000!important}
+.gameplay-view .radio-rank{font-size:9px!important;line-height:16px!important;padding:0 6px!important;color:#071015!important;background:var(--sender,var(--aw-cyan))!important;border-radius:3px!important;text-shadow:none!important}
+.gameplay-view .radio-message>span{font-size:20px!important;line-height:1.3!important;font-weight:650!important;color:#fff!important;text-shadow:0 2px 4px rgba(0,0,0,.88)!important}
+.gameplay-view .chat-emote{width:27px!important;height:27px!important;vertical-align:-7px!important}
+
+.gameplay-view .alert-card,.alerts-view .alert-card{
+  width:760px!important;min-height:214px!important;padding:30px 44px 28px 224px!important;
+  background:linear-gradient(105deg,rgba(40,13,25,.97),rgba(17,23,33,.96) 75%,rgba(8,12,19,.9))!important;
+  box-shadow:10px 10px 0 rgba(89,225,230,.1),0 20px 44px rgba(0,0,0,.24)!important;
+  opacity:0!important;visibility:hidden!important;transform:translate3d(-28px,8px,0) scale(.975)!important;
+  animation:none!important;transition:opacity 220ms var(--aw-out),transform 260ms var(--aw-out),visibility 0s linear 260ms!important
+}
+.gameplay-view .alert-card.show,.alerts-view .alert-card.show{
+  opacity:1!important;visibility:visible!important;transform:translate3d(0,0,0) scale(1)!important;
+  animation:none!important;transition:opacity 220ms var(--aw-out),transform 260ms var(--aw-out),visibility 0s!important
+}
+.gameplay-view .alert-card h1,.alerts-view .alert-card h1{font-size:60px!important;line-height:.92!important;letter-spacing:.015em!important;text-shadow:2px 3px 0 rgba(255,79,145,.22),0 3px 8px rgba(0,0,0,.7)!important}
+.gameplay-view .alert-card small,.alerts-view .alert-card small{font-size:12px!important;letter-spacing:.13em!important}.gameplay-view .alert-card p,.alerts-view .alert-card p{font-size:21px!important;line-height:1.25!important;font-weight:650!important;text-shadow:0 2px 4px rgba(0,0,0,.8)!important}
+
+/* A quiet perimeter pulse connects the HUD without putting motion over gameplay. */
+.gameplay-view .hud-corners::after{content:"";position:fixed;inset:8px;pointer-events:none;border:1px solid transparent;border-top-color:rgba(245,189,99,.24);border-right-color:rgba(89,225,230,.17);border-bottom-color:rgba(255,79,145,.16);opacity:.35;animation:awPerimeterBreath 5.6s var(--aw-move) infinite alternate}
+@keyframes awPerimeterBreath{from{opacity:.18}to{opacity:.52}}
+
+@media(prefers-reduced-motion:reduce){.gameplay-view .hud-corners::after{animation:none!important;opacity:.25!important}.gameplay-view .alert-card,.alerts-view .alert-card{transform:none!important;transition:opacity 200ms ease!important}}
+body.performance-mode .radio-message{backdrop-filter:none!important}body.performance-mode .hud-corners::after{animation:none!important;opacity:.2!important}
+
+/* Broadcast atmosphere — bright, sparse, and state-aware. */
+.gameplay-view .aw-ambient{position:fixed;inset:0;z-index:2;overflow:hidden;pointer-events:none;contain:layout paint style}
+.gameplay-view .aw-horizon{position:absolute;left:19%;right:18%;bottom:-5%;height:22%;opacity:.2;background:
+  radial-gradient(ellipse at 25% 100%,rgba(255,79,145,.44),transparent 46%),
+  radial-gradient(ellipse at 70% 100%,rgba(89,225,230,.36),transparent 45%),
+  linear-gradient(90deg,transparent,rgba(245,189,99,.1),transparent);filter:blur(18px);transform:translate3d(0,0,0);animation:awHorizonDrift 16s ease-in-out infinite alternate}
+@keyframes awHorizonDrift{to{opacity:.28;transform:translate3d(2.5%,0,0) scaleX(1.04)}}
+.gameplay-view .aw-patrol-reflection{position:absolute;top:17%;width:20vw;height:48vh;opacity:0;filter:blur(35px);transition:opacity 240ms var(--aw-out);will-change:opacity}
+.gameplay-view .aw-reflection-red{left:-12vw;background:radial-gradient(ellipse at left,rgba(255,50,102,.28),transparent 68%)}
+.gameplay-view .aw-reflection-blue{right:-12vw;background:radial-gradient(ellipse at right,rgba(50,184,255,.25),transparent 68%)}
+.gameplay-view[data-patrol-state="pursuit"] .aw-patrol-reflection,.gameplay-view[data-broadcast-state="alert"] .aw-patrol-reflection{opacity:.72;animation:awPatrolFlash 1.4s ease-in-out infinite alternate}
+.gameplay-view[data-patrol-state="pursuit"] .aw-reflection-blue,.gameplay-view[data-broadcast-state="alert"] .aw-reflection-blue{animation-delay:-.7s}
+@keyframes awPatrolFlash{0%,30%{opacity:.18;transform:translate3d(0,0,0)}70%,100%{opacity:.74;transform:translate3d(3%,0,0)}}
+.gameplay-view .aw-signal-lock{position:absolute;left:50%;top:29px;width:170px;height:36px;opacity:.4;transform:translate3d(-50%,0,0);animation:awSignalLock 9s var(--aw-out) infinite}
+.gameplay-view .aw-signal-lock b{position:absolute;width:15px;height:8px;border-color:rgba(255,241,220,.54);border-style:solid}.gameplay-view .aw-signal-lock b:nth-child(1){left:0;top:0;border-width:1px 0 0 1px}.gameplay-view .aw-signal-lock b:nth-child(2){right:0;top:0;border-width:1px 1px 0 0}.gameplay-view .aw-signal-lock b:nth-child(3){right:0;bottom:0;border-width:0 1px 1px 0}.gameplay-view .aw-signal-lock b:nth-child(4){left:0;bottom:0;border-width:0 0 1px 1px}.gameplay-view .aw-signal-lock em{position:absolute;inset:0;display:grid;place-items:center;color:rgba(255,241,220,.52);font:7px/1 Consolas,monospace;letter-spacing:.25em;font-style:normal}
+@keyframes awSignalLock{0%,84%,100%{opacity:.25;transform:translate3d(-50%,0,0) scaleX(1)}88%{opacity:.72;transform:translate3d(-50%,0,0) scaleX(.82)}92%{opacity:.5;transform:translate3d(-50%,0,0) scaleX(1)}}
+
+/* Motion only where information changes. */
+.gameplay-view .shift-score.signal .shift-stat b,.gameplay-view .shift-score.signal .impound-economy b{animation:awDataConfirm 520ms var(--aw-out)}
+@keyframes awDataConfirm{0%{transform:translate3d(0,5px,0);opacity:.45}55%{color:#fff;transform:translate3d(0,-2px,0) scale(1.08)}100%{transform:none;opacity:1}}
+.gameplay-view .radio-message.is-visible{animation:awRadioIn 280ms var(--aw-out) both}
+@keyframes awRadioIn{from{opacity:0;transform:translate3d(34px,8px,0) scale(.975)}to{opacity:1;transform:none}}
+.gameplay-view .alert-card.show::after,.alerts-view .alert-card.show::after{content:"";position:absolute;z-index:20;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--aw-cyan),#fff,var(--aw-coral),transparent);transform-origin:left;animation:awEvidenceSweep 1.15s var(--aw-out) both}
+@keyframes awEvidenceSweep{from{transform:scaleX(0);opacity:0}25%{opacity:1}to{transform:scaleX(1);opacity:.7}}
+.gameplay-view .alert-card.show .alert-cameo{animation:awCameoSettle 620ms var(--aw-out) both}
+@keyframes awCameoSettle{from{opacity:0;transform:translate3d(-20px,8px,0) scale(.94)}to{opacity:1;transform:none}}
+
+body.performance-mode .aw-horizon,body.performance-mode .aw-patrol-reflection,body.performance-mode .aw-signal-lock{animation:none!important;filter:none!important}
+body.performance-mode .aw-horizon{opacity:.12!important}
+@media(prefers-reduced-motion:reduce){.gameplay-view .aw-horizon,.gameplay-view .aw-patrol-reflection,.gameplay-view .aw-signal-lock{animation:none!important}.gameplay-view .radio-message.is-visible{animation:awRadioFade 180ms linear both!important}@keyframes awRadioFade{from{opacity:0}to{opacity:1}}}
+
+/* Southside Evidence Broadcast — disciplined, neutral and readable. */
+.gameplay-view{
+  --se-ink:rgba(13,17,23,.66);--se-ink-strong:rgba(11,14,20,.82);
+  --se-glass:rgba(37,42,49,.48);--se-line:rgba(255,244,226,.2);
+  --se-paper:#fff2df;--se-muted:rgba(255,242,223,.66);
+  --se-wine:#6e2029;--se-cyan:#77d9df;--se-coral:#ee6c74;--se-gold:#dcb675
+}
+
+/* Evidence header: quiet surfaces and one purposeful accent per module. */
+.gameplay-view .street-identity{
+  clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%)!important;
+  border:1px solid var(--se-line)!important;border-left:3px solid var(--se-wine)!important;border-radius:4px!important;
+  background:rgba(30,34,41,.5)!important;box-shadow:inset 0 1px rgba(255,255,255,.08),0 8px 20px rgba(0,0,0,.08)!important;
+  backdrop-filter:blur(6px)!important
+}
+.gameplay-view .street-identity::after{left:14px!important;right:52px!important;bottom:5px!important;height:1px!important;background:var(--se-coral)!important;opacity:.72!important}
+.gameplay-view .street-identity>b{color:var(--se-paper)!important;text-shadow:2px 2px rgba(110,32,41,.5)!important}.gameplay-view .street-identity>small{color:var(--se-gold)!important}
+.gameplay-view .street-times span,.gameplay-view .street-times span:first-child{
+  border:1px solid var(--se-line)!important;border-bottom:2px solid rgba(220,182,117,.68)!important;border-radius:4px!important;
+  background:rgba(34,39,47,.46)!important;box-shadow:inset 0 1px rgba(255,255,255,.08),0 8px 20px rgba(0,0,0,.07)!important;
+  backdrop-filter:blur(6px)!important
+}
+.gameplay-view .street-times small{color:var(--se-muted)!important}.gameplay-view .street-times b{color:var(--se-paper)!important;text-shadow:0 2px 5px rgba(0,0,0,.48)!important}
+.gameplay-view .axon-readout{
+  clip-path:polygon(12px 0,100% 0,100% 100%,0 100%,0 12px)!important;
+  border:1px solid var(--se-line)!important;border-right:3px solid var(--se-cyan)!important;border-radius:4px!important;
+  background:rgba(34,39,47,.46)!important;box-shadow:inset 0 1px rgba(255,255,255,.08),0 8px 20px rgba(0,0,0,.07)!important;
+  backdrop-filter:blur(6px)!important
+}
+.gameplay-view .axon-date{color:rgba(119,217,223,.74)!important}.gameplay-view .axon-device{color:var(--se-paper)!important}.gameplay-view .axon-record{color:var(--se-muted)!important}.gameplay-view .axon-record b{color:var(--se-gold)!important}
+
+/* One compact police-terminal ledger. Webcam itself remains untouched. */
+.gameplay-view .shift-score{
+  border:1px solid var(--se-line)!important;border-top:2px solid var(--se-gold)!important;border-radius:5px 5px 2px 2px!important;
+  background:rgba(33,38,46,.57)!important;box-shadow:inset 0 1px rgba(255,255,255,.08),0 8px 20px rgba(0,0,0,.07)!important;
+  backdrop-filter:blur(6px)!important
+}
+.gameplay-view .shift-score::after{background:var(--se-cyan)!important;width:22%!important;height:1px!important;opacity:.72!important}
+.gameplay-view .shift-stat{border-right:1px solid rgba(255,255,255,.08)!important}.gameplay-view .shift-stat>i{border:1px solid rgba(255,255,255,.18)!important;border-radius:3px!important;box-shadow:inset 0 1px rgba(255,255,255,.18)!important}.gameplay-view .shift-stat small,.gameplay-view .impound-economy small{color:var(--se-muted)!important}.gameplay-view .shift-stat b{color:var(--se-paper)!important}.gameplay-view .impound-economy{border-left:0!important}.gameplay-view .impound-economy b{color:var(--se-gold)!important;text-shadow:none!important}
+.gameplay-view .patrol-heat{border-left-color:var(--aw-state)!important;border-radius:0 4px 4px 0!important;background:rgba(28,33,41,.46)!important;backdrop-filter:blur(5px)!important}
+
+/* Dispatch transcript: mostly monochrome; callsign color carries identity. */
+.gameplay-view .radio-message,.gameplay-view .radio-message:nth-last-child(2){
+  border:1px solid rgba(255,255,255,.13)!important;border-left:3px solid var(--sender,var(--se-cyan))!important;border-radius:5px!important;
+  background:rgba(31,37,46,.56)!important;box-shadow:inset 0 1px rgba(255,255,255,.075),0 8px 20px rgba(0,0,0,.09)!important;
+  backdrop-filter:blur(7px)!important;transition:opacity 180ms var(--aw-out),transform 240ms var(--aw-out)!important
+}
+.gameplay-view .radio-message .radio-meta b{color:var(--se-paper)!important}.gameplay-view .radio-message>span{color:#fff7ec!important}.gameplay-view .radio-rank{color:var(--sender,var(--se-cyan))!important}
+.gameplay-view .game-chat footer{color:var(--se-muted)!important;border-top:1px solid rgba(255,255,255,.11)!important}
+
+/* Radio/media lower third: editorial, not app-widget styling. */
+.gameplay-view .now-playing{
+  border:1px solid var(--se-line)!important;border-left:3px solid var(--se-wine)!important;border-bottom:2px solid var(--se-cyan)!important;border-radius:5px!important;
+  background:rgba(30,35,43,.62)!important;box-shadow:inset 0 1px rgba(255,255,255,.08),0 10px 24px rgba(0,0,0,.09)!important;
+  backdrop-filter:blur(7px)!important
+}
+.gameplay-view .now-copy small{color:var(--se-cyan)!important}.gameplay-view .now-copy b{color:var(--se-paper)!important}.gameplay-view .now-copy em{color:var(--se-gold)!important}.gameplay-view .now-bars i{background:var(--se-coral)!important}.gameplay-view .now-progress{background:var(--se-cyan)!important}
+
+/* Alerts spend the color budget; everything else stays calm. */
+.gameplay-view .alert-card,.alerts-view .alert-card{
+  clip-path:polygon(0 0,calc(100% - 24px) 0,100% 24px,100% 100%,14px 100%,0 calc(100% - 14px))!important;
+  border:1px solid rgba(255,255,255,.22)!important;border-left:5px solid var(--se-coral)!important;border-bottom:2px solid var(--se-gold)!important;border-radius:0!important;
+  background:rgba(25,30,38,.9)!important;box-shadow:9px 9px 0 rgba(119,217,223,.08),0 22px 48px rgba(0,0,0,.2)!important;
+  backdrop-filter:blur(8px)!important
+}
+.gameplay-view .alert-card h1,.alerts-view .alert-card h1{color:var(--se-paper)!important;text-shadow:3px 3px rgba(110,32,41,.48)!important}.gameplay-view .alert-card small,.alerts-view .alert-card small{color:var(--se-cyan)!important}.gameplay-view .alert-card p,.alerts-view .alert-card p{color:var(--se-muted)!important}
+.gameplay-view .support-rotation{background:rgba(27,32,40,.74)!important;border-top-color:rgba(255,255,255,.14)!important}.gameplay-view .support-class{background:rgba(110,32,41,.8)!important;border-right-color:var(--se-gold)!important}
+
+/* Atmosphere is contextual: quiet at idle, visible only during state changes. */
+.gameplay-view .aw-horizon{opacity:.1!important;background:radial-gradient(ellipse at 30% 100%,rgba(110,32,41,.28),transparent 48%),radial-gradient(ellipse at 72% 100%,rgba(119,217,223,.19),transparent 46%)!important}
+.gameplay-view .aw-signal-lock{opacity:.28!important}.gameplay-view .aw-signal-lock b{border-color:rgba(255,242,223,.4)!important}.gameplay-view .aw-signal-lock em{color:rgba(255,242,223,.42)!important}
+
+body.performance-mode .street-identity,body.performance-mode .street-times span,body.performance-mode .axon-readout,body.performance-mode .shift-score,body.performance-mode .patrol-heat,body.performance-mode .radio-message,body.performance-mode .now-playing,body.performance-mode .alert-card{backdrop-filter:none!important}
+
+/* Clean Broadcast correction — remove slab UI and guarantee text separation. */
+.gameplay-view .bodycam-bar{height:54px!important}
+.gameplay-view .street-identity{
+  width:400px!important;height:48px!important;padding:5px 20px 7px 14px!important;
+  clip-path:none!important;border:0!important;border-left:3px solid var(--se-wine)!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;overflow:visible!important
+}
+.gameplay-view .street-identity::before{content:""!important;position:absolute!important;left:0!important;top:0!important;width:64px!important;height:2px!important;background:var(--se-coral)!important}
+.gameplay-view .street-identity::after{left:0!important;right:0!important;bottom:0!important;height:1px!important;background:linear-gradient(90deg,var(--se-wine),rgba(255,242,223,.2),transparent)!important;opacity:1!important}
+.gameplay-view .street-identity>b{font-size:33px!important;text-shadow:0 2px 5px rgba(0,0,0,.68),2px 2px 0 rgba(110,32,41,.5)!important}
+.gameplay-view .street-identity>i{color:var(--se-gold)!important;font-size:8px!important;letter-spacing:.18em!important}.gameplay-view .street-identity>small{display:none!important}
+
+.gameplay-view .street-times{right:402px!important;top:0!important;height:48px!important;gap:0!important;border-bottom:1px solid rgba(255,242,223,.24)!important}
+.gameplay-view .street-times span,.gameplay-view .street-times span:first-child{
+  min-width:142px!important;height:47px!important;padding:5px 15px 7px!important;
+  border:0!important;border-right:1px solid rgba(255,242,223,.18)!important;border-radius:0!important;
+  background:rgba(20,25,32,.22)!important;box-shadow:none!important;backdrop-filter:blur(4px)!important
+}
+.gameplay-view .street-times span:first-child{border-left:1px solid rgba(255,242,223,.18)!important}
+.gameplay-view .street-times small{font-size:7px!important}.gameplay-view .street-times b{font-size:24px!important;white-space:nowrap!important}
+
+.gameplay-view .axon-readout{
+  top:0!important;right:0!important;width:372px!important;height:48px!important;padding:5px 52px 5px 16px!important;
+  display:grid!important;grid-template-columns:92px minmax(0,1fr)!important;grid-template-rows:22px 16px!important;column-gap:10px!important;
+  clip-path:none!important;border:0!important;border-right:2px solid var(--se-cyan)!important;border-bottom:1px solid rgba(255,242,223,.24)!important;border-radius:0!important;
+  background:rgba(20,25,32,.22)!important;box-shadow:none!important;backdrop-filter:blur(4px)!important;overflow:hidden!important
+}
+.gameplay-view .axon-date{grid-column:1!important;grid-row:1 / span 2!important;align-self:center!important;font:7px/1.35 Consolas,monospace!important;white-space:normal!important;letter-spacing:.05em!important;opacity:.72!important}
+.gameplay-view .axon-device{grid-column:2!important;grid-row:1!important;align-self:end!important;min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;font-size:14px!important;line-height:18px!important;text-align:right!important}
+.gameplay-view .axon-record{grid-column:2!important;grid-row:2!important;align-self:start!important;min-width:0!important;white-space:nowrap!important;font-size:7px!important;line-height:12px!important;text-align:right!important}
+.gameplay-view .axon-mark{top:7px!important;right:8px!important;width:32px!important;height:32px!important}
+
+/* Bottom HUD follows the same rule: structure from lines, not grey boxes. */
+.gameplay-view .shift-score{
+  border:0!important;border-top:2px solid var(--se-gold)!important;border-bottom:1px solid rgba(255,242,223,.2)!important;border-radius:0!important;
+  background:rgba(18,23,30,.3)!important;box-shadow:none!important;backdrop-filter:blur(4px)!important
+}
+.gameplay-view .shift-stat>i{background:rgba(13,17,23,.38)!important}.gameplay-view .support-rotation{background:rgba(18,23,30,.48)!important}.gameplay-view .support-class{background:rgba(110,32,41,.68)!important}
+.gameplay-view .radio-message,.gameplay-view .radio-message:nth-last-child(2){border-width:0 0 0 3px!important;border-radius:0!important;background:rgba(18,23,30,.42)!important;box-shadow:none!important}
+.gameplay-view .now-playing{border-width:0 0 2px 3px!important;border-radius:0!important;background:rgba(18,23,30,.46)!important;box-shadow:none!important}
+
+@media(max-width:1280px){.gameplay-view .street-times{right:372px!important}.gameplay-view .axon-readout{width:350px!important}.gameplay-view .street-identity{width:360px!important}}
+
+/* Exact 1080p lane correction. */
+.gameplay-view .street-times{right:430px!important}
+.gameplay-view .street-times span,.gameplay-view .street-times span:first-child{background:rgba(18,23,30,.12)!important;backdrop-filter:blur(2px)!important}
+.gameplay-view .axon-readout{
+  width:404px!important;padding:0!important;display:block!important;
+  background:rgba(18,23,30,.12)!important;backdrop-filter:blur(2px)!important
+}
+.gameplay-view .axon-date{position:absolute!important;left:16px!important;top:9px!important;width:92px!important;height:28px!important;display:flex!important;align-items:center!important;grid-column:auto!important;grid-row:auto!important;font-size:6px!important;line-height:1.35!important}
+.gameplay-view .axon-device{position:absolute!important;left:116px!important;right:52px!important;top:6px!important;height:18px!important;display:block!important;grid-column:auto!important;grid-row:auto!important;font-size:12px!important;line-height:18px!important;text-align:right!important}
+.gameplay-view .axon-record{position:absolute!important;left:116px!important;right:52px!important;top:25px!important;height:12px!important;display:block!important;grid-column:auto!important;grid-row:auto!important;font-size:6px!important;line-height:12px!important;text-align:right!important}
+.gameplay-view .shift-score{background:rgba(18,23,30,.2)!important;backdrop-filter:blur(2px)!important}.gameplay-view .support-rotation{background:rgba(18,23,30,.3)!important}.gameplay-view .radio-message,.gameplay-view .radio-message:nth-last-child(2){background:rgba(18,23,30,.3)!important}.gameplay-view .now-playing{background:rgba(18,23,30,.34)!important}
+@media(max-width:1280px){.gameplay-view .street-times{right:382px!important}.gameplay-view .axon-readout{width:360px!important}.gameplay-view .axon-device,.gameplay-view .axon-record{left:104px!important}}
+
+/* Shift ledger redesign — typography first, no boxed counters. */
+.gameplay-view .shift-score{
+  height:56px!important;min-height:56px!important;bottom:348px!important;
+  grid-template-columns:74px 74px 110px 94px minmax(0,1fr)!important;gap:0!important;padding:6px 10px 5px!important;
+  border:0!important;border-top:2px solid var(--se-gold)!important;border-bottom:1px solid rgba(255,242,223,.22)!important;
+  background:rgba(16,21,28,.24)!important;box-shadow:0 7px 16px rgba(0,0,0,.06)!important;backdrop-filter:blur(3px)!important
+}
+.gameplay-view .shift-score>header{display:none!important}
+.gameplay-view .shift-stat{
+  position:relative!important;min-height:43px!important;display:grid!important;grid-template-columns:8px minmax(0,1fr)!important;gap:8px!important;
+  align-items:center!important;padding:2px 10px 2px 8px!important;border:0!important;border-right:1px solid rgba(255,242,223,.14)!important
+}
+.gameplay-view .shift-stat>i{
+  width:3px!important;height:28px!important;min-width:3px!important;border:0!important;border-radius:2px!important;
+  font-size:0!important;box-shadow:none!important;background:var(--se-cyan)!important
+}
+.gameplay-view .shift-bravo>i{background:var(--se-coral)!important}.gameplay-view .shift-doorcheck>i{background:var(--se-gold)!important}.gameplay-view .shift-impound>i{background:rgba(255,242,223,.52)!important}
+.gameplay-view .shift-stat span{display:grid!important;grid-template-rows:12px 25px!important;align-content:center!important;min-width:0!important}
+.gameplay-view .shift-stat small{font:7px/12px Consolas,monospace!important;letter-spacing:.08em!important;color:rgba(255,242,223,.65)!important;white-space:nowrap!important}
+.gameplay-view .shift-stat b{font:24px/25px Shoulders,Impact,sans-serif!important;letter-spacing:.02em!important;color:var(--se-paper)!important;text-shadow:0 2px 5px rgba(0,0,0,.48)!important}
+.gameplay-view .impound-economy{
+  min-height:43px!important;display:grid!important;grid-template-rows:12px 27px!important;align-content:center!important;
+  padding:2px 4px 2px 16px!important;border:0!important
+}
+.gameplay-view .impound-economy small{font:7px/12px Consolas,monospace!important;letter-spacing:.1em!important;color:rgba(255,242,223,.65)!important;white-space:nowrap!important}
+.gameplay-view .impound-economy b{font:28px/27px Shoulders,Impact,sans-serif!important;letter-spacing:.025em!important;color:var(--se-gold)!important;text-shadow:0 2px 7px rgba(0,0,0,.52)!important;white-space:nowrap!important}
+.gameplay-view .shift-score::before{content:"SHIFT LEDGER"!important;position:absolute!important;right:10px!important;top:-11px!important;color:rgba(220,182,117,.72)!important;font:6px/1 Consolas,monospace!important;letter-spacing:.16em!important}
+.gameplay-view .shift-score::after{display:none!important}
+@media(max-width:1280px){.gameplay-view .shift-score{grid-template-columns:64px 64px 98px 84px minmax(0,1fr)!important}.gameplay-view .shift-stat{padding-left:5px!important;padding-right:6px!important}.gameplay-view .impound-economy b{font-size:25px!important}}
+
+/* Ledger geometry correction — shared baseline, no table-cell blocks. */
+.gameplay-view .shift-score{
+  height:64px!important;min-height:64px!important;
+  grid-template-columns:76px 76px 112px 94px minmax(0,1fr)!important;
+  padding:7px 10px 6px!important;overflow:visible!important;
+  background:linear-gradient(90deg,rgba(14,19,26,.26),rgba(24,29,36,.34) 72%,rgba(14,19,26,.22))!important
+}
+.gameplay-view .shift-stat{
+  min-height:49px!important;height:49px!important;grid-template-columns:6px minmax(0,1fr)!important;gap:9px!important;
+  padding:3px 10px!important;border-right:0!important
+}
+.gameplay-view .shift-stat::after{content:"";position:absolute;right:0;top:10px;width:1px;height:30px;background:rgba(255,242,223,.16)}
+.gameplay-view .shift-stat>i{height:24px!important;align-self:center!important}
+.gameplay-view .shift-stat span{height:41px!important;grid-template-rows:14px 27px!important;align-self:center!important;overflow:visible!important}
+.gameplay-view .shift-stat small{font-size:7px!important;line-height:14px!important;align-self:end!important}
+.gameplay-view .shift-stat b{font-size:25px!important;line-height:27px!important;align-self:start!important;overflow:visible!important}
+.gameplay-view .impound-economy{
+  position:relative!important;min-height:49px!important;height:49px!important;display:flex!important;flex-direction:column!important;
+  justify-content:center!important;align-items:flex-start!important;padding:3px 6px 2px 16px!important;overflow:visible!important
+}
+.gameplay-view .impound-economy::before{content:"";position:absolute;left:7px;top:10px;width:2px;height:30px;background:var(--se-gold);opacity:.82}
+.gameplay-view .impound-economy small{display:block!important;height:14px!important;font-size:7px!important;line-height:14px!important;overflow:visible!important}
+.gameplay-view .impound-economy b{display:block!important;height:29px!important;font-size:27px!important;line-height:29px!important;overflow:visible!important;transform:none!important}
+.gameplay-view .shift-score::before{right:8px!important;top:-10px!important}
+@media(max-width:1280px){.gameplay-view .shift-score{grid-template-columns:66px 66px 100px 84px minmax(0,1fr)!important}.gameplay-view .impound-economy{padding-left:13px!important}.gameplay-view .impound-economy b{font-size:24px!important}}
+
+/* Final watch strip — one composition, zero dashboard cells. */
+.gameplay-view .shift-score{
+  height:58px!important;min-height:58px!important;bottom:348px!important;
+  grid-template-columns:68px 68px 104px 90px minmax(0,1fr)!important;gap:0!important;
+  padding:5px 12px 5px!important;overflow:hidden!important;
+  border:0!important;border-top:1px solid rgba(220,182,117,.78)!important;border-bottom:1px solid rgba(255,242,223,.15)!important;
+  border-radius:0!important;background:rgba(10,14,20,.38)!important;box-shadow:0 8px 18px rgba(0,0,0,.08)!important;backdrop-filter:blur(5px)!important
+}
+.gameplay-view .shift-score::before,.gameplay-view .shift-score::after{display:none!important}
+.gameplay-view .shift-stat{
+  position:relative!important;height:47px!important;min-height:47px!important;display:block!important;
+  padding:5px 10px 4px!important;border:0!important;background:transparent!important
+}
+.gameplay-view .shift-stat::before{content:"";position:absolute;right:0;top:9px;width:1px;height:29px;background:rgba(255,242,223,.12)}
+.gameplay-view .shift-stat::after{content:"";position:absolute;left:10px;right:14px;bottom:2px;height:2px;background:var(--se-cyan);opacity:.65}
+.gameplay-view .shift-bravo::after{background:var(--se-coral)}.gameplay-view .shift-doorcheck::after{background:var(--se-gold)}.gameplay-view .shift-impound::after{background:rgba(255,242,223,.48)}
+.gameplay-view .shift-stat>i{display:none!important}
+.gameplay-view .shift-stat span{height:auto!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;overflow:visible!important}
+.gameplay-view .shift-stat small{order:1!important;height:12px!important;font:7px/12px Consolas,monospace!important;letter-spacing:.07em!important;color:rgba(255,242,223,.58)!important}
+.gameplay-view .shift-stat b{order:2!important;height:27px!important;font:25px/27px Shoulders,Impact,sans-serif!important;letter-spacing:.02em!important;color:var(--se-paper)!important;text-shadow:0 2px 5px rgba(0,0,0,.55)!important}
+.gameplay-view .impound-economy{
+  position:relative!important;height:47px!important;min-height:47px!important;display:block!important;
+  padding:5px 8px 4px 18px!important;border:0!important;background:transparent!important;overflow:hidden!important
+}
+.gameplay-view .impound-economy::before{content:"";position:absolute;left:9px;top:8px;width:1px;height:32px;background:rgba(220,182,117,.72)}
+.gameplay-view .impound-economy::after{content:"USD";position:absolute;right:7px;top:7px;color:rgba(220,182,117,.48);font:6px/1 Consolas,monospace;letter-spacing:.12em}
+.gameplay-view .impound-economy small{display:block!important;height:12px!important;font:7px/12px Consolas,monospace!important;letter-spacing:.075em!important;color:rgba(255,242,223,.58)!important}
+.gameplay-view .impound-economy b{display:block!important;height:28px!important;font:27px/28px Shoulders,Impact,sans-serif!important;letter-spacing:.02em!important;color:var(--se-paper)!important;text-shadow:0 2px 5px rgba(0,0,0,.55)!important;white-space:nowrap!important;overflow:hidden!important}
+@media(max-width:1280px){.gameplay-view .shift-score{grid-template-columns:60px 60px 94px 80px minmax(0,1fr)!important;padding-left:8px!important;padding-right:8px!important}.gameplay-view .shift-stat{padding-left:7px!important;padding-right:7px!important}.gameplay-view .impound-economy{padding-left:14px!important}.gameplay-view .impound-economy b{font-size:24px!important}}
+
+/* Economy baseline lock — explicit lanes prevent font metrics from pushing the value down. */
+.gameplay-view .impound-economy{display:block!important;padding:0 8px 0 18px!important}
+.gameplay-view .impound-economy small{position:absolute!important;left:18px!important;top:4px!important;width:calc(100% - 28px)!important;height:12px!important;line-height:12px!important}
+.gameplay-view .impound-economy b{position:absolute!important;left:18px!important;top:15px!important;width:calc(100% - 24px)!important;height:27px!important;line-height:27px!important;transform:translate3d(0,-7px,0)!important}
+.gameplay-view .impound-economy::after{top:5px!important}
+@media(max-width:1280px){.gameplay-view .impound-economy small,.gameplay-view .impound-economy b{left:14px!important}}
+
+/* Gameplay continuation — simplify the remaining broadcast surfaces. */
+.gameplay-view .seasonal-garland{display:none!important}
+.gameplay-view .street-times span,.gameplay-view .street-times span:first-child{background:transparent!important;backdrop-filter:none!important}
+.gameplay-view .axon-readout{background:rgba(10,14,20,.08)!important;backdrop-filter:none!important}
+.gameplay-view .support-rotation{
+  height:54px!important;grid-template-columns:112px minmax(0,1fr)!important;gap:12px!important;padding:6px 12px 6px 0!important;
+  background:rgba(10,14,20,.34)!important;border:0!important;border-top:1px solid rgba(255,242,223,.15)!important;border-bottom:1px solid rgba(119,217,223,.4)!important;
+  border-radius:0!important;box-shadow:none!important;backdrop-filter:blur(5px)!important
+}
+.gameplay-view .support-light,.gameplay-view .support-sweep{display:none!important}
+.gameplay-view .support-class{height:42px!important;padding:6px 12px!important;background:rgba(110,32,41,.72)!important;border:0!important;border-right:1px solid rgba(220,182,117,.58)!important;clip-path:polygon(0 0,calc(100% - 9px) 0,100% 50%,calc(100% - 9px) 100%,0 100%)!important;border-radius:0!important}
+.gameplay-view .support-class small{color:rgba(255,242,223,.58)!important}.gameplay-view .support-class b{color:var(--se-paper)!important;font-size:19px!important;text-shadow:0 2px 4px rgba(0,0,0,.5)!important}.gameplay-view .support-class em{color:var(--se-gold)!important}
+.gameplay-view .support-copy{align-self:center!important;min-width:0!important}.gameplay-view .support-copy small{color:var(--se-cyan)!important}.gameplay-view .support-copy strong,.gameplay-view .support-copy strong[data-length="long"]{font-size:24px!important;line-height:23px!important;color:var(--se-paper)!important;text-shadow:0 2px 4px rgba(0,0,0,.5)!important}.gameplay-view .support-copy em{color:rgba(255,242,223,.62)!important}.gameplay-view .support-rotation time{display:none!important}
+
+/* Creator-code source — PMA evidence sting, no gradient card or rainbow rail. */
+body:has(.sting){--code-paper:#fff2df;--code-wine:#6e2029;--code-cyan:#77d9df;--code-gold:#dcb675}
+body:has(.sting) .lockup{width:min(700px,84vw)!important;height:158px!important;overflow:visible!important;border-radius:0!important;filter:none!important}
+body:has(.sting) .lockup::before{
+  inset:18px 0 0!important;background:rgba(10,14,20,.54)!important;
+  border:0!important;border-left:4px solid var(--code-wine)!important;border-top:1px solid rgba(255,242,223,.24)!important;border-bottom:2px solid var(--code-cyan)!important;
+  border-radius:0!important;box-shadow:0 14px 28px rgba(0,0,0,.16)!important;backdrop-filter:blur(7px)!important
+}
+body:has(.sting) .lockup::after{left:0!important;right:auto!important;top:18px!important;width:108px!important;height:2px!important;background:var(--code-coral,#ee6c74)!important;transform:none!important;animation:none!important;border-radius:0!important}
+body:has(.sting) .copy{left:28px!important;right:122px!important;top:37px!important;background:transparent!important;border:0!important;backdrop-filter:none!important}
+body:has(.sting) .kicker{color:rgba(255,242,223,.64)!important}.sting .kicker span{color:var(--code-paper)!important;background:var(--code-wine)!important;border-radius:2px!important}.sting .kicker b{color:var(--code-cyan)!important}
+body:has(.sting) .code-line{height:68px!important;gap:10px!important}.sting .code-line span{color:var(--code-gold)!important;font-size:25px!important}.sting .code-line strong{color:var(--code-paper)!important;font-size:86px!important;text-shadow:3px 3px 0 rgba(110,32,41,.72)!important}
+body:has(.sting) .checkout{color:rgba(255,242,223,.72)!important}.sting .checkout i{width:36px!important;height:1px!important;background:var(--code-coral,#ee6c74)!important}.sting .checkout b{color:var(--code-cyan)!important}
+body:has(.sting) .badge{right:18px!important;top:51px!important;width:72px!important;height:72px!important;transform:none!important}.sting .badge img{filter:drop-shadow(0 8px 12px rgba(0,0,0,.38))!important}
+body:has(.sting) .lightbar{display:none!important}
+body.performance-mode:has(.sting) .lockup::before{backdrop-filter:none!important}
+
+/* Festive broadcast motion — physical lights, restrained snow, no layout work. */
+.gameplay-view .seasonal-ledge{
+  left:7px!important;right:7px!important;top:-4px!important;height:9px!important;
+  display:block!important;opacity:0;filter:none!important;
+  animation:winterSettle 1.1s var(--ease-out,cubic-bezier(.23,1,.32,1)) forwards!important
+}
+.gameplay-view .seasonal-ledge::before{filter:drop-shadow(0 1px 1px rgba(2,13,23,.26))!important;opacity:.78!important}
+.gameplay-view .seasonal-ledge::after{height:1px!important;opacity:.25!important;animation:winterIceGlint 8s 2.4s var(--ease-in-out,cubic-bezier(.77,0,.175,1)) infinite!important}
+.gameplay-view .seasonal-garland{
+  display:flex!important;left:16px!important;right:16px!important;top:5px!important;height:10px!important;
+  align-items:flex-start!important;justify-content:space-around!important;opacity:.9!important
+}
+.gameplay-view .seasonal-garland::before{
+  top:0!important;height:1px!important;background:rgba(18,32,29,.9)!important;
+  box-shadow:0 1px 0 rgba(255,255,255,.05)!important
+}
+.gameplay-view .seasonal-garland i{
+  width:5px!important;height:7px!important;border-radius:48% 48% 58% 58%!important;
+  opacity:.5!important;transform:translate3d(0,0,0) scale(.94)!important;
+  box-shadow:0 0 3px color-mix(in srgb,var(--bulb) 55%,transparent)!important;
+  animation:arabwestBulb 5.6s calc(var(--bulb-delay) * 1.7) var(--ease-in-out,cubic-bezier(.77,0,.175,1)) infinite!important
+}
+.gameplay-view .seasonal-garland i:nth-child(3n){animation-duration:6.8s!important}
+.gameplay-view .seasonal-garland i:nth-child(4n+1){animation-duration:7.4s!important}
+.gameplay-view .seasonal-snow{opacity:.46!important}
+.gameplay-view .radio-message::before{height:3px!important;opacity:.52!important;animation:arabwestChatBulbs 5.8s var(--ease-in-out,cubic-bezier(.77,0,.175,1)) infinite!important}
+.gameplay-view .radio-message::after{opacity:.14!important;animation-duration:8.4s!important}
+
+/* Code West uses its existing five-lamp bar as a real holiday string. */
+body:has(.sting) .lockup{overflow:visible!important}
+body:has(.sting) .lightbar{
+  display:grid!important;z-index:9!important;left:20px!important;right:20px!important;top:14px!important;
+  width:auto!important;height:12px!important;padding:0 22px!important;gap:0!important;
+  grid-template-columns:repeat(5,1fr)!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important
+}
+body:has(.sting) .lightbar::before{
+  content:"";position:absolute;left:0;right:0;top:3px;height:1px;
+  background:rgba(18,32,29,.9);box-shadow:0 1px 0 rgba(255,255,255,.05)
+}
+body:has(.sting) .lightbar i,body:has(.sting) .lightbar b{
+  justify-self:center!important;position:relative!important;width:7px!important;height:9px!important;border-radius:48% 48% 58% 58%!important;
+  opacity:.5!important;transform:translate3d(0,0,0) scale(.94)!important;animation:arabwestCodeBulb 5.8s var(--lamp-delay,0s) var(--ease-in-out,cubic-bezier(.77,0,.175,1)) infinite!important
+}
+body:has(.sting) .lightbar i::before,body:has(.sting) .lightbar b::before{content:"";position:absolute;left:2px;right:2px;top:-2px;height:2px;border-radius:1px;background:#31443d}
+body:has(.sting) .lightbar i:nth-child(1){--lamp:#ee5c68;--lamp-delay:-1.2s;background:var(--lamp)!important}
+body:has(.sting) .lightbar i:nth-child(2){--lamp:#e7b85f;--lamp-delay:-3.7s;background:var(--lamp)!important}
+body:has(.sting) .lightbar b{--lamp:#62c98f;--lamp-delay:-.4s;background:var(--lamp)!important}
+body:has(.sting) .lightbar i:nth-child(4){--lamp:#67d8df;--lamp-delay:-4.6s;background:var(--lamp)!important}
+body:has(.sting) .lightbar i:nth-child(5){--lamp:#b58be4;--lamp-delay:-2.5s;background:var(--lamp)!important}
+body.play:has(.sting) .lockup{animation:arabwestCodeEnter .5s var(--ease-out,cubic-bezier(.23,1,.32,1)) both!important}
+body.leaving:has(.sting) .lockup{animation:arabwestCodeExit .28s var(--ease-out,cubic-bezier(.23,1,.32,1)) both!important}
+
+@keyframes arabwestBulb{
+  0%,34%,100%{opacity:.42;transform:translate3d(0,0,0) scale(.94);box-shadow:0 0 3px color-mix(in srgb,var(--bulb) 50%,transparent)}
+  43%,58%{opacity:1;transform:translate3d(0,1px,0) scale(1);box-shadow:0 0 7px var(--bulb),0 0 12px color-mix(in srgb,var(--bulb) 35%,transparent)}
+  72%{opacity:.62;transform:translate3d(0,0,0) scale(.97)}
+}
+@keyframes arabwestChatBulbs{0%,38%,100%{opacity:.34;transform:translate3d(0,0,0)}48%,68%{opacity:.78;transform:translate3d(1px,0,0)}}
+@keyframes arabwestCodeBulb{
+  0%,36%,100%{opacity:.38;transform:translate3d(0,0,0) scale(.94);box-shadow:0 0 3px color-mix(in srgb,var(--lamp) 45%,transparent)}
+  45%,64%{opacity:1;transform:translate3d(0,1px,0) scale(1);box-shadow:0 0 8px var(--lamp),0 0 14px color-mix(in srgb,var(--lamp) 38%,transparent)}
+  78%{opacity:.58;transform:translate3d(0,0,0) scale(.97)}
+}
+@keyframes arabwestCodeEnter{from{opacity:0;transform:translate3d(-50%,14px,0) scale(.97)}to{opacity:1;transform:translate3d(-50%,0,0) scale(1)}}
+@keyframes arabwestCodeExit{from{opacity:1;transform:translate3d(-50%,0,0) scale(1)}to{opacity:0;transform:translate3d(-50%,-12px,0) scale(.98)}}
+
+body.performance-mode .seasonal-snow{display:none!important}
+body.performance-mode .seasonal-garland i,body.performance-mode:has(.sting) .lightbar i,body.performance-mode:has(.sting) .lightbar b{animation:none!important;opacity:.72!important;transform:none!important}
+@media(prefers-reduced-motion:reduce){
+  .gameplay-view .seasonal-ledge,.gameplay-view .seasonal-ledge::after,.gameplay-view .seasonal-garland i,.gameplay-view .radio-message::before,.gameplay-view .radio-message::after,
+  body:has(.sting) .lightbar i,body:has(.sting) .lightbar b{animation:none!important;transform:none!important}
+  .gameplay-view .seasonal-ledge{opacity:.78!important}.gameplay-view .seasonal-garland i,body:has(.sting) .lightbar i,body:has(.sting) .lightbar b{opacity:.72!important}
+}
+
+/* Full-canvas festive perimeter — bright at the edges, never across gameplay. */
+.gameplay-view .seasonal-perimeter{position:fixed;z-index:2147482998;inset:7px;pointer-events:none;contain:layout style}
+.gameplay-view .seasonal-perimeter>span{position:absolute;display:flex;align-items:center;justify-content:space-around}
+.gameplay-view .seasonal-perimeter>span::before{content:"";position:absolute;background:rgba(18,32,29,.92);box-shadow:0 1px rgba(255,255,255,.08)}
+.gameplay-view .seasonal-perimeter-top,.gameplay-view .seasonal-perimeter-bottom{left:0;right:0;height:12px}
+.gameplay-view .seasonal-perimeter-top{top:0}.gameplay-view .seasonal-perimeter-bottom{bottom:0;transform:rotate(180deg)}
+.gameplay-view .seasonal-perimeter-top::before,.gameplay-view .seasonal-perimeter-bottom::before{left:0;right:0;top:2px;height:1px}
+.gameplay-view .seasonal-perimeter-left,.gameplay-view .seasonal-perimeter-right{top:12px;bottom:12px;width:12px;flex-direction:column}
+.gameplay-view .seasonal-perimeter-left{left:0}.gameplay-view .seasonal-perimeter-right{right:0;transform:rotate(180deg)}
+.gameplay-view .seasonal-perimeter-left::before,.gameplay-view .seasonal-perimeter-right::before{top:0;bottom:0;left:2px;width:1px}
+.gameplay-view .seasonal-perimeter i{
+  position:relative;z-index:1;display:block;width:7px;height:10px;border-radius:48% 48% 60% 60%;
+  background:var(--bulb);opacity:.58;transform:translate3d(0,0,0) scale(.94);
+  box-shadow:0 0 5px var(--bulb),0 0 11px color-mix(in srgb,var(--bulb) 54%,transparent);
+  animation:arabwestPerimeterBulb 3.8s var(--bulb-delay) var(--ease-in-out,cubic-bezier(.77,0,.175,1)) infinite
+}
+.gameplay-view .seasonal-perimeter i::before{content:"";position:absolute;left:2px;right:2px;top:-2px;height:2px;border-radius:1px;background:#31443d}
+.gameplay-view .seasonal-perimeter i:nth-child(3n){animation-duration:4.6s}.gameplay-view .seasonal-perimeter i:nth-child(4n+1){animation-duration:5.2s}
+.gameplay-view .seasonal-garland i{opacity:.62!important;box-shadow:0 0 5px var(--bulb),0 0 10px color-mix(in srgb,var(--bulb) 48%,transparent)!important;animation-duration:4.4s!important}
+body:has(.sting) .lightbar i,body:has(.sting) .lightbar b{opacity:.62!important;box-shadow:0 0 5px var(--lamp),0 0 10px color-mix(in srgb,var(--lamp) 45%,transparent)!important;animation-duration:4.4s!important}
+@keyframes arabwestPerimeterBulb{
+  0%,27%,100%{opacity:.42;transform:translate3d(0,0,0) scale(.92);box-shadow:0 0 3px var(--bulb)}
+  36%,58%{opacity:1;transform:translate3d(0,1px,0) scale(1.08);box-shadow:0 0 9px var(--bulb),0 0 18px color-mix(in srgb,var(--bulb) 62%,transparent)}
+  70%{opacity:.7;transform:translate3d(0,0,0) scale(.98)}
+}
+body.performance-mode .seasonal-perimeter i{animation:none!important;opacity:.72!important;transform:none!important;box-shadow:0 0 5px var(--bulb)!important}
+@media(prefers-reduced-motion:reduce){.gameplay-view .seasonal-perimeter i{animation:none!important;opacity:.72!important;transform:none!important}}
+
+/* Environmental winter layer: accumulation, webcam frost and quiet city light. */
+.gameplay-view .seasonal-environment{position:fixed;z-index:2147482997;inset:0;overflow:hidden;pointer-events:none;contain:strict}
+.gameplay-view .seasonal-mound{position:absolute;width:190px;height:58px;opacity:.52;transform-origin:center bottom;animation:seasonalAccumulate 72s var(--phase) var(--ease-in-out,cubic-bezier(.77,0,.175,1)) infinite}
+.gameplay-view .seasonal-mound::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 28% 100%,rgba(250,254,255,.88),rgba(211,236,245,.5) 52%,transparent 70%),radial-gradient(ellipse at 74% 100%,rgba(250,254,255,.78),rgba(202,230,240,.35) 54%,transparent 72%);filter:drop-shadow(0 -1px 1px rgba(255,255,255,.2))}
+.gameplay-view .seasonal-mound-nw{left:-55px;top:-24px;transform-origin:left top}.gameplay-view .seasonal-mound-ne{right:-55px;top:-24px;transform-origin:right top}.gameplay-view .seasonal-mound-sw{left:-55px;bottom:-8px;transform-origin:left bottom}.gameplay-view .seasonal-mound-se{right:-55px;bottom:-8px;transform-origin:right bottom}
+.gameplay-view .seasonal-webcam-frost{position:absolute;z-index:7;inset:2px;pointer-events:none;overflow:hidden}
+.gameplay-view .seasonal-webcam-frost i{position:absolute;width:74px;height:74px;opacity:.16;background:radial-gradient(circle at 10% 10%,rgba(238,251,255,.76),transparent 42%),repeating-conic-gradient(from 20deg at 10% 10%,rgba(220,245,252,.4) 0 2deg,transparent 2deg 18deg);filter:drop-shadow(0 0 2px rgba(114,234,255,.22));animation:webcamFrostGrow 38s var(--frost-delay,0s) var(--ease-in-out,cubic-bezier(.77,0,.175,1)) infinite}
+.gameplay-view .seasonal-webcam-frost i:nth-child(1){left:-8px;top:-8px;--frost-delay:-2s}.gameplay-view .seasonal-webcam-frost i:nth-child(2){right:-8px;top:-8px;transform:rotate(90deg);--frost-delay:-11s}.gameplay-view .seasonal-webcam-frost i:nth-child(3){right:-8px;bottom:-8px;transform:rotate(180deg);--frost-delay:-19s}.gameplay-view .seasonal-webcam-frost i:nth-child(4){left:-8px;bottom:-8px;transform:rotate(270deg);--frost-delay:-29s}
+.gameplay-view .seasonal-webcam-frost::after{content:"";position:absolute;left:-18%;top:1px;width:20%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.92),rgba(114,234,255,.45),transparent);opacity:0;animation:webcamIceGlint 11s 3s var(--ease-in-out,cubic-bezier(.77,0,.175,1)) infinite}
+.gameplay-view .seasonal-city{position:absolute;inset:0;opacity:.42}.gameplay-view .seasonal-city>i{position:absolute;left:var(--city-x);top:var(--city-y);width:2px;height:2px;border-radius:50%;background:#ffd986;box-shadow:0 0 6px #ffad55;animation:cityWindow 7.6s var(--city-delay) var(--ease-in-out,cubic-bezier(.77,0,.175,1)) infinite}
+.gameplay-view .seasonal-palm{position:absolute;bottom:11px;width:26px;height:52px;opacity:.13;border-left:2px solid rgba(255,217,134,.7)}
+.gameplay-view .seasonal-palm::before{content:"";position:absolute;left:-15px;top:-5px;width:31px;height:19px;background:repeating-conic-gradient(from 10deg at 50% 100%,rgba(255,217,134,.72) 0 5deg,transparent 5deg 29deg);border-radius:50%}.gameplay-view .seasonal-palm::after{content:"";position:absolute;left:-4px;top:5px;width:7px;height:38px;background:radial-gradient(circle,#ff405b 0 2px,transparent 2.5px) 0 0/7px 11px repeat-y}.gameplay-view .seasonal-palm-left{left:20px}.gameplay-view .seasonal-palm-right{right:18px;transform:scaleX(-1)}
+
+/* Coordinated Code West handoff and occasional patrol sweep. */
+.gameplay-view .seasonal-perimeter{transition:opacity 240ms ease,filter 240ms ease}.gameplay-view.seasonal-code-focus .seasonal-perimeter{opacity:.3;filter:saturate(.65)}.gameplay-view.seasonal-code-focus .seasonal-perimeter-bottom{opacity:1;filter:saturate(1.3)}
+.gameplay-view.seasonal-code-focus .seasonal-perimeter-bottom i{animation:codeHandoff 1.15s calc(var(--bulb-delay)*.18) var(--ease-in-out,cubic-bezier(.77,0,.175,1)) 3!important}
+.gameplay-view.seasonal-patrol .seasonal-perimeter i{animation:patrolHoliday 1.65s var(--bulb-delay) var(--ease-in-out,cubic-bezier(.77,0,.175,1)) 4!important}.gameplay-view.seasonal-patrol .seasonal-perimeter i:nth-child(odd){--patrol:#ff304f}.gameplay-view.seasonal-patrol .seasonal-perimeter i:nth-child(even){--patrol:#28dfff}
+
+/* Festive hierarchy: tiny identifying details, no larger cards. */
+.gameplay-view .radio-message{--festive-mark:#c9d8dc}.gameplay-view .radio-message[data-rank="sub"]{--festive-mark:#ffd447}.gameplay-view .radio-message[data-rank="vip"]{--festive-mark:#ff3baa}.gameplay-view .radio-message[data-rank="mod"]{--festive-mark:#28e59b}.gameplay-view .radio-message[data-rank="command"]{--festive-mark:#ff304f}
+.gameplay-view .radio-message .radio-rank::before{content:"✦";margin-right:4px;color:var(--festive-mark);font-size:8px;text-shadow:0 0 5px var(--festive-mark)}.gameplay-view .radio-message.seasonal-featured-chat{box-shadow:inset 3px 0 var(--festive-mark),inset 0 1px rgba(255,255,255,.12),0 8px 18px rgba(0,0,0,.18)!important}
+.gameplay-view .alert-card[data-type="follow"]{--alert-festive:#28e59b}.gameplay-view .alert-card[data-type="subscriber"],.gameplay-view .alert-card[data-type="sub"]{--alert-festive:#ffd447}.gameplay-view .alert-card::after{content:"✦";position:absolute;right:12px;top:9px;color:var(--alert-festive,#eefbff);font-size:11px;text-shadow:0 0 7px var(--alert-festive,#eefbff);opacity:.78}
+
+/* Milestones get one short wanted-level celebration and a perimeter chase. */
+.gameplay-view.seasonal-milestone .seasonal-perimeter i{animation:milestoneChase 1.25s calc(var(--bulb-delay)*.14) var(--ease-in-out,cubic-bezier(.77,0,.175,1)) 4!important}.gameplay-view.seasonal-milestone .milestone-card::after{content:"★ ★ ★";position:absolute;right:12px;top:10px;color:#ffd447;letter-spacing:.18em;text-shadow:0 0 7px rgba(255,212,71,.68);animation:milestoneStars .5s var(--ease-out,cubic-bezier(.23,1,.32,1)) both}
+
+@keyframes seasonalAccumulate{0%,100%{opacity:.18;transform:scale3d(.82,.58,1)}38%,67%{opacity:.58;transform:scale3d(1,1,1)}82%{opacity:.3;transform:scale3d(.9,.72,1)}}
+@keyframes webcamFrostGrow{0%,100%{opacity:.09;clip-path:circle(20% at 10% 10%)}42%,72%{opacity:.27;clip-path:circle(74% at 10% 10%)}}
+@keyframes webcamIceGlint{0%,20%,100%{opacity:0;transform:translate3d(0,0,0)}34%{opacity:.72}62%{opacity:.12;transform:translate3d(560%,0,0)}}
+@keyframes cityWindow{0%,34%,100%{opacity:.18;transform:scale(.92)}48%,70%{opacity:.8;transform:scale(1.08)}}
+@keyframes codeHandoff{0%,100%{opacity:.32;transform:translate3d(0,0,0) scale(.94)}48%{opacity:1;transform:translate3d(0,-2px,0) scale(1.12);box-shadow:0 0 10px var(--bulb),0 0 20px color-mix(in srgb,var(--bulb) 58%,transparent)}}
+@keyframes patrolHoliday{0%,100%{background:var(--bulb);opacity:.38;box-shadow:0 0 3px var(--bulb)}45%,62%{background:var(--patrol);opacity:1;box-shadow:0 0 11px var(--patrol),0 0 22px color-mix(in srgb,var(--patrol) 55%,transparent)}}
+@keyframes milestoneChase{0%,100%{opacity:.35;transform:scale(.94)}44%,65%{opacity:1;transform:scale(1.15);box-shadow:0 0 11px #ffd447,0 0 22px rgba(255,212,71,.5)}}
+@keyframes milestoneStars{from{opacity:0;transform:translate3d(0,6px,0) scale(.95)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+body.performance-mode .seasonal-environment{display:none!important}body.performance-mode .seasonal-perimeter{transition:none!important}
+@media(prefers-reduced-motion:reduce){.gameplay-view .seasonal-mound,.gameplay-view .seasonal-webcam-frost i,.gameplay-view .seasonal-webcam-frost::after,.gameplay-view .seasonal-city>i,.gameplay-view.seasonal-code-focus .seasonal-perimeter-bottom i,.gameplay-view.seasonal-patrol .seasonal-perimeter i,.gameplay-view.seasonal-milestone .seasonal-perimeter i,.gameplay-view.seasonal-milestone .milestone-card::after{animation:none!important;transform:none!important}.gameplay-view .seasonal-mound{opacity:.34!important}.gameplay-view .seasonal-webcam-frost i{opacity:.17!important;clip-path:circle(54% at 10% 10%)!important}}
+
+/* Black-background correction: crisp snow and compact halos, no fog patches. */
+.gameplay-view .seasonal-mound{width:150px!important;height:34px!important;opacity:.44!important;overflow:hidden!important}
+.gameplay-view .seasonal-mound::before{
+  inset:5px 0 0!important;
+  background:linear-gradient(180deg,rgba(249,253,255,.92),rgba(214,234,241,.72))!important;
+  clip-path:polygon(0 64%,8% 42%,17% 56%,27% 30%,38% 51%,49% 22%,61% 48%,72% 31%,84% 54%,93% 38%,100% 60%,100% 100%,0 100%)!important;
+  filter:none!important;box-shadow:none!important
+}
+.gameplay-view .seasonal-mound-nw,.gameplay-view .seasonal-mound-ne{top:-13px!important}.gameplay-view .seasonal-mound-sw,.gameplay-view .seasonal-mound-se{bottom:-4px!important}
+.gameplay-view .seasonal-perimeter i{
+  box-shadow:0 0 3px var(--bulb),0 0 6px color-mix(in srgb,var(--bulb) 42%,transparent)!important
+}
+.gameplay-view .seasonal-garland i{box-shadow:0 0 3px var(--bulb),0 0 5px color-mix(in srgb,var(--bulb) 38%,transparent)!important}
+.gameplay-view .seasonal-snow i{box-shadow:none!important}
+@keyframes arabwestPerimeterBulb{
+  0%,27%,100%{opacity:.42;transform:translate3d(0,0,0) scale(.92);box-shadow:0 0 2px var(--bulb)}
+  36%,58%{opacity:1;transform:translate3d(0,1px,0) scale(1.08);box-shadow:0 0 4px var(--bulb),0 0 7px color-mix(in srgb,var(--bulb) 45%,transparent)}
+  70%{opacity:.7;transform:translate3d(0,0,0) scale(.98)}
+}
+
+/* Snow needs a physical ledge. Remove floating canvas-corner wedges. */
+.gameplay-view .seasonal-mound{display:none!important}
+.gameplay-view .seasonal-ledge{
+  height:8px!important;opacity:.76!important;overflow:hidden!important
+}
+.gameplay-view .seasonal-ledge::before{
+  background:linear-gradient(180deg,rgba(250,254,255,.94),rgba(211,235,243,.68))!important;
+  clip-path:polygon(0 45%,5% 35%,11% 52%,18% 28%,25% 48%,33% 34%,42% 54%,50% 25%,59% 47%,67% 31%,75% 52%,83% 29%,91% 48%,100% 36%,100% 100%,0 100%)!important;
+  filter:none!important
+}
+
+/* Final cascade guard: semantic tally icons must survive legacy compact modes. */
+.gameplay-view .shift-score{height:56px!important;min-height:56px!important;grid-template-columns:72px 72px 96px 104px minmax(0,1fr)!important;gap:5px!important;padding:7px 10px!important}
+.gameplay-view .shift-stat{display:grid!important;grid-template-columns:30px minmax(0,1fr)!important;align-items:center!important;width:auto!important;min-height:40px!important;margin:0!important;padding:0 5px!important;gap:7px!important}
+.gameplay-view .shift-stat>i{display:grid!important;place-items:center!important;width:30px!important;height:30px!important;background:rgba(8,11,16,.46)!important;border:1px solid rgba(255,241,220,.18)!important;border-radius:4px!important}
+.gameplay-view .shift-stat>i svg{display:block!important;width:19px!important;height:19px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+.gameplay-view .shift-alpha>i{color:var(--aw-cyan)!important}.gameplay-view .shift-bravo>i{color:var(--aw-coral)!important}.gameplay-view .shift-doorcheck>i{color:var(--aw-gold)!important}.gameplay-view .shift-impound>i{color:#fff!important}
+.gameplay-view .shift-stat span{display:grid!important;align-content:center!important;gap:2px!important;height:auto!important;min-width:0!important;overflow:visible!important}
+.gameplay-view .shift-stat small{font-size:9px!important;line-height:10px!important}.gameplay-view .shift-stat b{font-size:24px!important;line-height:24px!important}
+.gameplay-view .impound-economy{display:grid!important;align-content:center!important;margin:0!important;padding:2px 0 1px 15px!important;overflow:visible!important}.gameplay-view .impound-economy small{font-size:9px!important;line-height:10px!important}.gameplay-view .impound-economy b{font-size:25px!important;line-height:26px!important;white-space:nowrap!important}
+
+/* Subtle optical vignette: darkens only the outer frame, never the action. */
+.gameplay-view .aw-ambient::after{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 47%,transparent 0,transparent 58%,rgba(4,7,12,.055) 76%,rgba(3,5,9,.17) 100%);opacity:.9}
+body.performance-mode .aw-ambient::after{background:radial-gradient(ellipse at 50% 47%,transparent 0,transparent 62%,rgba(3,5,9,.12) 100%)}
+
+

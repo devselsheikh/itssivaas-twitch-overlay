@@ -1,0 +1,437 @@
+/* DPD Premium Broadcast HUD — canonical gameplay presentation layer. */
+.gameplay-view {
+  --hud-ink: rgba(8, 11, 13, .88);
+  --hud-deep: rgba(16, 20, 22, .94);
+  --hud-line: rgba(238, 232, 218, .22);
+  --hud-paper: #f1ede4;
+  --hud-muted: #a9aaa4;
+  --hud-gold: #d9ab57;
+  --hud-cyan: #69b7bc;
+  --hud-red: #cb4354;
+  --hud-ease: cubic-bezier(.23, 1, .32, 1);
+}
+
+/* Remove abandoned surface decorations and costly ambient effects. */
+.gameplay-view .surface-hud,
+.gameplay-view .telemetry-scan,
+.gameplay-view .cam-signal,
+.gameplay-view .activity-chip,
+.gameplay-view .game-chat::before,
+.gameplay-view .game-chat::after,
+.gameplay-view .game-chat footer {
+  display: none !important;
+}
+
+/* Two edge-anchored instruments; the center stays completely open for gameplay. */
+.gameplay-view .bodycam-bar {
+  position: absolute;
+  inset: 34px 30px auto;
+  z-index: 12;
+  width: auto;
+  height: 82px;
+  overflow: visible;
+  pointer-events: none;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  clip-path: none;
+  filter: none;
+}
+
+.gameplay-view .axon-zones,
+.gameplay-view .axon-readout {
+  position: absolute;
+  top: 0;
+  height: 72px;
+  box-sizing: border-box;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.035), transparent 34%),
+    linear-gradient(106deg, var(--hud-deep), var(--hud-ink));
+  border: 1px solid var(--hud-line);
+  box-shadow: inset 0 1px rgba(255,255,255,.04), 0 8px 20px rgba(0,0,0,.2);
+  color: var(--hud-paper);
+  filter: none;
+}
+
+.gameplay-view .axon-zones {
+  left: 0;
+  width: 390px;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-content: center;
+  padding: 11px 72px 12px 20px;
+  border-left: 4px solid var(--hud-red);
+  clip-path: polygon(0 0, calc(100% - 46px) 0, 100% 50%, calc(100% - 46px) 100%, 0 100%);
+}
+
+.gameplay-view .axon-readout {
+  right: 0;
+  left: auto;
+  width: 430px;
+  padding: 10px 82px 9px 76px;
+  border-right: 4px solid var(--hud-cyan);
+  clip-path: polygon(46px 0, 100% 0, 100% 100%, 46px 100%, 0 50%);
+  text-align: left;
+}
+
+.gameplay-view .axon-zones::before,
+.gameplay-view .axon-zones::after,
+.gameplay-view .axon-readout::before,
+.gameplay-view .axon-readout::after { display: none !important; }
+
+.gameplay-view .axon-zones small {
+  grid-column: auto;
+  margin: 0 0 7px;
+  color: var(--hud-paper);
+  font: 14px/1 Shoulders, Impact, sans-serif;
+  letter-spacing: .12em;
+  white-space: nowrap;
+}
+
+.gameplay-view .axon-zones span {
+  display: grid !important;
+  grid-template-columns: 27px auto 1fr;
+  align-items: baseline;
+  gap: 10px;
+  color: var(--hud-muted);
+  font: 11px/1 Consolas, monospace !important;
+  letter-spacing: .12em !important;
+}
+
+.gameplay-view .axon-zones b {
+  margin: 0;
+  color: var(--hud-paper);
+  font: 21px/.9 Shoulders, Impact, sans-serif;
+  letter-spacing: .045em;
+}
+
+.gameplay-view .axon-zones i,
+.gameplay-view .axon-time i {
+  color: var(--hud-gold);
+  font-size: 9px;
+  font-style: normal;
+  letter-spacing: .12em;
+  white-space: nowrap;
+}
+
+.gameplay-view .axon-date {
+  display: inline-block !important;
+  margin: 0 10px 3px 0 !important;
+  color: var(--hud-muted) !important;
+  font: 11px/1 Consolas, monospace !important;
+}
+
+.gameplay-view .axon-time {
+  display: inline-flex !important;
+  align-items: baseline;
+  gap: 8px;
+  color: var(--hud-paper);
+  font: 21px/.95 Shoulders, Impact, sans-serif !important;
+  letter-spacing: .045em;
+}
+
+.gameplay-view .axon-device {
+  display: block;
+  margin-top: 7px !important;
+  color: var(--hud-paper) !important;
+  font: 11px/1 Consolas, monospace !important;
+  letter-spacing: .1em !important;
+}
+
+.gameplay-view .axon-device strong { color: var(--hud-cyan); }
+.gameplay-view .axon-record { left: 76px; bottom: 8px; color: var(--hud-muted) !important; font-size: 9px !important; }
+.gameplay-view .rec-dot { animation: premiumRec 1.8s steps(1, end) infinite; box-shadow: none; }
+.gameplay-view .axon-zones .rec-dot { animation: none; opacity: 1; }
+.gameplay-view .axon-mark { right: 15px; top: 10px; width: 50px; height: 50px; filter: none; }
+.gameplay-view .axon-mark path { fill: var(--hud-gold); stroke: #2e281c; }
+
+@keyframes premiumRec { 50% { opacity: .28; } }
+
+/* Event takeover occupies the open center and never competes with reminders. */
+.gameplay-view .axon-event {
+  left: 50%;
+  top: 5px;
+  width: 560px;
+  min-height: 62px;
+  padding: 10px 54px;
+  transform: translate3d(-50%, -8px, 0) scale(.97);
+  opacity: 0;
+  background: linear-gradient(90deg, transparent, rgba(10,13,15,.95) 14%, rgba(10,13,15,.95) 86%, transparent);
+  border-bottom: 1px solid var(--hud-gold);
+  text-align: center;
+  transition: transform 240ms var(--hud-ease), opacity 180ms var(--hud-ease);
+}
+
+.gameplay-view .axon-event.show { transform: translate3d(-50%, 0, 0) scale(1); opacity: 1; }
+.gameplay-view .bodycam-bar.event-live .axon-zones,
+.gameplay-view .bodycam-bar.event-live .axon-readout { opacity: .5; transition: opacity 180ms ease; }
+
+/* Heat is readable at native 1080p and visually subordinate to gameplay. */
+.gameplay-view .patrol-heat {
+  left: 30px;
+  top: 120px;
+  width: 300px;
+  min-height: 46px;
+  padding: 9px 18px 10px;
+  background: linear-gradient(105deg, rgba(17,21,22,.9), rgba(9,12,13,.76));
+  border: 1px solid rgba(238,232,218,.14);
+  border-left: 3px solid var(--hud-gold);
+  clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 50%, calc(100% - 22px) 100%, 0 100%);
+  box-shadow: 0 6px 16px rgba(0,0,0,.16);
+}
+.gameplay-view .patrol-heat small { color: var(--hud-gold); font-size: 10px; }
+.gameplay-view .patrol-heat b { color: var(--hud-muted); font-size: 9px; }
+.gameplay-view .heat-stars { font-size: 13px; }
+
+/* Shift score: static tactical instrument; motion occurs only on a new call. */
+.gameplay-view .shift-score {
+  position: absolute;
+  z-index: 10;
+  left: 30px;
+  top: auto;
+  bottom: 342px;
+  width: 182px;
+  padding: 11px 12px 10px;
+  color: var(--hud-paper);
+  background: linear-gradient(112deg, rgba(17,21,22,.94), rgba(8,11,13,.84));
+  border: 1px solid rgba(238,232,218,.16);
+  border-left: 3px solid var(--hud-cyan);
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+  box-shadow: 0 7px 18px rgba(0,0,0,.17);
+  transform: translate3d(0,0,0);
+  transition: transform 240ms var(--hud-ease), border-color 180ms ease;
+}
+.gameplay-view .shift-score header { margin-bottom: 9px; padding-bottom: 7px; border-bottom: 1px solid rgba(238,232,218,.12); }
+.gameplay-view .shift-score header small { display: block; color: var(--hud-cyan); font: 8px/1 Consolas,monospace; letter-spacing: .13em; }
+.gameplay-view .shift-score header b { display: block; margin-top: 4px; font: 16px/1 Shoulders,Impact,sans-serif; letter-spacing: .08em; }
+.gameplay-view .shift-stat { display: grid; grid-template-columns: 30px 1fr; align-items: center; gap: 9px; min-height: 39px; }
+.gameplay-view .shift-stat > i { display: grid; place-items: center; width: 27px; height: 27px; color: #091011; background: var(--hud-cyan); font: 18px/1 Shoulders,Impact,sans-serif; font-style: normal; clip-path: polygon(0 0, 78% 0, 100% 22%, 100% 100%, 0 100%); }
+.gameplay-view .shift-bravo > i { color: #160c0d; background: var(--hud-red); }
+.gameplay-view .shift-impound { margin-top: 3px; padding-top: 6px; border-top: 1px solid rgba(238,232,218,.08); }
+.gameplay-view .shift-impound > i { color: #171108; background: var(--hud-gold); }
+.gameplay-view .impound-economy { display: grid; grid-template-columns: 1fr; gap: 5px; margin-top: 6px; padding: 9px 0 2px; border-top: 1px solid rgba(238,232,218,.12); }
+.gameplay-view .impound-economy small { color: var(--hud-muted); font: 10px/1.15 Consolas,monospace; letter-spacing: .07em; white-space: nowrap; }
+.gameplay-view .impound-economy b { color: var(--hud-gold); font: 24px/.95 Shoulders,Impact,sans-serif; letter-spacing: .035em; }
+.gameplay-view .shift-stat span { display: flex; align-items: baseline; justify-content: space-between; }
+.gameplay-view .shift-stat small { color: var(--hud-muted); font: 9px/1 Consolas,monospace; letter-spacing: .12em; }
+.gameplay-view .shift-stat b { color: var(--hud-paper); font: 25px/.9 Shoulders,Impact,sans-serif; }
+.gameplay-view .shift-score footer { margin-top: 7px; padding-top: 7px; overflow: hidden; color: var(--hud-gold); border-top: 1px solid rgba(238,232,218,.1); font: 8px/1.2 Consolas,monospace; letter-spacing: .08em; text-overflow: ellipsis; white-space: nowrap; }
+.gameplay-view .shift-score.signal { transform: translate3d(5px,0,0); border-left-color: var(--hud-gold); }
+.gameplay-view .shift-score[data-signal="bravo"].signal { border-left-color: var(--hud-red); }
+.gameplay-view .shift-score[data-signal="impound"].signal { border-left-color: var(--hud-gold); }
+
+/* Facecam uses a single compositor-only scan; no filters or stacked loops. */
+.gameplay-view .facecam {
+  left: 30px;
+  bottom: 30px;
+  width: 510px;
+  height: 300px;
+  border: 1px solid rgba(238,232,218,.27);
+  background: transparent;
+  box-shadow: inset 0 -74px rgba(8,11,13,.94), 0 10px 26px rgba(0,0,0,.14);
+}
+.gameplay-view .facecam::before { border: 0; border-left: 4px solid var(--hud-red); }
+.gameplay-view .facecam::after { border-color: var(--hud-cyan); }
+.gameplay-view .facecam > b { color: var(--hud-paper); font-size: 24px; letter-spacing: .075em; }
+.gameplay-view .facecam > b::before { color: var(--hud-gold); }
+.gameplay-view .facecam > span { color: var(--hud-muted); font-size: 11px; }
+.gameplay-view .support-rotation {
+  position: absolute;
+  z-index: 6;
+  inset: auto 1px 1px;
+  display: grid;
+  grid-template-columns: 158px minmax(0,1fr) 66px;
+  align-items: center;
+  gap: 13px;
+  height: 72px;
+  padding: 7px 13px 7px 0;
+  overflow: hidden;
+  background: rgba(8,11,13,.95);
+  contain: layout paint style;
+}
+.gameplay-view .support-rotation::before,
+.gameplay-view .support-rotation::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 4px;
+  bottom: 0;
+  width: 54%;
+  pointer-events: none;
+  opacity: .12;
+  will-change: transform, opacity;
+}
+.gameplay-view .support-rotation::before {
+  left: -54%;
+  background: linear-gradient(90deg,transparent 4%,rgba(255,29,64,.55) 72%,transparent);
+  animation: supportPoliceRed 5.6s linear infinite;
+}
+.gameplay-view .support-rotation::after {
+  right: -54%;
+  background: linear-gradient(270deg,transparent 4%,rgba(31,210,216,.48) 72%,transparent);
+  animation: supportPoliceBlue 5.6s linear 2.8s infinite;
+}
+.gameplay-view .support-class {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  align-content: center;
+  align-self: stretch;
+  gap: 3px;
+  min-width: 0;
+  padding: 8px 13px 7px 16px;
+  color: var(--hud-paper);
+  background: linear-gradient(105deg,rgba(112,23,37,.97),rgba(61,20,29,.97));
+  border-right: 3px solid var(--hud-gold);
+  transform: translate3d(0,0,0);
+  transition: transform 280ms var(--hud-ease);
+}
+.gameplay-view .support-class::after { content: ""; position: absolute; top: 0; right: -14px; width: 14px; height: 100%; background: rgba(61,20,29,.97); clip-path: polygon(0 0,100% 50%,0 100%); }
+.gameplay-view .support-class small { color: rgba(238,232,218,.7); font: 8px/1 Consolas,monospace; letter-spacing: .13em; white-space: nowrap; }
+.gameplay-view .support-class b { position: static; left: auto; bottom: auto; overflow: visible; color: var(--hud-paper); font: 22px/.86 Shoulders,Impact,sans-serif; letter-spacing: .035em; white-space: nowrap; }
+.gameplay-view .support-class em { color: var(--hud-gold); font: 8px/1 Consolas,monospace; font-style: normal; letter-spacing: .11em; white-space: nowrap; }
+.gameplay-view .support-copy { position: relative; z-index: 2; right: auto; bottom: auto; display: grid; align-content: center; min-width: 0; gap: 3px; transform: translate3d(0,0,0); opacity: 1; transition: transform 280ms var(--hud-ease), opacity 180ms var(--hud-ease); }
+.gameplay-view .support-copy small { color: var(--hud-cyan); font: 9px/1 Consolas,monospace; letter-spacing: .12em; }
+.gameplay-view .support-copy strong { overflow: hidden; color: var(--hud-paper); font: 29px/.82 Shoulders,Impact,sans-serif; letter-spacing: .04em; text-overflow: ellipsis; white-space: nowrap; }
+.gameplay-view .support-copy em { overflow: hidden; color: #bcb6ac; font: 11px/1 Consolas,monospace; font-style: normal; letter-spacing: .045em; text-overflow: ellipsis; white-space: nowrap; }
+.gameplay-view .support-rotation > time { position: relative; z-index: 2; display: grid; justify-items: end; align-content: center; gap: 5px; color: var(--hud-gold); white-space: nowrap; transform: translate3d(0,0,0); transition: transform 280ms var(--hud-ease), opacity 180ms var(--hud-ease); }
+.gameplay-view .support-rotation > time small { color: var(--hud-muted); font: 8px/1 Consolas,monospace; letter-spacing: .11em; }
+.gameplay-view .support-rotation > time b { position: static; left: auto; bottom: auto; color: var(--hud-gold); font: 13px/1 Shoulders,Impact,sans-serif; letter-spacing: .055em; }
+.gameplay-view .support-light { position: absolute; top: 0; width: 42%; height: 4px; opacity: .7; }
+.gameplay-view .support-red { left: 0; background: var(--hud-red); }
+.gameplay-view .support-blue { right: 0; background: var(--hud-cyan); }
+.gameplay-view .support-sweep { position: absolute; inset: 0; background: linear-gradient(90deg,transparent,rgba(238,232,218,.13),transparent); opacity: 0; transform: translate3d(-100%,0,0); pointer-events: none; }
+.gameplay-view .support-rotation.is-changing .support-copy { opacity: 0; transform: translate3d(-40px,0,0); }
+.gameplay-view .support-rotation.is-changing .support-class { transform: translate3d(342px,0,0); }
+.gameplay-view .support-rotation.is-changing > time { opacity: 0; transform: translate3d(18px,0,0); }
+.gameplay-view .support-rotation.is-changing .support-red { animation: supportRed 280ms cubic-bezier(.23,1,.32,1); }
+.gameplay-view .support-rotation.is-changing .support-blue { animation: supportBlue 280ms cubic-bezier(.23,1,.32,1); }
+.gameplay-view .support-rotation.is-changing .support-sweep { animation: supportSweep 280ms cubic-bezier(.23,1,.32,1); }
+.gameplay-view .support-rotation[data-type="follow"] .support-class { background: linear-gradient(105deg,rgba(23,93,94,.98),rgba(13,53,57,.98)); border-right-color: var(--hud-cyan); }
+.gameplay-view .support-rotation[data-type="follow"] .support-class::after { background: rgba(13,53,57,.98); }
+.gameplay-view .support-rotation[data-type="gift"] .support-class,
+.gameplay-view .support-rotation[data-type="support"] .support-class { color: #181109; background: linear-gradient(105deg,#d99a3d,#9c6725); border-right-color: #ffe0a8; }
+.gameplay-view .support-rotation[data-type="gift"] .support-class::after,
+.gameplay-view .support-rotation[data-type="support"] .support-class::after { background: #9c6725; }
+.gameplay-view .support-rotation[data-type="gift"] .support-class small,
+.gameplay-view .support-rotation[data-type="gift"] .support-class b,
+.gameplay-view .support-rotation[data-type="gift"] .support-class em,
+.gameplay-view .support-rotation[data-type="support"] .support-class small,
+.gameplay-view .support-rotation[data-type="support"] .support-class b,
+.gameplay-view .support-rotation[data-type="support"] .support-class em { color: #181109; }
+.gameplay-view .support-rotation[data-type="raid"] .support-class { background: linear-gradient(105deg,#8d1e30,#49141e); border-right-color: #ff667b; }
+.gameplay-view .support-rotation[data-type="raid"] .support-class::after { background: #49141e; }
+@keyframes supportSweep { from { opacity: 0; transform: translate3d(-100%,0,0); } 35% { opacity: 1; } to { opacity: 0; transform: translate3d(100%,0,0); } }
+@keyframes supportRed { from { opacity: .25; transform: scaleX(.45); transform-origin: left; } 45% { opacity: 1; } to { opacity: .7; transform: scaleX(1); transform-origin: left; } }
+@keyframes supportBlue { from { opacity: .25; transform: scaleX(.45); transform-origin: right; } 45% { opacity: 1; } to { opacity: .7; transform: scaleX(1); transform-origin: right; } }
+@keyframes supportPoliceRed { 0%,46% { opacity: .06; transform: translate3d(0,0,0); } 50% { opacity: .19; } 100% { opacity: .06; transform: translate3d(286%,0,0); } }
+@keyframes supportPoliceBlue { 0%,46% { opacity: .05; transform: translate3d(0,0,0); } 50% { opacity: .17; } 100% { opacity: .05; transform: translate3d(-286%,0,0); } }
+.gameplay-view .cam-scan {
+  display: block;
+  opacity: .2;
+  transform: translate3d(0, -100%, 0);
+  animation: premiumCamScan 9s linear infinite;
+  will-change: auto;
+}
+.gameplay-view .cam-corner { animation: none !important; filter: none !important; }
+@keyframes premiumCamScan { 0%, 68% { transform: translate3d(0, -100%, 0); opacity: 0; } 72% { opacity: .2; } 92% { transform: translate3d(0, 100%, 0); opacity: .12; } 100% { transform: translate3d(0, 100%, 0); opacity: 0; } }
+
+/* Content-sized radio cards: larger copy, predictable wrapping, no clipping. */
+.gameplay-view .game-chat {
+  right: 30px;
+  bottom: 30px;
+  width: 440px;
+  min-height: 0;
+  padding: 0;
+  overflow: visible;
+  background: none;
+  border: 0;
+  clip-path: none;
+}
+.gameplay-view .radio-stack { width: 100%; align-items: flex-end; gap: 8px; padding: 0; }
+.gameplay-view .radio-message,
+.gameplay-view .radio-message:nth-last-child(2),
+.gameplay-view .radio-message:nth-last-child(3) {
+  display: block;
+  width: fit-content;
+  min-width: 245px;
+  max-width: 430px;
+  padding: 10px 14px 11px;
+  opacity: 0;
+  transform: translate3d(18px, 4px, 0) scale(.98);
+  background: linear-gradient(105deg, rgba(18,22,24,.96), rgba(8,11,13,.92));
+  border: 1px solid rgba(238,232,218,.15);
+  border-right: 3px solid var(--sender, var(--hud-gold));
+  clip-path: polygon(13px 0, 100% 0, 100% 100%, 0 100%, 0 13px);
+  box-shadow: 0 7px 18px rgba(0,0,0,.2);
+  animation: none;
+  transition: transform 240ms var(--hud-ease), opacity 180ms var(--hud-ease);
+}
+.gameplay-view .radio-message.is-visible { opacity: 1; transform: translate3d(0,0,0) scale(1); }
+.gameplay-view .radio-message.is-leaving { opacity: 0; transform: translate3d(8px,-5px,0) scale(.99); transition-duration: 180ms; }
+.gameplay-view .radio-message:nth-last-child(2).is-visible { opacity: .9; }
+.gameplay-view .radio-message:nth-last-child(3).is-visible { opacity: .78; }
+.gameplay-view .radio-meta { display: flex; align-items: center; gap: 8px; width: 100%; margin: 0 0 6px; overflow: hidden; }
+.gameplay-view .radio-rank { flex: 0 0 auto; font-size: 9px; }
+.gameplay-view .radio-message .radio-meta b { min-width: 0; overflow: hidden; color: var(--sender,var(--hud-gold)); font-size: 14px; text-overflow: ellipsis; white-space: nowrap; }
+.gameplay-view .radio-message > span { display: block; max-width: 398px; color: var(--hud-paper); font-size: 16px; line-height: 1.25; overflow-wrap: anywhere; }
+.gameplay-view .chat-emote { width: 26px; height: 26px; vertical-align: -7px; }
+
+/* Transient cards share a safe lane beneath telemetry and above chat. */
+.gameplay-view .community-card { top: 124px; right: 30px; max-width: 520px; }
+.gameplay-view .alert-card { z-index: 30; }
+.gameplay-view .now-playing,
+.gameplay-view .song-queue { left: 566px; bottom: 30px; }
+
+/* OBS performance guardrails. */
+.gameplay-view .now-playing,
+.gameplay-view .song-queue,
+.gameplay-view .community-card,
+.gameplay-view .alert-card,
+.gameplay-view .reward-card,
+.gameplay-view .break-card { backdrop-filter: none !important; }
+
+.gameplay-view .reward-aftermath:not(.active),
+.gameplay-view .emoji-layer:empty,
+.gameplay-view .fx-chaos:empty { display: none; }
+
+/* Reward identities reuse the existing compositor-safe choreography. */
+.gameplay-view .reward-fx[data-effect="vip"] .fx-signature small { color: #f1c76d; text-shadow: 6px 6px #4b3510, 0 12px 34px #000; }
+.gameplay-view .reward-fx[data-effect="vip"] .reward-card { border-left-color: #f1c76d; }
+.gameplay-view .reward-fx[data-effect="challenge"] .fx-signature small,
+.gameplay-view .reward-fx[data-effect="jumpscare"] .fx-signature small,
+.gameplay-view .reward-fx[data-effect="jumpscare2"] .fx-signature small { color: #f1ede4; text-shadow: -6px 0 var(--hud-red), 6px 0 #17191a, 0 12px 34px #000; }
+.gameplay-view .reward-fx[data-effect="challenge"] .reward-card,
+.gameplay-view .reward-fx[data-effect="jumpscare"] .reward-card,
+.gameplay-view .reward-fx[data-effect="jumpscare2"] .reward-card { border-left-color: var(--hud-red); }
+.gameplay-view .reward-fx[data-effect="tase"] .fx-signature small { color: #dffcff; text-shadow: 0 0 18px var(--hud-cyan), 6px 6px #102f32; }
+.gameplay-view .reward-fx[data-effect="tase"] .reward-card,
+.gameplay-view .reward-fx[data-effect="megaphone"] .reward-card { border-left-color: var(--hud-cyan); }
+.gameplay-view .reward-fx[data-effect="nightstick"] .fx-signature small,
+.gameplay-view .reward-fx[data-effect="biker"] .fx-signature small,
+.gameplay-view .reward-fx[data-effect="doorcheck"] .fx-signature small,
+.gameplay-view .reward-fx[data-effect="megaphone"] .fx-signature small { color: var(--hud-paper); }
+
+.gameplay-view [aria-hidden="true"] .break-scan,
+.gameplay-view [aria-hidden="true"] .break-rec i,
+.gameplay-view [aria-hidden="true"] .community-siren i,
+.gameplay-view [aria-hidden="true"] .community-scan { animation: none !important; }
+
+html.aw-source-inactive .gameplay-view .cam-scan,
+html.aw-source-inactive .gameplay-view .rec-dot { animation-play-state: paused !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .gameplay-view .cam-scan { display: none; }
+  .gameplay-view .rec-dot { animation: none; }
+  .gameplay-view .axon-event,
+  .gameplay-view .radio-message,
+  .gameplay-view .shift-score { transform: none; transition: opacity 180ms ease; }
+  .gameplay-view .support-copy,
+  .gameplay-view .support-class { transform: none !important; transition: opacity 180ms ease; }
+  .gameplay-view .support-sweep { display: none; }
+  .gameplay-view .support-light,
+  .gameplay-view .support-class::after,
+  .gameplay-view .support-rotation::before,
+  .gameplay-view .support-rotation::after { animation: none !important; transform: none !important; }
+}

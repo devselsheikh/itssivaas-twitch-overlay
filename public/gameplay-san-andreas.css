@@ -1,0 +1,103 @@
+/* ARABWEST // SAN ANDREAS FOUNDATION
+   Presentation-only layer. Functionality remains owned by suite.js. */
+.gameplay-view{
+  --sa-black:#080a08;--sa-panel:rgba(8,10,8,.88);--sa-panel-soft:rgba(11,14,11,.72);
+  --sa-cream:#f0ead9;--sa-green:#87b83d;--sa-green-deep:#476a27;--sa-gold:#d9b76e;
+  --sa-red:#a83b35;--sa-line:rgba(240,234,217,.22);--sa-shadow:rgba(0,0,0,.72)
+}
+
+/* Layer contract: atmosphere sits over the game feed and below every HUD object. */
+.gameplay-view .aw-ambient{z-index:0!important}
+.gameplay-view .surface-hud{z-index:2!important}
+.gameplay-view .facecam{z-index:5!important}
+.gameplay-view .shift-score{z-index:10!important}
+.gameplay-view .game-chat{z-index:6!important}
+.gameplay-view .bodycam-bar{z-index:8!important}
+.gameplay-view .patrol-heat{z-index:7!important}
+.gameplay-view .now-playing{z-index:9!important}
+.gameplay-view .alert-card{z-index:30!important}
+
+/* Dark optical frame with a faint aged CRT texture. The center stays readable. */
+.gameplay-view .aw-ambient::after{
+  z-index:1!important;inset:0!important;opacity:1!important;
+  background:
+    linear-gradient(90deg,rgba(0,0,0,.34),transparent 10%,transparent 90%,rgba(0,0,0,.34)),
+    linear-gradient(180deg,rgba(0,0,0,.31),transparent 11%,transparent 88%,rgba(0,0,0,.38)),
+    radial-gradient(ellipse at 50% 48%,transparent 0,transparent 54%,rgba(0,0,0,.08) 68%,rgba(0,0,0,.32) 84%,rgba(0,0,0,.54) 100%)!important;
+  box-shadow:inset 0 0 115px 26px rgba(0,0,0,.34)!important
+}
+.gameplay-view .aw-ambient::before{
+  content:"";position:fixed;z-index:2;inset:0;pointer-events:none;opacity:.045;
+  background:repeating-linear-gradient(0deg,rgba(240,234,217,.22) 0,rgba(240,234,217,.22) 1px,transparent 1px,transparent 4px)
+}
+
+/* Classic HUD clusters: dark plates, cream type, green status, hard edges. */
+.gameplay-view .street-identity{
+  background:linear-gradient(100deg,rgba(4,6,4,.96),rgba(13,17,12,.84) 78%,transparent)!important;
+  border:1px solid rgba(240,234,217,.18)!important;border-left:5px solid var(--sa-green)!important;
+  border-radius:0!important;box-shadow:4px 5px 0 rgba(0,0,0,.28)!important;backdrop-filter:none!important
+}
+.gameplay-view .street-identity::after{height:3px!important;background:linear-gradient(90deg,var(--sa-green),var(--sa-gold) 62%,transparent)!important}
+.gameplay-view .street-identity>b{
+  color:var(--sa-cream)!important;font-family:Shoulders,Impact,sans-serif!important;
+  text-shadow:2px 2px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000!important
+}
+.gameplay-view .street-identity>i,.gameplay-view .street-identity>small{color:var(--sa-gold)!important}
+.gameplay-view .street-times span,.gameplay-view .street-times span:first-child,.gameplay-view .axon-readout{
+  background:linear-gradient(180deg,rgba(13,16,13,.91),rgba(5,7,5,.84))!important;
+  border:1px solid var(--sa-line)!important;border-bottom:3px solid var(--sa-green-deep)!important;
+  border-radius:0!important;box-shadow:3px 4px 0 rgba(0,0,0,.24)!important;backdrop-filter:none!important
+}
+.gameplay-view .street-times small,.gameplay-view .axon-date,.gameplay-view .axon-record{color:rgba(240,234,217,.72)!important}
+.gameplay-view .street-times b,.gameplay-view .axon-device{color:var(--sa-cream)!important;text-shadow:2px 2px 0 #000!important}
+.gameplay-view .axon-readout{border-right:4px solid var(--sa-gold)!important}
+.gameplay-view .axon-mark{fill:var(--sa-gold)!important}
+
+.gameplay-view .shift-score{
+  background:linear-gradient(180deg,rgba(10,13,10,.94),rgba(5,7,5,.86))!important;
+  border:1px solid rgba(240,234,217,.22)!important;border-top:3px solid var(--sa-green)!important;
+  border-radius:0!important;box-shadow:5px 6px 0 rgba(0,0,0,.26)!important;backdrop-filter:none!important
+}
+.gameplay-view .shift-score::after{background:var(--sa-gold)!important;opacity:.7!important;animation:none!important}
+.gameplay-view .shift-stat{background:none!important;border-right:1px solid rgba(240,234,217,.13)!important}
+.gameplay-view .shift-stat>i{background:#111511!important;border-color:rgba(240,234,217,.18)!important;border-radius:0!important;box-shadow:inset 0 0 0 1px rgba(0,0,0,.7)!important}
+.gameplay-view .shift-alpha>i,.gameplay-view .shift-doorcheck>i{color:var(--sa-green)!important}.gameplay-view .shift-bravo>i{color:var(--sa-red)!important}.gameplay-view .shift-impound>i{color:var(--sa-gold)!important}
+.gameplay-view .shift-stat small,.gameplay-view .impound-economy small{color:rgba(240,234,217,.68)!important}.gameplay-view .shift-stat b{color:var(--sa-cream)!important;text-shadow:2px 2px 0 #000!important}.gameplay-view .impound-economy b{color:var(--sa-gold)!important;text-shadow:2px 2px 0 #000!important}
+
+.gameplay-view .facecam{border-radius:0!important;border:2px solid rgba(240,234,217,.2)!important;border-left:4px solid var(--sa-green)!important;border-right:4px solid var(--sa-gold)!important;box-shadow:6px 7px 0 rgba(0,0,0,.28)!important}
+.gameplay-view .facecam::before{border-top-color:var(--sa-green)!important}
+.gameplay-view .facecam::after{background:linear-gradient(90deg,transparent,var(--sa-cream),var(--sa-green),transparent)!important;opacity:.55!important}
+.gameplay-view .support-rotation{background:linear-gradient(180deg,rgba(12,15,12,.96),rgba(5,7,5,.94))!important;border-top-color:rgba(240,234,217,.18)!important;backdrop-filter:none!important}
+.gameplay-view .support-class{background:#172014!important;border-right-color:var(--sa-green)!important;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%)!important}.gameplay-view .support-copy small{color:var(--sa-green)!important}.gameplay-view .support-copy em{color:rgba(240,234,217,.68)!important}
+
+.gameplay-view .patrol-heat{background:linear-gradient(90deg,rgba(5,7,5,.94),rgba(18,24,15,.8),transparent)!important;border-left-color:var(--sa-green)!important;backdrop-filter:none!important}.gameplay-view .patrol-heat small{color:var(--sa-green)!important}.gameplay-view .heat-stars{color:var(--sa-gold)!important}
+
+/* Radio transcript, styled like a readable SA help/radio prompt. */
+.gameplay-view .radio-message,.gameplay-view .radio-message:nth-last-child(2){
+  background:linear-gradient(100deg,rgba(5,7,5,.95),rgba(12,16,11,.88) 88%,rgba(12,16,11,.68))!important;
+  border:1px solid rgba(240,234,217,.17)!important;border-left:4px solid var(--sender,var(--sa-green))!important;
+  border-radius:0!important;box-shadow:4px 5px 0 rgba(0,0,0,.25)!important;backdrop-filter:none!important
+}
+.gameplay-view .radio-rank{color:#071006!important;background:var(--sa-green)!important;border-radius:0!important}.gameplay-view .radio-message .radio-meta b{color:var(--sender,var(--sa-green))!important}.gameplay-view .radio-message>span{color:var(--sa-cream)!important}
+
+.gameplay-view .now-playing{background:linear-gradient(100deg,rgba(5,7,5,.96),rgba(13,17,12,.9) 84%,rgba(13,17,12,.7))!important;border-left-color:var(--sa-green)!important;border-bottom-color:var(--sa-gold)!important;border-radius:0!important;box-shadow:5px 6px 0 rgba(0,0,0,.27)!important;backdrop-filter:none!important}.gameplay-view .now-copy small,.gameplay-view .now-copy em{color:var(--sa-gold)!important}.gameplay-view .now-bars i{background:var(--sa-green)!important}
+
+/* Alerts are a single centered mission-style dispatch card. */
+.gameplay-view .alert-card,.alerts-view .alert-card{
+  position:fixed!important;left:50%!important;right:auto!important;top:50%!important;bottom:auto!important;
+  width:760px!important;min-height:214px!important;
+  background:linear-gradient(180deg,rgba(8,10,8,.98),rgba(15,19,14,.97))!important;
+  border:2px solid rgba(240,234,217,.24)!important;border-left:7px solid var(--sa-green)!important;border-bottom:4px solid var(--sa-gold)!important;
+  border-radius:0!important;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))!important;
+  box-shadow:8px 9px 0 rgba(0,0,0,.46),0 22px 56px rgba(0,0,0,.38)!important;
+  transform:translate3d(-50%,calc(-50% + 18px),0) scale(.97)!important;transform-origin:center!important
+}
+.gameplay-view .alert-card.show,.alerts-view .alert-card.show{transform:translate3d(-50%,-50%,0) scale(1)!important}
+.gameplay-view .alert-card h1,.alerts-view .alert-card h1{color:var(--sa-cream)!important;text-shadow:3px 3px 0 #000,-1px -1px 0 #000!important}.gameplay-view .alert-card small,.alerts-view .alert-card small{color:var(--sa-green)!important}.gameplay-view .alert-card p,.alerts-view .alert-card p{color:rgba(240,234,217,.86)!important}.gameplay-view .alert-icon,.alerts-view .alert-icon{color:#071006!important;background:var(--sa-green)!important;border-radius:0!important}
+.gameplay-view .dispatch-takeover{display:none!important}
+
+/* The thin screen frame now follows the same status palette. */
+.gameplay-view .hud-corners i{border-color:rgba(135,184,61,.54)!important}.gameplay-view .hud-corners::after{border-top-color:rgba(217,183,110,.35)!important;border-right-color:rgba(135,184,61,.28)!important;border-bottom-color:rgba(135,184,61,.22)!important;animation:none!important;opacity:.52!important}
+
+@media(prefers-reduced-motion:reduce){.gameplay-view .alert-card,.alerts-view .alert-card{transform:translate3d(-50%,-50%,0)!important}}
+body.performance-mode .aw-ambient::before{display:none!important}

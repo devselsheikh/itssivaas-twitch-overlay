@@ -1,0 +1,216 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ITSSIVAAS // Live Control</title>
+  <style>
+    @font-face{font-family:Shoulders;src:url('assets/fonts/BigShoulders-Bold.ttf')}*{box-sizing:border-box}body{margin:0;background:#080808;color:#eee9e0;font:12px monospace}main{max-width:1080px;margin:auto;padding:48px 28px 80px}header{border-bottom:3px solid #701725;padding-bottom:25px}h1{margin:0;color:#c6a260;font:64px/.8 Shoulders}p{color:#948e86}section{margin-top:24px;padding:22px;background:#0e0e0e;border-left:5px solid #701725;display:grid;grid-template-columns:repeat(3,1fr);gap:11px}h2{grid-column:1/-1;margin:0 0 8px;color:#c6a260;font:27px Shoulders}.wide{grid-column:span 2}button,input,a.action{min-height:44px;padding:12px;border:1px solid #403932;background:#151515;color:#eee9e0;font:11px monospace}button{cursor:pointer;background:#701725;font-weight:bold;transition:transform 140ms cubic-bezier(.23,1,.32,1),filter 160ms ease}button:hover{filter:brightness(1.16)}button:active{transform:scale(.97)}button.gold{background:#665025}button.off{background:#292622}button.danger{background:#8a1f30}.status{display:flex;align-items:center;color:#948e86}.status i{width:7px;height:7px;margin-right:8px;border-radius:50%;background:#777}.status.live i{background:#53d769;box-shadow:0 0 10px #53d769}a.action{text-decoration:none;color:#c6a260;text-align:center}.sources a{display:block;margin:7px 0;color:#eee9e0;text-decoration:none}.sources a:hover{color:#c6a260}.alert-receipt{grid-column:1/-1;min-height:52px;padding:14px 16px;border:1px solid #403932;background:#090909;color:#948e86}.alert-receipt.good{color:#53d769;border-color:#285d35}.alert-receipt.bad{color:#ff6e78;border-color:#701725}.interaction-grid{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px}.interaction-card{padding:13px 15px;background:#090909;border:1px solid #302d29}.interaction-card small{display:block;color:#8f8980;font-size:9px;letter-spacing:.12em}.interaction-card b{display:block;margin-top:5px;color:#eee9e0;font:22px Shoulders}.queue-list{grid-column:1/-1;margin:0;padding:0;list-style:none}.queue-list li{display:flex;justify-content:space-between;gap:18px;padding:9px 12px;border-bottom:1px solid #24211e;color:#aaa39a}.queue-list li:first-child{color:#c6a260}.fine-print{grid-column:1/-1;margin:2px 0;font-size:10px}.range-control{display:grid;gap:7px;padding:11px 12px;border:1px solid #302d29;background:#090909}.range-control span{display:flex;justify-content:space-between;color:#aaa39a;font-size:10px}.range-control output{color:#c6a260;font-weight:bold}.range-control input{min-height:20px;width:100%;padding:0;accent-color:#b72c43}@media(max-width:700px){section{grid-template-columns:1fr}.wide{grid-column:auto}.interaction-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body><main>
+  <header><h1>ITSSIVAAS // LIVE CONTROL</h1><p>Twitch chat, Spotify, gameplay status, alerts, and OBS sources.</p></header>
+  <section>
+    <h2>BROADCAST DIRECTOR // PERFORMANCE + MIX</h2>
+    <label class="range-control"><span>MASTER OUTPUT <output id="masterVolumeValue">85%</output></span><input id="masterVolume" type="range" min="0" max="100" value="85"></label>
+    <label class="range-control"><span>ALERTS <output id="alertVolumeValue">82%</output></span><input id="alertVolume" type="range" min="0" max="100" value="82"></label>
+    <label class="range-control"><span>REWARDS <output id="rewardVolumeValue">72%</output></span><input id="rewardVolume" type="range" min="0" max="100" value="72"></label>
+    <label class="range-control"><span>TTS <output id="ttsVolumeValue">90%</output></span><input id="ttsVolume" type="range" min="0" max="100" value="90"></label>
+    <label class="range-control"><span>SPOTIFY DEVICE <output id="spotifyVolumeValue">65%</output></span><input id="spotifyVolume" type="range" min="0" max="100" value="65"></label>
+    <button id="performanceModeButton" class="off" onclick="togglePerformanceMode()">PERFORMANCE MODE // OFF</button>
+    <div class="alert-receipt" id="settingsStatus">LOADING BROADCAST SETTINGS…</div>
+  </section>
+  <section>
+    <h2>GAMEPLAY BREAK SCREEN</h2>
+    <button onclick="brb('BRB','GRABBING FOOD','PATROL RESUMES SHORTLY')">BRB // GETTING FOOD</button>
+    <button onclick="brb('BRB','EATING — STILL ON COMMS','BACK ON PATROL SOON')">BRB // EATING</button>
+    <button onclick="brb('SIGNAL PAUSED','QUICK BREAK','PATROL FEED RETURNS SHORTLY')">QUICK BREAK</button>
+    <input id="brbText" class="wide" value="ANSWERING A CALL" placeholder="Custom break message">
+    <button onclick="brb('BRB',brbText.value,'PATROL RESUMES SHORTLY')">SHOW CUSTOM</button>
+    <button class="off" onclick="fire('brb',{visible:false})">HIDE BREAK SCREEN</button>
+  </section>
+  <section>
+    <h2>PATROL CHAPTERS // CINEMATIC MOMENTS</h2>
+    <button onclick="chapter('ROLL CALL','UNITS REPORTING FOR DUTY','idle')">ROLL CALL</button>
+    <button onclick="chapter('ON PATROL','DAVIS NIGHT SHIFT','active')">ON PATROL</button>
+    <button class="danger" onclick="chapter('PRIORITY SCENE','UNITS RESPONDING CODE 3','priority')">PRIORITY SCENE</button>
+    <button class="danger" onclick="chapter('PURSUIT ACTIVE','AIR AND GROUND UNITS ENGAGED','priority')">PURSUIT ACTIVE</button>
+    <button onclick="chapter('BACK IN SERVICE','PATROL RESUMED','idle')">BACK IN SERVICE</button>
+    <button class="gold" onclick="chapter('END OF WATCH','SHIFT COMPLETE','idle')">END OF WATCH</button>
+    <input id="chapterTitle" value="DAVIS OPERATIONS" placeholder="Custom chapter title">
+    <input id="chapterDetail" class="wide" value="ARABWEST // NIGHT SHIFT" placeholder="Custom chapter detail">
+    <button onclick="chapter(chapterTitle.value,chapterDetail.value,'active')">SHOW CUSTOM CHAPTER</button>
+    <p class="fine-print">CHAPTERS ENTER THE BROADCAST DIRECTOR QUEUE // CURRENT ALERTS AND TTS FINISH FIRST</p>
+  </section>
+  <section>
+    <h2>INTERACTION QUEUE // LOCAL TANGIA</h2>
+    <button id="blackoutButton" class="off" onclick="toggleBlackout()">AUDIO BLACKOUT // OFF</button>
+    <button class="gold" onclick="interactionControl('skip')">SKIP ACTIVE</button>
+    <button class="danger" onclick="interactionControl('clear')">CLEAR WAITING</button>
+    <div class="interaction-grid">
+      <div class="interaction-card"><small>NOW RUNNING</small><b id="interactionCurrent">IDLE</b></div>
+      <div class="interaction-card"><small>WAITING</small><b id="interactionCount">0 INTERACTIONS</b></div>
+    </div>
+    <ol class="queue-list" id="interactionQueue"><li><span>QUEUE CLEAR</span><span>READY</span></li></ol>
+    <p class="fine-print">FIFO DELIVERY // BLACKOUT MUTES AUDIO ONLY // SKIP ADVANCES IMMEDIATELY // KICK TITLES REMAIN THE SOURCE OF TRUTH</p>
+  </section>
+  <section>
+    <h2>CHANNEL REWARD EFFECT LAB</h2>
+    <input id="rewardUser" value="ARABWEST VIEWER" placeholder="Viewer name">
+    <input id="ttsText" class="wide" value="Dispatch, we have a suspicious situation at Davis." maxlength="160" placeholder="TTS / megaphone / roast message">
+    <button onclick="reward('tts','TTS',ttsText.value)">TEST TTS VOICE</button>
+    <div class="alert-receipt" id="ttsEngineStatus">KOKORO 82M Q8 // LOADING LOCAL VOICE</div>
+    <button onclick="reward('jumpscare','SIGNAL BREACH')">500 // JUMP SCARE</button>
+    <button onclick="reward('jumpscare2','BACKUP JUMP SCARE')">1.5K // BACKUP JUMP SCARE</button>
+    <button onclick="reward('megaphone','USE THE MEGAPHONE',ttsText.value)">750 // MEGAPHONE SHOUT</button>
+    <button onclick="reward('tase','RANDOM TASE')">1K // RANDOM TASE</button>
+    <button onclick="reward('nightstick','RANDOM NIGHTSTICK')">1.5K // RANDOM NIGHTSTICK</button>
+    <button onclick="reward('biker','KICK CIVILIAN OFF BIKE')">2K // BIKE DISMOUNT</button>
+    <button onclick="reward('doorcheck','RANDOM DOOR CHECK')">2.5K // DOOR CHECK</button>
+    <button onclick="reward('tts','KEVIN WEST ROAST',ttsText.value)">7.5K // WEST ROAST</button>
+    <button onclick="reward('challenge','BAN AN IN-GAME ACTION')">200K // BAN ACTION</button>
+    <button class="gold" onclick="reward('vip','VIP ACCESS REQUEST')">100K // VIP REQUEST</button>
+    <p class="fine-print">Reward audio is queued with the gameplay source. Tangia sounds should use different Kick reward titles to prevent double playback.</p>
+    <div class="alert-receipt">RECOMMENDED: LOW-COST ACTIONS DRIVE REPEAT ENGAGEMENT. VIP AND ACTION BAN REQUIRE MANUAL APPROVAL/FULFILMENT.</div>
+  </section>
+  <section>
+    <h2>COMMUNITY REMINDER TESTS</h2>
+    <button onclick="fire('community',{kind:'follow'})">TEST FOLLOW REMINDER</button>
+    <button onclick="fire('community',{kind:'support'})">TEST SUPPORT MESSAGE</button>
+    <div class="status"><i></i><span>SUPPORT: FIRST AT 3 MIN // THEN EVERY 5 MIN</span></div>
+  </section>
+  <section>
+    <h2>PATROL HEAT // ENGAGEMENT TESTS</h2>
+    <button class="off" onclick="setHeat(0,'PATROL IDLE')">RESET HEAT</button>
+    <button onclick="setHeat(20,'CHAT WARMING UP')">1 STAR // 20</button>
+    <button onclick="setHeat(40,'RADIO TRAFFIC')">2 STARS // 40</button>
+    <button onclick="setHeat(60,'ACTIVE PURSUIT')">3 STARS // 60</button>
+    <button onclick="setHeat(80,'PRIORITY RESPONSE')">4 STARS // 80</button>
+    <button class="gold" onclick="setHeat(100,'MAXIMUM RESPONSE')">5 STARS // TAKEOVER</button>
+    <div class="alert-receipt" id="heatStatus">CURRENT HEAT: 0 // PATROL IDLE</div>
+    <div class="status"><i></i><span>CHAT +1 // FOLLOW +5 // REWARD +8 // SUB +15 // GIFT +20 // RAID +25</span></div>
+  </section>
+  <section>
+    <h2>SHIFT CALLS // CHAT ENGAGEMENT</h2>
+    <button onclick="adjustShift('alpha',-1)">ALPHA -1</button>
+    <button class="gold" onclick="adjustShift('alpha',1)">ALPHA +1</button>
+    <button onclick="adjustShift('bravo',-1)">BRAVO -1</button>
+    <button class="gold" onclick="adjustShift('bravo',1)">BRAVO +1</button>
+    <button onclick="adjustShift('doorcheck',-1)">DOOR CHECK -1</button>
+    <button class="gold" onclick="adjustShift('doorcheck',1)">DOOR CHECK +1</button>
+    <button class="off" onclick="resetShiftCalls()">RESET SHIFT TALLY</button>
+    <div class="alert-receipt" id="shiftScoreStatus">ALPHA 0 // BRAVO 0 // DOOR CHECKS 0</div>
+    <div class="status"><i></i><span>2 UNIQUE CHATTERS VERIFY A DROP // 20S VOTE WINDOW // 20S LOCK AFTER CONFIRMATION</span></div>
+    <h2>IMPOUND COUNTER // PERSISTENT</h2>
+    <button onclick="adjustImpounds(-1)">IMPOUND -1</button>
+    <button class="gold" onclick="adjustImpounds(1)">IMPOUND +1</button>
+    <div class="alert-receipt" id="impoundStatus">CURRENT IMPOUNDS: 368 // ECONOMY: $1,840,000</div>
+  </section>
+  <section>
+    <h2>SPOTIFY // NOW PLAYING + SONG REQUESTS</h2>
+    <div class="status live"><i></i><span>PRIVATE CREDENTIAL SAVED LOCALLY</span></div>
+    <button onclick="connectSpotify(event)">AUTHORIZE WITH SPOTIFY</button>
+    <button class="gold" onclick="testSpotify()">TEST 5-SECOND POPUP</button>
+    <div class="status" id="spotifyStatus"><i></i><span>NOT CONNECTED</span></div>
+    <a class="action" href="https://developer.spotify.com/dashboard" target="_blank">OPEN SPOTIFY DEVELOPER</a>
+    <input id="songRequest" class="wide" value="Dr. Dre Still D.R.E." placeholder="Song name or Spotify track link">
+    <button onclick="requestSong()">ADD TEST REQUEST</button>
+    <button class="off" onclick="skipSong()">SKIP CURRENT SONG</button>
+    <button onclick="playback('play')">RESUME SPOTIFY</button>
+    <button class="off" onclick="playback('pause')">PAUSE SPOTIFY</button>
+    <div class="alert-receipt" id="songQueueStatus">CHAT COMMANDS: !songrequest ARTIST — TITLE // !songskip (MODS ONLY)</div>
+  </section>
+  <section>
+    <h2>KICK CHANNEL POINTS CONNECTOR</h2>
+    <input id="kickClientId" value="01KZRYHD9FKT1ZGP9ETGWVXVW7" placeholder="Kick Client ID" readonly>
+    <div class="status live"><i></i><span>PRIVATE CREDENTIAL SAVED LOCALLY</span></div>
+    <button onclick="connectKick()">AUTHORIZE WITH KICK</button>
+    <div class="status" id="kickStatus"><i></i><span>NOT CONNECTED</span></div>
+    <a class="action" href="https://dev.kick.com" target="_blank">OPEN KICK DEVELOPER</a>
+    <a class="action" href="https://dashboard.kick.com/channel/community/channel-points" target="_blank">MANAGE CHANNEL POINTS</a>
+  </section>
+  <section><h2>ALERT + AUDIO TESTS</h2><input id="name" value="ARABWEST VIEWER" placeholder="Viewer name"><button onclick="send('follow','NEW FOLLOWER','joined the night shift.')">FOLLOWER</button><button onclick="send('sub','NEW SUBSCRIBER','joined the precinct.')">SUBSCRIPTION</button><button onclick="send('gift','GIFTED SUBS','gifted the unit.')">GIFTED SUBS</button><button onclick="send('support','SUPPORT RECEIVED','backed the stream.')">SUPPORT</button><button onclick="send('raid','CODE 3 // RAID','brought the whole unit.')">RAID</button><div class="alert-receipt" id="alertReceipt">READY // TEST OR REAL KICK ALERTS WILL REPORT HERE</div></section>
+  <section>
+    <h2>SHIFT OPERATIONS // HEALTH + ENGAGEMENT</h2>
+    <div class="interaction-card"><small>KICK NETWORK</small><b id="healthKick">CHECKING</b></div><div class="interaction-card"><small>SPOTIFY</small><b id="healthSpotify">CHECKING</b></div><div class="interaction-card"><small>TTS + DELIVERY</small><b id="healthDelivery">CHECKING</b></div>
+    <input id="pollQuestion" class="wide" value="Will this call end in an arrest?" placeholder="Dispatch question"><select id="pollKind"><option value="poll">DISPATCH POLL</option><option value="prediction">CASE PREDICTION</option></select>
+    <input id="pollOne" value="YES"><input id="pollTwo" value="NO"><input id="pollThree" value="CHAOS"><input id="pollDuration" type="number" min="20" max="600" value="90" title="Seconds">
+    <button class="gold" onclick="createOpsPoll()">OPEN VOTE</button><button onclick="closeOpsPoll()">CLOSE + REVEAL</button><button class="off" onclick="cancelOpsPoll()">CANCEL</button><div class="alert-receipt" id="pollStatus">CHAT USES !VOTE 1, !VOTE 2, OR THE CHOICE NAME</div>
+    <h2>SCENE DIRECTOR // CONTEXT</h2>
+    <button onclick="setOpsScene('idle','IDLE PATROL','DAVIS NIGHT SHIFT')">QUIET PATROL</button><button onclick="setOpsScene('active','ACTIVE CALL','UNITS ON SCENE')">ACTIVE CALL</button><button class="danger" onclick="setOpsScene('pursuit','PURSUIT ACTIVE','CODE 3 RESPONSE')">PURSUIT</button><button class="gold" onclick="setOpsScene('community','COMMUNITY MOMENT','CHAT ON COMMS')">COMMUNITY</button><button class="danger" onclick="setOpsScene('high-heat','MAXIMUM RESPONSE','DAVIS EMERGENCY NET')">HIGH HEAT</button>
+    <input id="radioText" class="wide" value="Units advised: scene is active." placeholder="Temporary radio caption"><button onclick="sendRadioCaption()">SHOW RADIO CAPTION</button>
+    <input id="locationDistrict" value="DAVIS" placeholder="District"><input id="locationStreet" class="wide" value="INNOCENCE BOULEVARD" placeholder="Street / location"><button onclick="sendLocationSlate()">SHOW LOCATION SLATE</button>
+    <h2>REPLAY + END OF WATCH</h2>
+    <select id="markerCategory"><option>funny</option><option>pursuit</option><option>arrest</option><option>support</option><option>major scene</option></select><input id="markerNote" class="wide" placeholder="Optional replay note"><button onclick="addReplayMarker()">MARK REPLAY MOMENT</button>
+    <button class="gold" onclick="generateWatchReport()">GENERATE END-OF-WATCH REPORT</button><div class="alert-receipt" id="opsStatus">OPERATIONS READY // NOTHING SHOWS UNTIL YOU TRIGGER IT</div>
+    <div class="interaction-card wide"><small>PATROL REPUTATION // TOP UNITS</small><b id="reputationBoard">NO CREDITS LOGGED</b></div>
+  </section>
+  <section class="sources"><h2>OBS SOURCES</h2><div><a href="/starting-street.html" target="_blank">STARTING SOON ↗</a><a href="/brb.html" target="_blank">FULL BRB SCENE ↗</a><a href="/outro-street.html" target="_blank">CINEMATIC OUTRO ↗</a></div><div><a href="/gameplay.html" target="_blank">GAMEPLAY + BUILT-IN ALERTS ↗</a><a href="/just-chatting.html" target="_blank">JUST CHATTING ↗</a><a href="/chat-widget.html" target="_blank">LIVE KICK CHAT ↗</a></div><div><a href="/pma-merch.html?preview=1" target="_blank">PMA MERCH PROMO ↗</a><a href="/transition.html" target="_blank">TRANSITION ↗</a></div><button class="gold" onclick="fire('pma-merch',{action:'show'})">SHOW PMA MERCH NOW</button><button class="off" onclick="fire('pma-merch',{action:'hide'})">HIDE PMA MERCH</button><div class="status live"><i></i><span>MANUAL TRIGGER + AUTOMATIC 5–10 MIN ROTATION</span></div><p class="fine-print">PMA COMMUNITY AD // RANDOM EVERY 5–10 MIN // 36 SEC // INCLUDES DISCORD.GG/PMA // OBS URL: /pma-merch.html?position=top-left&amp;x=34&amp;y=178&amp;scale=1&amp;min=5&amp;max=10&amp;duration=36</p></section>
+</main><script>
+  const fire=(type,data)=>fetch('/api/trigger',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type,data})});
+  const opsPost=async(path,data={})=>{const response=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const result=await response.json().catch(()=>({}));if(!response.ok)throw new Error(result.error||'OPERATION FAILED');return result};
+  const createOpsPoll=async()=>{try{const p=await opsPost('/api/polls',{question:pollQuestion.value,kind:pollKind.value,options:[pollOne.value,pollTwo.value,pollThree.value],durationSeconds:Number(pollDuration.value)});pollStatus.className='alert-receipt good';pollStatus.textContent=`LIVE // ${p.question} // ${p.options.map(o=>`${o.id}) ${o.label}`).join(' | ')}`}catch(e){pollStatus.className='alert-receipt bad';pollStatus.textContent=e.message}};
+  const closeOpsPoll=async()=>{try{const p=await opsPost('/api/polls',{action:'close'});pollStatus.textContent=`RESULT // ${p.result||'NO RESULT'}`}catch(e){pollStatus.textContent=e.message}};
+  const cancelOpsPoll=()=>opsPost('/api/polls',{action:'cancel'}).then(()=>pollStatus.textContent='POLL CANCELLED').catch(e=>pollStatus.textContent=e.message);
+  const setOpsScene=(mode,label,detail)=>opsPost('/api/scenes',{mode,label,detail}).then(()=>opsStatus.textContent=`SCENE // ${label}`).catch(e=>opsStatus.textContent=e.message);
+  const sendRadioCaption=()=>opsPost('/api/captions',{message:radioText.value}).then(()=>opsStatus.textContent='RADIO CAPTION SENT').catch(e=>opsStatus.textContent=e.message);
+  const sendLocationSlate=()=>opsPost('/api/location',{district:locationDistrict.value,street:locationStreet.value}).then(()=>opsStatus.textContent='LOCATION SLATE SENT').catch(e=>opsStatus.textContent=e.message);
+  const addReplayMarker=()=>opsPost('/api/replay-markers',{category:markerCategory.value,note:markerNote.value}).then(m=>opsStatus.textContent=`REPLAY MARKED // ${new Date(m.at).toLocaleTimeString()}`).catch(e=>opsStatus.textContent=e.message);
+  const generateWatchReport=()=>opsPost('/api/end-watch').then(r=>opsStatus.textContent=`${r.outroMode.toUpperCase()} OUTRO // A ${r.alpha} // B ${r.bravo} // ${r.impounds} IMPOUNDS`).catch(e=>opsStatus.textContent=e.message);
+  const checkOps=async()=>{try{const [h,f]=await Promise.all([fetch('/api/health').then(r=>r.json()),fetch('/api/features').then(r=>r.json())]);healthKick.textContent=h.kick.chat&&h.kick.alerts?'CHAT + ALERTS LIVE':'RECOVERING';healthSpotify.textContent=h.spotify.connected?'CONNECTED':'RECOVERING';healthDelivery.textContent=`${h.tts.ready?'TTS READY':'FALLBACK'} // ${h.delivery.pendingRewards} WAITING`;reputationBoard.textContent=(Object.values(f.reputation||{}).sort((a,b)=>b.points-a.points).slice(0,5).map((p,i)=>`${i+1}. ${p.username} ${p.points}`).join(' // ')||'NO CREDITS LOGGED')}catch{healthDelivery.textContent='RESTART REQUIRED'}};
+  setInterval(checkOps,5000);checkOps();
+  let streamSettings={},settingsSaveTimer;
+  const settingIds=['masterVolume','alertVolume','rewardVolume','ttsVolume','spotifyVolume'];
+  const paintSettings=(data={})=>{streamSettings={...streamSettings,...data};settingIds.forEach(id=>{const el=document.getElementById(id);const output=document.getElementById(`${id}Value`);if(!el)return;const percent=id==='spotifyVolume'?Number(streamSettings[id]??65):Math.round(Number(streamSettings[id]??1)*100);el.value=percent;if(output)output.textContent=`${percent}%`});performanceModeButton.classList.toggle('gold',Boolean(streamSettings.performanceMode));performanceModeButton.classList.toggle('off',!streamSettings.performanceMode);performanceModeButton.textContent=`PERFORMANCE MODE // ${streamSettings.performanceMode?'ON':'OFF'}`};
+  const saveSettings=()=>{clearTimeout(settingsSaveTimer);settingsStatus.className='alert-receipt';settingsStatus.textContent='SAVING BROADCAST SETTINGS…';settingsSaveTimer=setTimeout(async()=>{const payload={performanceMode:Boolean(streamSettings.performanceMode)};settingIds.forEach(id=>payload[id]=id==='spotifyVolume'?Number(document.getElementById(id).value):Number(document.getElementById(id).value)/100);try{const response=await fetch('/api/settings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});const data=await response.json();if(!response.ok)throw new Error(data.error||'SAVE FAILED');paintSettings(data.settings||data);settingsStatus.className='alert-receipt good';settingsStatus.textContent='BROADCAST SETTINGS SAVED // GAMEPLAY UPDATED LIVE'}catch(error){settingsStatus.className='alert-receipt bad';settingsStatus.textContent=error.message}},180)};
+  const togglePerformanceMode=()=>{streamSettings.performanceMode=!streamSettings.performanceMode;paintSettings(streamSettings);saveSettings()};
+  settingIds.forEach(id=>document.getElementById(id)?.addEventListener('input',()=>{document.getElementById(`${id}Value`).textContent=`${document.getElementById(id).value}%`;saveSettings()}));
+  fetch('/api/settings').then(r=>r.json()).then(data=>{paintSettings(data.settings||data);settingsStatus.className='alert-receipt good';settingsStatus.textContent='BROADCAST DIRECTOR READY // LIVE SETTINGS LINKED'}).catch(()=>{settingsStatus.className='alert-receipt bad';settingsStatus.textContent='SETTINGS SERVICE OFFLINE // RESTART LOCAL SERVER'});
+  let alertAckTimer,alertEvents;
+  const waitForAlertStream=()=>new Promise((resolve,reject)=>{if(alertEvents?.readyState===EventSource.OPEN)return resolve();const timer=setTimeout(()=>reject(new Error('EVENT STREAM CONNECTION TIMEOUT')),5000);alertEvents?.addEventListener('open',()=>{clearTimeout(timer);resolve()},{once:true});alertEvents?.addEventListener('error',()=>{clearTimeout(timer);reject(new Error('EVENT STREAM DISCONNECTED'))},{once:true})});
+  const send=async(type,title,copy)=>{alertReceipt.className='alert-receipt';alertReceipt.textContent='CONNECTING TO LIVE ALERT STREAM...';try{await waitForAlertStream();alertReceipt.textContent=`SENDING ${type.toUpperCase()} // WAITING FOR ALERT SOURCE`;await fire(type,{title,message:document.querySelector('#name').value+' '+copy,user:document.querySelector('#name').value,test:true})}catch(error){alertReceipt.className='alert-receipt bad';alertReceipt.textContent=error.message}};
+  const brb=(title,message,detail)=>fire('brb',{visible:true,title,message,detail});
+  const chapter=(title,detail,mode='active')=>fire('chapter',{title,detail,mode,kicker:'ARABWEST // SHIFT CHAPTER'});
+  const reward=(effect,title,message='')=>fire('reward',{effect,reward:title,user:rewardUser.value,message});
+  let interactionBlackout=false;
+  const interactionControl=(action,data={})=>fire('interaction-control',{action,...data});
+  const toggleBlackout=()=>interactionControl('blackout',{enabled:!interactionBlackout});
+  const paintInteractions=(data={})=>{
+    interactionBlackout=Boolean(data.blackout);
+    blackoutButton.classList.toggle('danger',interactionBlackout);
+    blackoutButton.classList.toggle('off',!interactionBlackout);
+    blackoutButton.textContent=`AUDIO BLACKOUT // ${interactionBlackout?'ON':'OFF'}`;
+    interactionCurrent.textContent=data.current?`${String(data.current.reward||'INTERACTION').toUpperCase()} // ${String(data.current.user||'VIEWER').toUpperCase()}`:'IDLE';
+    const queue=Array.isArray(data.queue)?data.queue:[];
+    interactionCount.textContent=`${queue.length} INTERACTION${queue.length===1?'':'S'}`;
+    interactionQueue.replaceChildren();
+    if(!queue.length){const li=document.createElement('li');li.innerHTML='<span>QUEUE CLEAR</span><span>READY</span>';interactionQueue.append(li);return}
+    queue.slice(0,6).forEach((item,index)=>{const li=document.createElement('li');const name=document.createElement('span');const meta=document.createElement('span');name.textContent=String(item.reward||'INTERACTION').toUpperCase();meta.textContent=`${index+1} // ${String(item.user||'VIEWER').toUpperCase()}`;li.append(name,meta);interactionQueue.append(li)});
+  };
+  const heat=(amount,reason)=>fetch('/api/heat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({amount,reason})});
+  const setHeat=async(value,reason)=>{heatStatus.className='alert-receipt';heatStatus.textContent=`SENDING HEAT TEST: ${value} // ${reason}`;const response=await fetch('/api/heat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({value,reason})});if(!response.ok){heatStatus.className='alert-receipt bad';heatStatus.textContent='HEAT TEST FAILED'}};
+  const paintShiftScore=(data)=>{shiftScoreStatus.className='alert-receipt good';const vote=data.vote&&!data.vote.verified?` // VERIFYING ${String(data.vote.kind||'').toUpperCase()} ${Number(data.vote.votes||0)}/${Number(data.vote.required||2)}`:'';shiftScoreStatus.textContent=`ALPHA ${Number(data.alpha||0)} // BRAVO ${Number(data.bravo||0)} // DOOR CHECKS ${Number(data.doorcheck||0)}${vote}${data.last?.username?` // LAST: ${String(data.last.kind).toUpperCase()} BY ${String(data.last.username).toUpperCase()}`:''}`};
+  const adjustShift=async(kind,delta)=>{const response=await fetch('/api/shift-score',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'adjust',kind,delta,username:'ARABWEST CONTROL'})});const data=await response.json();response.ok?paintShiftScore(data):(shiftScoreStatus.textContent=data.error||'SHIFT ADJUSTMENT FAILED')};
+  const resetShiftCalls=async()=>{const response=await fetch('/api/shift-score',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'reset'})});paintShiftScore(await response.json())};
+  const adjustImpounds=async(delta)=>{const response=await fetch('/api/impounds',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({delta})});const data=await response.json();const count=Number(data.count||0);impoundStatus.className=`alert-receipt ${response.ok?'good':'bad'}`;impoundStatus.textContent=response.ok?`CURRENT IMPOUNDS: ${count} // ECONOMY: $${(count*5000).toLocaleString('en-US')} // ${delta>0?'VEHICLE SECURED':'CORRECTION FILED'}`:(data.error||'IMPOUND UPDATE FAILED')};
+  const connectKick=async()=>{const button=event.currentTarget;button.disabled=true;button.textContent='OPENING KICK…';try{const response=await fetch('/api/kick/oauth/start',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({clientId:kickClientId.value})});const data=await response.json();if(!response.ok)throw new Error(data.error||'Unable to start authorization');location.href=data.url}catch(error){button.disabled=false;button.textContent='AUTHORIZE WITH KICK';kickStatus.querySelector('span').textContent=error.message}};
+  const checkKick=async()=>{try{const s=await fetch('/api/kick/status').then(r=>r.json());const chatReady=s.chatWritable&&s.commandListenerConnected;const ready=chatReady&&s.alertsConnected;kickStatus.classList.toggle('live',ready);kickStatus.querySelector('span').textContent=!s.chatWritable?'REAUTHORIZE KICK ONCE // ARABWEST BOT NEEDS CHAT:WRITE':!s.commandListenerConnected?'COMMAND LISTENER RECONNECTING':ready&&!s.connected?'COMMANDS + CHAT LIVE // KICK API RETRYING':ready?'ARABWEST BOT + REWARDS + ALERTS CONNECTED':s.rewardsConnected?'REWARDS CONNECTED // ALERTS RECONNECTING':(s.error||'NOT CONNECTED')}catch{}};
+  const checkTts=async()=>{try{const s=await fetch('/api/tts/status').then(r=>r.json());ttsEngineStatus.className=`alert-receipt ${s.ready?'good':''}`;ttsEngineStatus.textContent=s.ready?`${s.engine.toUpperCase()} // ${s.voice.toUpperCase()} // READY`:`WINDOWS FALLBACK ACTIVE // ${s.error||'KOKORO LOADING'}`}catch{}};
+  const connectSpotify=async(event)=>{const button=event.currentTarget;button.disabled=true;button.textContent='OPENING SPOTIFY…';try{const response=await fetch('/api/spotify/oauth/start',{method:'POST'});const data=await response.json();if(!response.ok)throw new Error(data.error||'Unable to start Spotify authorization');location.href=data.url}catch(error){button.disabled=false;button.textContent='AUTHORIZE WITH SPOTIFY';spotifyStatus.querySelector('span').textContent=error.message}};
+  const checkSpotify=async()=>{try{const response=await fetch('/api/spotify/status');if(!response.ok)throw new Error(response.status===404?'LOCAL SERVICE RESTART REQUIRED':`SPOTIFY STATUS ${response.status}`);const s=await response.json();spotifyStatus.classList.toggle('live',s.connected&&s.playbackControl);spotifyStatus.querySelector('span').textContent=!s.playbackControl?'REAUTHORIZE SPOTIFY // PLAYER CONTROL PERMISSION MISSING':s.connected?'NOW PLAYING + QUEUE CONTROL CONNECTED':s.authorized?'SAVED TOKEN // RECONNECTING':(s.error||'AUTHORIZE ONCE TO ENABLE AUTO-CONNECT')}catch(error){spotifyStatus.classList.remove('live');spotifyStatus.querySelector('span').textContent=error.message||'LOCAL SERVICE RESTART REQUIRED'}};
+  const testSpotify=()=>fire('spotify',{title:'Welcome to Los Santos',artist:'ARABWEST RADIO',cover:'/assets/brand/arabwest-kick-avatar-v1.png',url:'https://open.spotify.com'});
+  const requestSong=async()=>{songQueueStatus.textContent='SEARCHING SPOTIFY…';const response=await fetch('/api/spotify/request',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:songRequest.value,requester:'ARABWEST CONTROL'})});const data=await response.json().catch(()=>({}));songQueueStatus.className=`alert-receipt ${response.ok?'good':'bad'}`;songQueueStatus.textContent=response.ok?`QUEUED: ${data.track.title} — ${data.track.artist}`:(data.error||'REQUEST FAILED')};
+  const skipSong=async()=>{const response=await fetch('/api/spotify/skip',{method:'POST'});const data=await response.json().catch(()=>({}));songQueueStatus.className=`alert-receipt ${response.ok?'good':'bad'}`;songQueueStatus.textContent=response.ok?'CURRENT SONG SKIPPED':(data.error||'SKIP FAILED')};
+  const playback=async(action)=>{const response=await fetch('/api/spotify/playback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action})});const data=await response.json().catch(()=>({}));songQueueStatus.className=`alert-receipt ${response.ok?'good':'bad'}`;songQueueStatus.textContent=response.ok?`SPOTIFY ${action.toUpperCase()} SENT`:(data.error||'PLAYBACK COMMAND FAILED')};
+  alertEvents=new EventSource('/events');
+  alertEvents.addEventListener('open',()=>{if(!/SENDING|DELIVERED|RECEIVED/.test(alertReceipt.textContent)){alertReceipt.className='alert-receipt good';alertReceipt.textContent='EVENT STREAM CONNECTED // READY TO VERIFY ALERTS'}});
+  alertEvents.addEventListener('error',()=>{alertReceipt.className='alert-receipt bad';alertReceipt.textContent='EVENT STREAM DISCONNECTED // RECONNECTING...'});
+  ['follow','sub','gift','support','raid'].forEach(type=>alertEvents.addEventListener(type,event=>{const data=JSON.parse(event.data);alertReceipt.className='alert-receipt';alertReceipt.textContent=`SERVER DELIVERED ${type.toUpperCase()} // WAITING FOR GAMEPLAY`;clearTimeout(alertAckTimer);alertAckTimer=setTimeout(()=>{alertReceipt.className='alert-receipt bad';alertReceipt.textContent=`NO ACKNOWLEDGEMENT FROM GAMEPLAY // REFRESH THE GAMEPLAY SOURCE`},4000)}));
+  alertEvents.addEventListener('alert-ack',event=>{const data=JSON.parse(event.data);clearTimeout(alertAckTimer);alertReceipt.className=`alert-receipt ${data.audioStarted?'good':'bad'}`;alertReceipt.textContent=data.audioStarted?`GAMEPLAY RECEIVED ${String(data.alertType).toUpperCase()} // BUILT-IN AUDIO STARTED`:`GAMEPLAY RECEIVED ${String(data.alertType).toUpperCase()} // AUDIO BLOCKED (${data.audioState||'UNKNOWN'})`});
+  alertEvents.addEventListener('songqueue',event=>{const data=JSON.parse(event.data);if(data.notice){songQueueStatus.className='alert-receipt good';songQueueStatus.textContent=`${data.notice.toUpperCase()} // ${data.queue.length} IN QUEUE`}});
+  alertEvents.addEventListener('heat',event=>{const data=JSON.parse(event.data);heatStatus.className='alert-receipt good';heatStatus.textContent=`CURRENT HEAT: ${Math.round(Number(data.value||0))} // ${String(data.reason||'PATROL IDLE').toUpperCase()}`});
+  alertEvents.addEventListener('shift-score',event=>paintShiftScore(JSON.parse(event.data)));
+  alertEvents.addEventListener('impounds',event=>{const data=JSON.parse(event.data);const count=Number(data.count||0);impoundStatus.className='alert-receipt good';impoundStatus.textContent=`CURRENT IMPOUNDS: ${count} // ECONOMY: $${(count*5000).toLocaleString('en-US')}`});
+  alertEvents.addEventListener('interaction-status',event=>paintInteractions(JSON.parse(event.data)));
+  alertEvents.addEventListener('settings',event=>paintSettings(JSON.parse(event.data)));
+  checkKick();checkSpotify();checkTts();setInterval(checkKick,5000);setInterval(checkSpotify,5000);setInterval(checkTts,5000);
+</script></body></html>

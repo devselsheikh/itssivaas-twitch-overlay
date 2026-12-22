@@ -1,0 +1,155 @@
+{
+  "default_width": 52,
+  "default_height": 52,
+  "space_h": 0,
+  "space_v": 0,
+  "flags": 0,
+  "overlay_width": 402,
+  "overlay_height": 110,
+  "elements": [
+    {
+      "type": 1,
+      "pos": [
+        0,
+        0
+      ],
+      "id": "q",
+      "z_level": 0,
+      "mapping": [
+        0,
+        0,
+        52,
+        52
+      ],
+      "code": 16
+    },
+    {
+      "type": 1,
+      "pos": [
+        58,
+        0
+      ],
+      "id": "w",
+      "z_level": 0,
+      "mapping": [
+        58,
+        0,
+        52,
+        52
+      ],
+      "code": 17
+    },
+    {
+      "type": 1,
+      "pos": [
+        116,
+        0
+      ],
+      "id": "e",
+      "z_level": 0,
+      "mapping": [
+        116,
+        0,
+        52,
+        52
+      ],
+      "code": 18
+    },
+    {
+      "type": 1,
+      "pos": [
+        174,
+        0
+      ],
+      "id": "r",
+      "z_level": 0,
+      "mapping": [
+        174,
+        0,
+        52,
+        52
+      ],
+      "code": 19
+    },
+    {
+      "type": 1,
+      "pos": [
+        29,
+        58
+      ],
+      "id": "a",
+      "z_level": 0,
+      "mapping": [
+        232,
+        0,
+        52,
+        52
+      ],
+      "code": 30
+    },
+    {
+      "type": 1,
+      "pos": [
+        87,
+        58
+      ],
+      "id": "s",
+      "z_level": 0,
+      "mapping": [
+        290,
+        0,
+        52,
+        52
+      ],
+      "code": 31
+    },
+    {
+      "type": 1,
+      "pos": [
+        145,
+        58
+      ],
+      "id": "d",
+      "z_level": 0,
+      "mapping": [
+        348,
+        0,
+        52,
+        52
+      ],
+      "code": 32
+    },
+    {
+      "type": 3,
+      "pos": [
+        244,
+        0
+      ],
+      "id": "lmb",
+      "z_level": 0,
+      "mapping": [
+        406,
+        0,
+        76,
+        52
+      ],
+      "code": 1
+    },
+    {
+      "type": 3,
+      "pos": [
+        326,
+        0
+      ],
+      "id": "rmb",
+      "z_level": 0,
+      "mapping": [
+        488,
+        0,
+        76,
+        52
+      ],
+      "code": 2
+    }
+  ]
+}

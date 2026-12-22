@@ -1,0 +1,172 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="suite.css?v=hud-opacity-7">
+  <link rel="stylesheet" href="gameplay-premium.css?v=support-ribbon-4">
+  <link rel="stylesheet" href="sa-vice-theme.css?v=west-coast-hud-5">
+  <link rel="stylesheet" href="gameplay-refinement.css?v=bottom-command-7">
+  <link rel="stylesheet" href="gameplay-street-credits.css?v=street-credits-6">
+  <link rel="stylesheet" href="gameplay-director.css?v=broadcast-director-1">
+  <link rel="stylesheet" href="gameplay-minimal.css?v=minimal-rockstar-2">
+  <link rel="stylesheet" href="gameplay-cinematic.css?v=cinematic-events-1">
+  <link rel="stylesheet" href="gameplay-leonida.css?v=leonida-bodycam-1">
+  <link rel="stylesheet" href="vice-city-hud.css?v=preview-10">
+  <title>ARABWEST — Gameplay</title>
+</head>
+<body class="transparent gameplay-view">
+  <div class="surface-hud" aria-hidden="true">
+    <div class="hud-compass"><i></i><span>W</span><i></i><b>NW 317</b><i></i><span>N</span><i></i></div>
+    <div class="hud-spine"><small>DPD//LIVE</small><b>PATROL FEED</b><span>DAVIS DISTRICT</span></div>
+    <div class="hud-link"><small>NETWORK</small><i></i><b>LIVE</b></div>
+    <div class="hud-corners"><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="topline compact bodycam-bar">
+    <div class="street-identity">
+      <b>ARABWEST</b><i>DAVIS NIGHTS</i>
+      <small><span class="rec-dot"></span> DPD LIVE PATROL</small>
+    </div>
+    <div class="street-times">
+      <span><small>CAIRO</small><b data-cairo>00:00:00</b></span>
+      <span><small>EASTERN</small><b data-est>00:00:00</b></span>
+    </div>
+    <div class="axon-readout">
+      <span class="axon-date" data-body-date>0000-00-00</span>
+      <span class="axon-device">KEVIN WEST <strong>•</strong> DAVIS POLICE</span>
+      <span class="axon-record"><i class="rec-dot"></i>REC <b data-rec-time>00:00:00</b></span>
+    </div>
+    <div class="axon-mark" aria-label="AXON-inspired body camera mark">
+      <svg viewBox="230 270 520 460" aria-hidden="true">
+        <path d="M497 287c-5 0-8 6-11 16l-39 134c-9 29 9 51 38 52l43 1c37 0 67 13 94 39l68 96c5 7 12 2 8-6L515 302c-5-9-11-15-18-15Z"/>
+        <path d="M453 331 419 446c-11 38 2 73 29 113 22 32 12 55-18 66l-170 61c-10 4-15-5-9-14l194-337c3-5 5-6 8-4Z"/>
+        <path d="m275 704 167-59c34-12 53-32 69-66l16-31c13-24 36-20 55 0l138 151c8 9 3 13-8 13H279c-10 0-13-5-4-8Z"/>
+      </svg>
+    </div>
+    <i class="telemetry-scan"></i>
+    <div class="axon-event" aria-hidden="true">
+      <small id="axon-event-code">AXON EVENT // LIVE</small>
+      <b id="axon-event-title">SIGNAL ACQUIRED</b>
+      <span id="axon-event-detail">COMMUNITY EVENT RECEIVED</span>
+    </div>
+  </div>
+  <aside class="patrol-heat" data-level="0" aria-label="Patrol heat">
+    <div><small>CHAT HEAT</small><b id="heat-reason">PATROL IDLE</b></div>
+    <span class="heat-stars" aria-hidden="true"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></span>
+    <em><i id="heat-fill"></i></em>
+  </aside>
+  <aside class="shift-score" aria-label="Shift calls">
+    <header><small>DPD // SHIFT CALLS</small><b>COMMS TALLY</b></header>
+    <div class="shift-stat shift-alpha"><i aria-hidden="true">A</i><span><small>ALPHA</small><b id="shift-alpha">0</b></span></div>
+    <div class="shift-stat shift-bravo"><i aria-hidden="true">B</i><span><small>BRAVO</small><b id="shift-bravo">0</b></span></div>
+    <div class="shift-stat shift-doorcheck"><i aria-hidden="true">D</i><span><small>DOOR CHECKS</small><b id="doorcheck-count">0</b></span></div>
+    <div class="shift-stat shift-impound"><i aria-hidden="true">I</i><span><small>IMPOUNDS</small><b id="impound-count">368</b></span></div>
+    <div class="impound-economy"><small>ECONOMY GENERATED</small><b id="impound-economy">$1,840,000</b></div>
+  </aside>
+  <div class="heat-takeover" aria-hidden="true">
+    <i class="heat-red"></i><i class="heat-blue"></i>
+    <small id="heat-event-label">DAVIS DISPATCH // ACTIVITY RISING</small>
+    <b id="heat-event-title">CHAT HEAT</b>
+    <span id="heat-event-stars">★</span>
+    <p id="heat-event-copy">RADIO TRAFFIC INCREASING</p>
+  </div>
+  <div class="facecam">
+    <i class="cam-scan"></i>
+    <i class="cam-signal"><span></span><span></span><span></span></i>
+    <i class="cam-corner corner-a"></i><i class="cam-corner corner-b"></i>
+    <div class="cam-lightbar" aria-hidden="true"><i></i><i></i><span id="patrol-state-label">IDLE PATROL // LIVE CAMERA</span></div>
+    <div class="cam-emergency" aria-hidden="true"><span class="cam-emergency-red"><i></i><i></i><i></i></span><span class="cam-emergency-blue"><i></i><i></i><i></i></span></div>
+    <div class="support-rotation" aria-live="polite">
+      <i class="support-light support-red"></i><i class="support-light support-blue"></i><i class="support-sweep"></i>
+      <div class="support-class"><small>COMMUNITY RECORD</small><b id="support-kind">FOLLOWER</b><em id="support-code">UNIT JOINED</em></div>
+      <span class="support-copy"><small id="support-kicker">LATEST VERIFIED ACTIVITY</small><strong id="support-name">COMMUNITY</strong><em id="support-detail">SIGNAL STANDING BY</em></span>
+      <time><small>UPDATED</small><b id="support-time">LIVE</b></time>
+    </div>
+  </div>
+  <div class="activity-chip"><small>LAST DISPATCH</small><b id="activity-title">NEW FOLLOWER</b><span id="activity-copy"></span></div>
+  <aside class="first-chatter-card" aria-hidden="true"><small>NEW UNIT ON COMMS</small><b id="first-chatter-name">VIEWER</b><span>RADIO CHECK // SIGNAL VERIFIED</span></aside>
+  <section class="chapter-card" aria-hidden="true">
+    <small id="chapter-kicker">ARABWEST // CHAPTER</small>
+    <h1 id="chapter-title">ON PATROL</h1>
+    <p id="chapter-detail">DAVIS NIGHT SHIFT</p>
+  </section>
+  <div class="dispatch-takeover" aria-hidden="true"><i></i><i></i><span id="dispatch-takeover-code">DISPATCH // SIGNAL RECEIVED</span></div>
+  <aside class="milestone-card" aria-hidden="true" data-kind="shift">
+    <small id="milestone-label">SHIFT MILESTONE</small>
+    <div><b id="milestone-title">PATROL RECORD</b><strong id="milestone-value">5</strong></div>
+    <span id="milestone-copy">DAVIS NIGHT SHIFT // VERIFIED</span>
+  </aside>
+  <div class="alert-card" data-type="follow" aria-hidden="true">
+    <div class="alert-cameo"><img id="alert-character" src="assets/street/arabwest-alert-character-v1.webp" alt=""><i></i></div>
+    <div class="alert-icon" id="alert-icon">DPD</div>
+    <div class="alert-copy"><small>DISPATCH // PRIORITY</small><h1 id="alert-title">NEW SUPPORTER</h1><p id="alert-copy">Welcome to the night shift.</p></div>
+  </div>
+  <section class="break-card" aria-hidden="true">
+    <i class="break-scan"></i>
+    <small>BODYCAM SIGNAL // TEMPORARILY PAUSED</small>
+    <h1 id="break-title">BRB</h1>
+    <h2 id="break-message">GRABBING FOOD</h2>
+    <p id="break-detail">PATROL RESUMES SHORTLY</p>
+    <b class="break-rec"><i></i> PATROL FEED PAUSED</b>
+  </section>
+  <div class="reward-fx" data-effect="dispatch" aria-hidden="true">
+    <i class="fx-red"></i><i class="fx-blue"></i><i class="fx-vignette"></i>
+    <div class="fx-beams"><i></i><i></i></div>
+    <div class="fx-rings"><i></i><i></i><i></i></div>
+    <div class="fx-stars"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></div>
+    <div class="fx-impact"><i></i><i></i></div>
+    <div class="fx-signature"><small id="reward-signature">DISPATCH RECEIVED</small><span>ARABWEST // CHANNEL REWARD</span></div>
+    <div class="fx-chaos" aria-hidden="true"></div>
+    <div class="reward-card"><small>CHANNEL REWARD // REDEEMED</small><b id="reward-title">DISPATCH EFFECT</b><span id="reward-user">VIEWER</span></div>
+  </div>
+  <div class="reward-aftermath" data-effect="dispatch" aria-hidden="true"></div>
+  <div class="emoji-layer" aria-hidden="true"></div>
+  <aside class="community-card" data-kind="follow" aria-hidden="true">
+    <div class="community-siren" aria-hidden="true"><i></i><i></i></div>
+    <i class="community-scan" aria-hidden="true"></i>
+    <i class="community-progress"></i>
+    <small id="community-label">COMMUNITY DISPATCH // NO COST</small>
+    <h2 id="community-title">ENJOYING THE PATROL?</h2>
+    <p id="community-copy">Drop a follow so you can find your way back to the next shift.</p>
+    <div class="community-impact" aria-hidden="true"><span>INTERNET</span><span>ELECTRICITY</span><span>LONGER STREAMS</span></div>
+    <b>ARABWEST // COMMUNITY SIGNAL</b>
+  </aside>
+  <a class="now-playing" href="https://open.spotify.com" target="_blank" rel="noreferrer" aria-hidden="true">
+    <span class="now-cover"><img id="now-cover" alt=""></span>
+    <span class="now-copy"><small>SPOTIFY // NOW PLAYING</small><b id="now-title">TRACK TITLE</b><em id="now-artist">ARTIST</em></span>
+    <span class="now-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span class="now-scan" aria-hidden="true"></span>
+    <i class="now-progress"></i>
+  </a>
+  <aside class="song-queue" aria-hidden="true">
+    <header><small>DPD RADIO // REQUEST QUEUE</small><b>UP NEXT</b><span id="song-queue-count">0 TRACKS</span></header>
+    <ol id="song-queue-list"></ol>
+    <p id="song-queue-notice"></p>
+    <i class="song-queue-progress"></i>
+  </aside>
+  <aside class="game-chat" data-live-chat data-state="connecting"><div class="radio-stack"></div><footer><span>LIVE COMMS</span><i></i><b>DAVIS NET</b></footer></aside>
+  <aside class="ops-toast radio-caption" aria-hidden="true"><small id="ops-caption-label">DPD RADIO</small><b id="ops-caption-message">SIGNAL RECEIVED</b></aside>
+  <aside class="ops-toast location-slate" aria-hidden="true"><small id="ops-location-district">DAVIS</small><b id="ops-location-street">INNOCENCE BOULEVARD</b><time id="ops-location-time">01:42 AM</time></aside>
+  <aside class="ops-toast dispatch-poll" aria-hidden="true"><small id="ops-poll-kind">DISPATCH POLL</small><b id="ops-poll-question">CASE QUESTION</b><span id="ops-poll-options">!VOTE 1 // !VOTE 2</span></aside>
+  <section class="watch-report" aria-hidden="true"><small>DPD // END OF WATCH</small><h2>SHIFT REPORT</h2><div id="watch-report-stats"></div><b id="watch-report-mode">QUIET END OF WATCH</b></section>
+  <div class="alert-audio-bank" aria-hidden="true">
+    <audio id="alert-audio-follow" preload="auto" src="assets/audio/alert-follow.mp3"></audio>
+    <audio id="alert-audio-sub" preload="auto" src="assets/audio/alert-sub.mp3"></audio>
+    <audio id="alert-audio-gift" preload="auto" src="assets/audio/alert-gift.mp3"></audio>
+    <audio id="alert-audio-support" preload="auto" src="assets/audio/alert-support.mp3"></audio>
+    <audio id="alert-audio-raid" preload="auto" src="assets/audio/alert-raid.mp3"></audio>
+    <audio id="reward-audio-dispatch" preload="auto" src="assets/audio/reward-dispatch.wav"></audio>
+    <audio id="reward-audio-lights" preload="auto" src="assets/audio/reward-lights.wav"></audio>
+    <audio id="reward-audio-wanted" preload="auto" src="assets/audio/reward-wanted.wav"></audio>
+    <audio id="reward-audio-glitch" preload="auto" src="assets/audio/reward-glitch.wav"></audio>
+    <audio id="reward-audio-emojis" preload="auto" src="assets/audio/reward-emojis.wav"></audio>
+    <audio id="reward-audio-snack" preload="auto" src="assets/audio/reward-snack.wav"></audio>
+    <audio id="reward-audio-cash" preload="auto" src="assets/audio/reward-cash.wav"></audio>
+    <audio id="reward-audio-tts" preload="auto" src="assets/audio/reward-tts.wav"></audio>
+    <audio id="reward-audio-tase" preload="auto" src="assets/audio/reward-tase.mp3"></audio>
+    <audio id="reward-audio-jumpscare" preload="auto" src="assets/audio/reward-jumpscare-signal.mp3"></audio>
+    <audio id="reward-audio-jumpscare2" preload="auto" src="assets/audio/reward-jumpscare-ambush.mp3"></audio>
+  </div>
+  <script src="obs-lifecycle.js?v=power-save-3"></script>
+  <script src="suite.js?v=shift-operations-1"></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+/* PMA sponsor sting v2 — one card, one hierarchy, one reveal. */
+body:has(.sting){--cw-paper:#fff1dc;--cw-muted:#cdbfae;--cw-oxblood:#22090a;--cw-red:#8e2531;--cw-gold:#dcb675;--cw-cyan:#70d2d7;--cw-out:cubic-bezier(.23,1,.32,1)}
+body:has(.sting) .lockup{
+  left:50%!important;bottom:7%!important;width:min(640px,80vw)!important;height:132px!important;
+  overflow:visible!important;border-radius:0!important;opacity:0;filter:none!important;
+  transform:translate3d(-50%,16px,0) scale(.98)!important;transform-origin:center bottom!important
+}
+body:has(.sting) .lockup::before{
+  content:""!important;position:absolute!important;inset:0!important;
+  background:linear-gradient(90deg,rgba(34,9,10,.34),rgba(10,14,20,.62) 22%,rgba(10,14,20,.54))!important;
+  border:0!important;border-left:4px solid var(--cw-red)!important;border-top:1px solid rgba(220,182,117,.78)!important;border-bottom:2px solid var(--cw-cyan)!important;
+  border-radius:0!important;box-shadow:0 14px 28px rgba(0,0,0,.16),inset 0 1px rgba(255,255,255,.04)!important;
+  backdrop-filter:blur(5px)!important;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%)!important;
+  transform-origin:left center!important
+}
+body:has(.sting) .lockup::after{
+  content:""!important;position:absolute!important;z-index:3!important;left:24px!important;right:102px!important;top:31px!important;width:auto!important;height:1px!important;
+  background:linear-gradient(90deg,var(--cw-red),rgba(220,182,117,.56),rgba(112,210,215,.22),transparent)!important;
+  border:0!important;border-radius:0!important;opacity:.9!important;transform:none!important;animation:none!important
+}
+body:has(.sting) .copy{left:24px!important;right:108px!important;top:15px!important;background:transparent!important;border:0!important;backdrop-filter:none!important}
+body:has(.sting) .kicker{
+  height:18px!important;display:flex!important;align-items:center!important;gap:10px!important;
+  color:rgba(255,241,220,.68)!important;font:700 9px/1 Consolas,monospace!important;letter-spacing:.15em!important;
+  opacity:0;transform:translate3d(0,6px,0)!important
+}
+body:has(.sting) .kicker span{padding:3px 6px!important;color:var(--cw-paper)!important;background:rgba(142,37,49,.78)!important;border:0!important;border-radius:0!important}
+body:has(.sting) .kicker span::before{content:"●";margin-right:5px;color:#ff5964;font-size:7px;text-shadow:0 0 4px rgba(255,89,100,.54)}
+body:has(.sting) .kicker b{color:rgba(255,241,220,.62)!important;font-weight:700!important}
+body:has(.sting) .code-line{height:69px!important;display:grid!important;grid-template-columns:130px minmax(0,1fr)!important;align-items:end!important;column-gap:12px!important;overflow:hidden!important;white-space:nowrap!important}
+body:has(.sting) .code-line span{
+  width:130px!important;margin-bottom:9px!important;color:var(--cw-gold)!important;font:italic 17px/.9 Gloock,serif!important;
+  opacity:0;transform:translate3d(0,12px,0) skewX(-5deg)!important
+}
+body:has(.sting) .code-line strong{
+  color:var(--cw-paper)!important;font:74px/.76 Shoulders,Impact,sans-serif!important;letter-spacing:.025em!important;
+  text-shadow:3px 3px 0 rgba(108,25,34,.78)!important;opacity:0;transform:translate3d(-16px,0,0)!important;clip-path:inset(0 100% 0 0)
+}
+body:has(.sting) .checkout{
+  height:18px!important;display:flex!important;align-items:center!important;gap:9px!important;
+  color:rgba(255,241,220,.76)!important;font:700 9px/1 Consolas,monospace!important;letter-spacing:.14em!important;
+  opacity:0;transform:translate3d(0,6px,0)!important
+}
+body:has(.sting) .checkout i{width:30px!important;height:1px!important;background:var(--cw-red)!important}
+body:has(.sting) .checkout b{margin-left:auto!important;color:var(--cw-cyan)!important;font-size:8px!important;letter-spacing:.13em!important}
+body:has(.sting) .badge{
+  z-index:5!important;right:20px!important;top:50%!important;width:66px!important;height:66px!important;
+  opacity:0;transform:translate3d(0,-50%,0) scale(.96)!important
+}
+body:has(.sting) .badge::before{content:"";position:absolute;inset:-9px;border:1px solid rgba(220,182,117,.22);border-radius:50%;background:rgba(7,10,14,.38)}
+body:has(.sting) .badge::after{content:"PMA // NETWORK";position:absolute;left:50%;bottom:-17px;transform:translateX(-50%);white-space:nowrap;color:rgba(112,210,215,.68);font:6px/1 Consolas,monospace;letter-spacing:.13em}
+body:has(.sting) .badge img{position:relative;width:100%!important;height:100%!important;object-fit:contain!important;filter:drop-shadow(0 7px 10px rgba(0,0,0,.38))!important}
+body:has(.sting) .lightbar{display:none!important}
+
+body.play:has(.sting) .lockup{animation:cwCardIn .48s var(--cw-out) both!important}
+body.play:has(.sting) .lockup::before{animation:cwPlateIn .46s var(--cw-out) both!important}
+body.play:has(.sting) .kicker{animation:cwItemIn .28s .08s var(--cw-out) both!important}
+body.play:has(.sting) .code-line span{animation:cwLabelIn .34s .12s var(--cw-out) both!important}
+body.play:has(.sting) .code-line strong{animation:cwCodeIn .48s .15s var(--cw-out) both!important}
+body.play:has(.sting) .checkout{animation:cwItemIn .3s .23s var(--cw-out) both!important}
+body.play:has(.sting) .badge{animation:cwBadgeIn .38s .18s var(--cw-out) both!important}
+body.leaving:has(.sting) .lockup{animation:cwCardOut .26s var(--cw-out) both!important}
+
+@keyframes cwCardIn{from{opacity:0;transform:translate3d(-50%,16px,0) scale(.98)}to{opacity:1;transform:translate3d(-50%,0,0) scale(1)}}
+@keyframes cwPlateIn{from{opacity:.45;transform:scaleX(.94)}to{opacity:1;transform:scaleX(1)}}
+@keyframes cwItemIn{to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes cwLabelIn{to{opacity:1;transform:translate3d(0,0,0) skewX(-5deg)}}
+@keyframes cwCodeIn{to{opacity:1;transform:translate3d(0,0,0);clip-path:inset(0)}}
+@keyframes cwBadgeIn{to{opacity:1;transform:translate3d(0,-50%,0) scale(1)}}
+@keyframes cwCardOut{from{opacity:1;transform:translate3d(-50%,0,0) scale(1)}to{opacity:0;transform:translate3d(-50%,14px,0) scale(.98)}}
+
+body.performance-mode:has(.sting) .lockup::before{backdrop-filter:none!important}
+@media(max-width:760px){body:has(.sting) .lockup{width:90vw!important}body:has(.sting) .copy{left:22px!important;right:102px!important}body:has(.sting) .code-line strong{font-size:78px!important}body:has(.sting) .code-line span{font-size:21px!important}body:has(.sting) .badge{right:16px!important;width:66px!important;height:66px!important}}
+@media(prefers-reduced-motion:reduce){body.play:has(.sting) .lockup,body.play:has(.sting) .lockup::before,body.play:has(.sting) .kicker,body.play:has(.sting) .code-line span,body.play:has(.sting) .code-line strong,body.play:has(.sting) .checkout,body.play:has(.sting) .badge,body.leaving:has(.sting) .lockup{animation-duration:.2s!important;animation-delay:0s!important}body.play:has(.sting) .lockup::before{transform:none!important}}

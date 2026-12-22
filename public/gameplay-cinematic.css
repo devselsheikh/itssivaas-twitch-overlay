@@ -1,0 +1,75 @@
+/* GTA editorial event layer. Permanent HUD stays minimal; cinema appears only when earned. */
+:root{--cinema-paper:#f4ead9;--cinema-gold:#e2aa50;--cinema-red:#dd3650;--cinema-blue:#438be0;--cinema-teal:#61c9bf;--cinema-ink:#060809;--cinema-out:cubic-bezier(.23,1,.32,1);--cinema-move:cubic-bezier(.77,0,.175,1)}
+
+/* Chapter moments: large type and open space, no permanent background panel. */
+.gameplay-view .chapter-card{
+  top:35%!important;width:min(930px,58vw)!important;padding:24px 62px 26px!important;
+  opacity:0!important;overflow:hidden!important;background:linear-gradient(90deg,transparent,rgba(6,8,9,.72) 14%,rgba(6,8,9,.78) 50%,rgba(6,8,9,.72) 86%,transparent)!important;
+  clip-path:inset(0 50% 0 50%)!important;transform:translate3d(-50%,18px,0) scale(.97)!important;
+  transition:opacity 150ms ease-out,transform 260ms var(--cinema-out),clip-path 260ms var(--cinema-out)!important;
+  contain:layout paint style!important
+}
+.gameplay-view .chapter-card.show{opacity:1!important;clip-path:inset(0)!important;transform:translate3d(-50%,0,0) scale(1)!important}
+.gameplay-view .chapter-card::before,.gameplay-view .chapter-card::after{left:4%!important;right:4%!important;background:linear-gradient(90deg,transparent,var(--cinema-red) 18%,var(--cinema-gold) 48%,var(--cinema-blue) 82%,transparent)!important}
+.gameplay-view .chapter-card small{color:var(--cinema-teal)!important;font-size:11px!important;letter-spacing:.3em!important}
+.gameplay-view .chapter-card h1{margin:8px 0 5px!important;color:#fff!important;font-size:clamp(58px,5.8vw,108px)!important;line-height:.82!important;letter-spacing:.025em!important;text-shadow:5px 5px 0 rgba(107,18,39,.7),0 14px 32px rgba(0,0,0,.8)!important}
+.gameplay-view .chapter-card p{color:var(--cinema-gold)!important;font-size:13px!important;letter-spacing:.26em!important}
+
+/* Location cards borrow GTA loading-title composition: district, street, local time. */
+.gameplay-view .location-slate{
+  left:50%!important;top:13%!important;width:min(760px,48vw)!important;padding:14px 30px 16px!important;text-align:left!important;
+  background:linear-gradient(90deg,rgba(6,8,9,.92),rgba(6,8,9,.54) 78%,transparent)!important;
+  border:0!important;border-left:3px solid var(--cinema-gold)!important;border-bottom:1px solid rgba(244,234,217,.18)!important;
+  clip-path:none!important;opacity:0!important;transform:translate3d(-50%,-12px,0) scale(.985)!important;
+  transition:opacity 140ms ease-out,transform 230ms var(--cinema-out)!important;contain:layout paint style!important
+}
+.gameplay-view .location-slate.is-visible{opacity:1!important;transform:translate3d(-50%,0,0) scale(1)!important}
+.gameplay-view .location-slate small{color:var(--cinema-teal)!important;font-size:9px!important;letter-spacing:.24em!important}
+.gameplay-view .location-slate b{margin-top:5px!important;color:#fff!important;font-size:36px!important;line-height:.9!important;letter-spacing:.045em!important}
+.gameplay-view .location-slate time{position:absolute!important;right:30px!important;top:16px!important;color:var(--cinema-gold)!important;font-size:10px!important;letter-spacing:.13em!important}
+
+/* Minimal radio captions: temporary subtitles, never another persistent card. */
+.gameplay-view .radio-caption{
+  left:34px!important;top:116px!important;width:min(560px,38vw)!important;padding:9px 13px 10px!important;
+  background:linear-gradient(90deg,rgba(6,8,9,.86),rgba(6,8,9,.28),transparent)!important;border:0!important;border-left:2px solid var(--cinema-teal)!important;
+  clip-path:none!important;opacity:0!important;transform:translate3d(-10px,0,0)!important;
+  transition:opacity 130ms ease-out,transform 210ms var(--cinema-out)!important;contain:layout paint style!important
+}
+.gameplay-view .radio-caption.is-visible{opacity:1!important;transform:translate3d(0,0,0)!important}
+.gameplay-view .radio-caption small{font-size:8px!important}.gameplay-view .radio-caption b{margin-top:4px!important;font-size:24px!important;line-height:1!important}
+
+/* Polls read like a live broadcast decision, centered but short-lived. */
+.gameplay-view .dispatch-poll{
+  top:15%!important;width:min(820px,54vw)!important;padding:15px 26px 17px!important;text-align:center!important;
+  background:linear-gradient(90deg,transparent,rgba(6,8,9,.86) 12%,rgba(6,8,9,.86) 88%,transparent)!important;
+  border:0!important;border-top:1px solid rgba(226,170,80,.6)!important;border-bottom:1px solid rgba(97,201,191,.34)!important;
+  clip-path:none!important;opacity:0!important;transform:translate3d(-50%,-12px,0) scale(.98)!important;
+  transition:opacity 140ms ease-out,transform 230ms var(--cinema-out)!important;contain:layout paint style!important
+}
+.gameplay-view .dispatch-poll.is-visible{opacity:1!important;transform:translate3d(-50%,0,0) scale(1)!important}
+.gameplay-view .dispatch-poll small{font-size:9px!important}.gameplay-view .dispatch-poll b{margin-top:5px!important;font-size:34px!important}.gameplay-view .dispatch-poll span{font-size:11px!important;letter-spacing:.13em!important}
+
+/* Milestones use a compact loading-card silhouette rather than a dashboard box. */
+.gameplay-view .milestone-card{
+  top:14%!important;width:min(620px,40vw)!important;padding:14px 20px 15px 24px!important;
+  background:linear-gradient(102deg,rgba(6,8,9,.94),rgba(6,8,9,.62) 82%,transparent)!important;
+  border:0!important;border-left:3px solid var(--cinema-gold)!important;border-bottom:1px solid rgba(244,234,217,.16)!important;
+  box-shadow:none!important;clip-path:none!important;opacity:0!important;transform:translate3d(-50%,-12px,0) scale(.98)!important;
+  transition:opacity 140ms ease-out,transform 230ms var(--cinema-out)!important;contain:layout paint style!important
+}
+.gameplay-view .milestone-card.show{opacity:1!important;transform:translate3d(-50%,0,0) scale(1)!important}
+.gameplay-view .milestone-card::before{display:none!important}.gameplay-view .milestone-card>small{font-size:9px!important}.gameplay-view .milestone-card b{font-size:30px!important}.gameplay-view .milestone-card strong{font-size:42px!important}.gameplay-view .milestone-card>span{font-size:9px!important}
+
+/* Only the corners acknowledge priority events. No permanent fullscreen texture. */
+.gameplay-view .dispatch-takeover{inset:20px!important;border:0!important;opacity:0!important;transition:opacity 140ms ease-out!important;contain:layout paint style!important}
+.gameplay-view .dispatch-takeover.show,body[data-broadcast-state="alert"] .dispatch-takeover,body[data-broadcast-state="milestone"] .dispatch-takeover{opacity:1!important}
+.gameplay-view .dispatch-takeover i{width:18%!important;height:2px!important}.gameplay-view .dispatch-takeover span{top:5px!important;font-size:8px!important;background:rgba(6,8,9,.5)!important;padding:4px 9px!important}
+
+/* Rendering budget: dormant layers do not paint or animate. */
+.gameplay-view .chapter-card:not(.show),.gameplay-view .milestone-card:not(.show),.gameplay-view .ops-toast:not(.is-visible),.gameplay-view .watch-report:not(.is-visible),.gameplay-view .first-chatter-card:not(.show),.gameplay-view .alert-card:not(.show),.gameplay-view .community-card:not(.show),.gameplay-view .song-queue:not(.show),.gameplay-view .now-playing:not(.show){visibility:hidden!important;pointer-events:none!important}
+.gameplay-view .chapter-card.show,.gameplay-view .milestone-card.show,.gameplay-view .ops-toast.is-visible,.gameplay-view .watch-report.is-visible,.gameplay-view .first-chatter-card.show,.gameplay-view .alert-card.show,.gameplay-view .community-card.show,.gameplay-view .song-queue.show,.gameplay-view .now-playing.show{visibility:visible!important}
+.gameplay-view [aria-hidden="true"] *{animation-play-state:paused!important}
+body.performance-mode .chapter-card,body.performance-mode .ops-toast,body.performance-mode .milestone-card{transition-duration:120ms!important}
+body.performance-mode .now-bars{display:none!important}
+
+@media(prefers-reduced-motion:reduce){.gameplay-view .chapter-card,.gameplay-view .location-slate,.gameplay-view .radio-caption,.gameplay-view .dispatch-poll,.gameplay-view .milestone-card{transform:translate3d(-50%,0,0)!important;transition:opacity 120ms linear!important}.gameplay-view .radio-caption{transform:none!important}}
