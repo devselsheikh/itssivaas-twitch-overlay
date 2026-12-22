@@ -991,6 +991,7 @@ const sendKickChat = async (content) => {
   kickChat.error = "";
 };
 let platformReply = null;
+let twitchStatus = { configured: false, connected: false, channel: "itssivaas", error: "Twitch is not configured yet" };
 const botReply = (content) => Promise.resolve().then(() => platformReply ? platformReply(content) : sendKickChat(content)).catch((error) => {
   kick.error = error.message;
   kickChat.error = error.message;
@@ -1000,10 +1001,10 @@ const featureDirector = await createFeatureDirector({
   broadcast,
   getCoreState: () => state,
   getHealth: () => ({
-    kick: { api: kick.connected, chat: kickChat.connected, alerts: kicklet.connected, error: kick.error || kickChat.error },
+    twitch: { configured: twitchStatus.configured, connected: twitchStatus.connected, subscriptions: twitchStatus.subscriptions || [], error: twitchStatus.error },
     spotify: { connected: spotify.connected, lastSuccessAt: spotify.lastSuccessAt, error: spotify.error },
     tts: { ready: Boolean(kokoroState.ready), engine: kokoroState.engine, error: kokoroState.error },
-    delivery: { pendingRewards: kick.pending.size, eventClients: clients.size, lastChatAt: kickChat.lastMessageAt, lastReplyAt: kickChat.lastReplyAt },
+    delivery: { pendingRewards: 0, eventClients: clients.size, lastChatAt: twitchStatus.lastEventAt || 0, lastReplyAt: 0 },
   }),
 });
 function shiftVoiceLine(kind, count, username) {
@@ -1156,18 +1157,19 @@ const chatCommand = async (payload = {}) => {
   }
 };
 
-let twitchStatus = { configured: false, connected: false, channel: "itssivaas", error: "Twitch is not configured yet" };
 const handleTwitchChat = async (payload, reply) => {
   platformReply = reply;
   try { await chatCommand(payload); }
   finally { platformReply = null; }
 };
 const handleTwitchEvent = ({ type, data }) => {
-  if (type === "chat") return broadcast("chat", data.message || data);
-  if (["sub", "gift", "raid", "cheer"].includes(type)) {
-    pushTimeline(type, data.title || type, data.user || data.message || "");
-    broadcast("alert", data);
-    addPatrolHeat(type === "raid" ? 15 : type === "gift" ? 10 : 5, data.title || type, data.user || "TWITCH");
+  if (type === "chat") return broadcast("chat", data);
+  if (["follow", "sub", "gift", "raid", "cheer"].includes(type)) {
+    const displayType = type === "cheer" ? "support" : type;
+    updateSupporter(displayType, data);
+    pushTimeline(displayType, data.title || displayType, data.user || data.message || "");
+    broadcast(displayType, data);
+    addPatrolHeat(type === "raid" ? 15 : type === "gift" ? 10 : 5, data.title || displayType, data.user || "TWITCH");
     return;
   }
   broadcast(type, data);

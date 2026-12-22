@@ -4,11 +4,11 @@ A complete, locally hosted Twitch stream package built for **ITSSIVAAS**, known 
 
 It includes a transparent gameplay HUD, full-screen stream scenes, live Twitch chat and alerts, Spotify now-playing and song requests, local TTS, a browser-based control dashboard, and Windows launch tools. The supported Mammoth presentation uses midnight navy, ultraviolet, electric cyan, warm ivory, and the supplied channel portrait. It makes no featured-streamer claim.
 
-![ITSSIVAAS gameplay overlay](mammoth-gameplay-final.png)
+![Current ITSSIVAAS gameplay overlay](mammoth-gameplay-current.png)
 
 ## What is included
 
-- Transparent 1920×1080 gameplay overlay
+- Minimal transparent 1920×1080 gameplay overlay with only the webcam frame, toggleable chat, and toggleable alerts
 - Starting Soon, Just Chatting, BRB, and Ending scenes
 - Twitch chat, commands, subscriptions, gifted subscriptions, bits, raids, and channel-point messages
 - Spotify now-playing, playback controls, queue, and song requests
@@ -56,21 +56,21 @@ For the expanded walkthrough and troubleshooting notes, see [SETUP.md](SETUP.md)
    npm run setup:twitch
    ```
 
-5. Use `itssivaas` as the channel. The bot may use the same account or a separate authorized bot account.
-6. Open the authorization URL printed by the setup script and approve it while signed into the bot account.
+5. Use `itssivaas` as the channel and authorize while signed into the **itssivaas broadcaster account**. This gives the local EventSub connection permission to receive chat, followers, subscriptions, bits, raids, and channel-point redemptions.
+6. Open the authorization URL printed by the setup script and approve every requested permission.
 7. Restart the overlay and verify the connection at <http://127.0.0.1:8099/api/twitch/status>.
 
 The setup script creates `private/twitch-config.json`. This file is ignored by Git and must never be committed or shared.
 
 ### Supported chat features
 
-The bridge handles normal chat, bits, subscriptions, gifted subscriptions, raids, and channel-point messages. Existing command logic includes commands such as:
+The EventSub WebSocket bridge handles normal chat, followers, bits, subscriptions, gifted subscriptions, raids, and channel-point redemptions. Existing command logic includes commands such as:
 
 ```text
 !commands  !doorcheck  !alpha  !bravo  !songrequest  !queue  !watch
 ```
 
-Follower events require Twitch EventSub and are not included in the initial local IRC connection.
+If Twitch was connected with an older version of this package, run `npm run setup:twitch` again. The previous IRC authorization does not contain the current EventSub chat and follower permissions.
 
 ## Spotify setup
 
@@ -106,6 +106,21 @@ Create each source at **1920×1080** and **60 FPS**.
 | Ending | `http://127.0.0.1:8099/ending.html` | Shutdown when hidden is safe |
 | Chat only | `http://127.0.0.1:8099/chat-widget.html` | Optional standalone widget |
 | Alerts only | `http://127.0.0.1:8099/alerts.html` | Optional standalone widget |
+| Webcam only | `http://127.0.0.1:8099/webcam.html` | Optional standalone webcam frame and latest Twitch activity |
+
+The gameplay source intentionally has **no top identity bar, clocks, bodycam panel, stat meter, door-check meter, impound total, or economy total**. The clean source contains only the webcam frame and the event layers you choose to enable.
+
+Use URL parameters to toggle the integrated layers:
+
+| Layout | URL |
+|---|---|
+| Webcam + chat + alerts | `http://127.0.0.1:8099/gameplay.html` |
+| Webcam + alerts, no chat | `http://127.0.0.1:8099/gameplay.html?chat=0` |
+| Webcam + chat, no alerts | `http://127.0.0.1:8099/gameplay.html?alerts=0` |
+| Webcam only | `http://127.0.0.1:8099/gameplay.html?chat=0&alerts=0` |
+| Chat + alerts, no webcam | `http://127.0.0.1:8099/gameplay.html?webcam=0` |
+| Alerts only in gameplay canvas | `http://127.0.0.1:8099/gameplay.html?webcam=0&chat=0` |
+| Completely clean gameplay canvas | `http://127.0.0.1:8099/gameplay.html?webcam=0&chat=0&alerts=0` |
 
 The gameplay page already contains its intended integrated chat and alert presentation. Do not add duplicate copies of the same alert or gameplay source to an active scene, or events and audio may fire more than once.
 
@@ -186,7 +201,8 @@ OVERLAY-CONTROL.cmd         Windows process and preview control menu
 |---|---|
 | Port 8099 is already in use | Stop the older overlay window or use the control menu's restart option |
 | Twitch authentication fails | Run `npm run setup:twitch` again and authorize the intended bot account |
-| Bot reads chat but cannot reply | Check that it is not banned or timed out and was authorized with chat scopes |
+| Chat, followers, or alerts do not appear | Run `npm run setup:twitch` again as `itssivaas`, approve all permissions, restart the overlay, then check `/api/twitch/status` |
+| Bot reads chat but cannot reply | Reauthorize Twitch and check that the authorized account is not banned or timed out |
 | Commands or alerts fire twice | Remove duplicate browser sources and confirm only one server is running |
 | Spotify is blank | Start playback, select an active device, and reconnect from Live Control |
 | OBS shows an old design | Use **Refresh cache of current page** in the source properties |

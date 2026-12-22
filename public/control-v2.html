@@ -37,7 +37,7 @@
     <button onclick="chapter('BACK IN SERVICE','PATROL RESUMED','idle')">BACK IN SERVICE</button>
     <button class="gold" onclick="chapter('END OF WATCH','SHIFT COMPLETE','idle')">END OF WATCH</button>
     <input id="chapterTitle" value="DAVIS OPERATIONS" placeholder="Custom chapter title">
-    <input id="chapterDetail" class="wide" value="ARABWEST // NIGHT SHIFT" placeholder="Custom chapter detail">
+    <input id="chapterDetail" class="wide" value="THE MAMMOTH // NIGHT SHIFT" placeholder="Custom chapter detail">
     <button onclick="chapter(chapterTitle.value,chapterDetail.value,'active')">SHOW CUSTOM CHAPTER</button>
     <p class="fine-print">CHAPTERS ENTER THE BROADCAST DIRECTOR QUEUE // CURRENT ALERTS AND TTS FINISH FIRST</p>
   </section>
@@ -51,11 +51,11 @@
       <div class="interaction-card"><small>WAITING</small><b id="interactionCount">0 INTERACTIONS</b></div>
     </div>
     <ol class="queue-list" id="interactionQueue"><li><span>QUEUE CLEAR</span><span>READY</span></li></ol>
-    <p class="fine-print">FIFO DELIVERY // BLACKOUT MUTES AUDIO ONLY // SKIP ADVANCES IMMEDIATELY // KICK TITLES REMAIN THE SOURCE OF TRUTH</p>
+    <p class="fine-print">FIFO DELIVERY // BLACKOUT MUTES AUDIO ONLY // SKIP ADVANCES IMMEDIATELY // TWITCH REDEMPTIONS ARE THE SOURCE OF TRUTH</p>
   </section>
   <section>
     <h2>CHANNEL REWARD EFFECT LAB</h2>
-    <input id="rewardUser" value="ARABWEST VIEWER" placeholder="Viewer name">
+    <input id="rewardUser" value="MAMMOTH VIEWER" placeholder="Viewer name">
     <input id="ttsText" class="wide" value="Dispatch, we have a suspicious situation at Davis." maxlength="160" placeholder="TTS / megaphone / roast message">
     <button onclick="reward('tts','TTS',ttsText.value)">TEST TTS VOICE</button>
     <div class="alert-receipt" id="ttsEngineStatus">KOKORO 82M Q8 // LOADING LOCAL VOICE</div>
@@ -64,12 +64,12 @@
     <button onclick="reward('megaphone','USE THE MEGAPHONE',ttsText.value)">750 // MEGAPHONE SHOUT</button>
     <button onclick="reward('tase','RANDOM TASE')">1K // RANDOM TASE</button>
     <button onclick="reward('nightstick','RANDOM NIGHTSTICK')">1.5K // RANDOM NIGHTSTICK</button>
-    <button onclick="reward('biker','KICK CIVILIAN OFF BIKE')">2K // BIKE DISMOUNT</button>
+    <button onclick="reward('biker','CIVILIAN BIKE DISMOUNT')">2K // BIKE DISMOUNT</button>
     <button onclick="reward('doorcheck','RANDOM DOOR CHECK')">2.5K // DOOR CHECK</button>
     <button onclick="reward('tts','KEVIN WEST ROAST',ttsText.value)">7.5K // WEST ROAST</button>
     <button onclick="reward('challenge','BAN AN IN-GAME ACTION')">200K // BAN ACTION</button>
     <button class="gold" onclick="reward('vip','VIP ACCESS REQUEST')">100K // VIP REQUEST</button>
-    <p class="fine-print">Reward audio is queued with the gameplay source. Tangia sounds should use different Kick reward titles to prevent double playback.</p>
+    <p class="fine-print">Reward audio is queued with the gameplay source. External alert tools should use different reward titles to prevent double playback.</p>
     <div class="alert-receipt">RECOMMENDED: LOW-COST ACTIONS DRIVE REPEAT ENGAGEMENT. VIP AND ACTION BAN REQUIRE MANUAL APPROVAL/FULFILMENT.</div>
   </section>
   <section>
@@ -120,18 +120,17 @@
     <div class="alert-receipt" id="songQueueStatus">CHAT COMMANDS: !songrequest ARTIST — TITLE // !songskip (MODS ONLY)</div>
   </section>
   <section>
-    <h2>KICK CHANNEL POINTS CONNECTOR</h2>
-    <input id="kickClientId" value="01KZRYHD9FKT1ZGP9ETGWVXVW7" placeholder="Kick Client ID" readonly>
-    <div class="status live"><i></i><span>PRIVATE CREDENTIAL SAVED LOCALLY</span></div>
-    <button onclick="connectKick()">AUTHORIZE WITH KICK</button>
-    <div class="status" id="kickStatus"><i></i><span>NOT CONNECTED</span></div>
-    <a class="action" href="https://dev.kick.com" target="_blank">OPEN KICK DEVELOPER</a>
-    <a class="action" href="https://dashboard.kick.com/channel/community/channel-points" target="_blank">MANAGE CHANNEL POINTS</a>
+    <h2>TWITCH EVENTSUB CONNECTION</h2>
+    <div class="status" id="twitchStatus"><i></i><span>CHECKING TWITCH</span></div>
+    <button onclick="checkTwitch()">RECHECK TWITCH</button>
+    <a class="action" href="https://dev.twitch.tv/console/apps" target="_blank">OPEN TWITCH DEVELOPER CONSOLE</a>
+    <a class="action" href="https://dashboard.twitch.tv/viewer-rewards/channel-points/rewards" target="_blank">MANAGE CHANNEL POINTS</a>
+    <p class="fine-print">LOCAL SETUP: RUN NPM RUN SETUP:TWITCH, AUTHORIZE ITSSIVAAS, THEN RESTART THE OVERLAY.</p>
   </section>
-  <section><h2>ALERT + AUDIO TESTS</h2><input id="name" value="ARABWEST VIEWER" placeholder="Viewer name"><button onclick="send('follow','NEW FOLLOWER','joined the night shift.')">FOLLOWER</button><button onclick="send('sub','NEW SUBSCRIBER','joined the precinct.')">SUBSCRIPTION</button><button onclick="send('gift','GIFTED SUBS','gifted the unit.')">GIFTED SUBS</button><button onclick="send('support','SUPPORT RECEIVED','backed the stream.')">SUPPORT</button><button onclick="send('raid','CODE 3 // RAID','brought the whole unit.')">RAID</button><div class="alert-receipt" id="alertReceipt">READY // TEST OR REAL KICK ALERTS WILL REPORT HERE</div></section>
+  <section><h2>ALERT + AUDIO TESTS</h2><input id="name" value="MAMMOTH VIEWER" placeholder="Viewer name"><button onclick="send('follow','NEW FOLLOWER','joined the Mammoth herd.')">FOLLOWER</button><button onclick="send('sub','NEW SUBSCRIBER','joined the Mammoth unit.')">SUBSCRIPTION</button><button onclick="send('gift','GIFTED SUBS','gifted the herd.')">GIFTED SUBS</button><button onclick="send('support','BITS RECEIVED','backed the stream.')">BITS</button><button onclick="send('raid','THE HERD JUST GREW','brought the whole unit.')">RAID</button><div class="alert-receipt" id="alertReceipt">READY // TEST OR REAL TWITCH ALERTS WILL REPORT HERE</div></section>
   <section>
     <h2>SHIFT OPERATIONS // HEALTH + ENGAGEMENT</h2>
-    <div class="interaction-card"><small>KICK NETWORK</small><b id="healthKick">CHECKING</b></div><div class="interaction-card"><small>SPOTIFY</small><b id="healthSpotify">CHECKING</b></div><div class="interaction-card"><small>TTS + DELIVERY</small><b id="healthDelivery">CHECKING</b></div>
+    <div class="interaction-card"><small>TWITCH EVENTSUB</small><b id="healthTwitch">CHECKING</b></div><div class="interaction-card"><small>SPOTIFY</small><b id="healthSpotify">CHECKING</b></div><div class="interaction-card"><small>TTS + DELIVERY</small><b id="healthDelivery">CHECKING</b></div>
     <input id="pollQuestion" class="wide" value="Will this call end in an arrest?" placeholder="Dispatch question"><select id="pollKind"><option value="poll">DISPATCH POLL</option><option value="prediction">CASE PREDICTION</option></select>
     <input id="pollOne" value="YES"><input id="pollTwo" value="NO"><input id="pollThree" value="CHAOS"><input id="pollDuration" type="number" min="20" max="600" value="90" title="Seconds">
     <button class="gold" onclick="createOpsPoll()">OPEN VOTE</button><button onclick="closeOpsPoll()">CLOSE + REVEAL</button><button class="off" onclick="cancelOpsPoll()">CANCEL</button><div class="alert-receipt" id="pollStatus">CHAT USES !VOTE 1, !VOTE 2, OR THE CHOICE NAME</div>
@@ -144,7 +143,7 @@
     <button class="gold" onclick="generateWatchReport()">GENERATE END-OF-WATCH REPORT</button><div class="alert-receipt" id="opsStatus">OPERATIONS READY // NOTHING SHOWS UNTIL YOU TRIGGER IT</div>
     <div class="interaction-card wide"><small>PATROL REPUTATION // TOP UNITS</small><b id="reputationBoard">NO CREDITS LOGGED</b></div>
   </section>
-  <section class="sources"><h2>OBS SOURCES</h2><div><a href="/starting-street.html" target="_blank">STARTING SOON ↗</a><a href="/brb.html" target="_blank">FULL BRB SCENE ↗</a><a href="/outro-street.html" target="_blank">CINEMATIC OUTRO ↗</a></div><div><a href="/gameplay.html" target="_blank">GAMEPLAY + BUILT-IN ALERTS ↗</a><a href="/just-chatting.html" target="_blank">JUST CHATTING ↗</a><a href="/chat-widget.html" target="_blank">LIVE KICK CHAT ↗</a></div><div><a href="/pma-merch.html?preview=1" target="_blank">PMA MERCH PROMO ↗</a><a href="/transition.html" target="_blank">TRANSITION ↗</a></div><button class="gold" onclick="fire('pma-merch',{action:'show'})">SHOW PMA MERCH NOW</button><button class="off" onclick="fire('pma-merch',{action:'hide'})">HIDE PMA MERCH</button><div class="status live"><i></i><span>MANUAL TRIGGER + AUTOMATIC 5–10 MIN ROTATION</span></div><p class="fine-print">PMA COMMUNITY AD // RANDOM EVERY 5–10 MIN // 36 SEC // INCLUDES DISCORD.GG/PMA // OBS URL: /pma-merch.html?position=top-left&amp;x=34&amp;y=178&amp;scale=1&amp;min=5&amp;max=10&amp;duration=36</p></section>
+  <section class="sources"><h2>OBS SOURCES</h2><div><a href="/starting-street.html" target="_blank">STARTING SOON ↗</a><a href="/brb.html" target="_blank">FULL BRB SCENE ↗</a><a href="/outro-street.html" target="_blank">CINEMATIC OUTRO ↗</a></div><div><a href="/gameplay.html" target="_blank">GAMEPLAY // WEBCAM + CHAT + ALERTS ↗</a><a href="/gameplay.html?webcam=0" target="_blank">GAMEPLAY // NO WEBCAM ↗</a><a href="/webcam.html" target="_blank">WEBCAM ONLY ↗</a></div><div><a href="/chat-widget.html" target="_blank">TWITCH CHAT ONLY ↗</a><a href="/alerts.html" target="_blank">ALERTS ONLY ↗</a><a href="/just-chatting.html" target="_blank">JUST CHATTING ↗</a></div></section>
 </main><script>
   const fire=(type,data)=>fetch('/api/trigger',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type,data})});
   const opsPost=async(path,data={})=>{const response=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const result=await response.json().catch(()=>({}));if(!response.ok)throw new Error(result.error||'OPERATION FAILED');return result};
@@ -156,7 +155,7 @@
   const sendLocationSlate=()=>opsPost('/api/location',{district:locationDistrict.value,street:locationStreet.value}).then(()=>opsStatus.textContent='LOCATION SLATE SENT').catch(e=>opsStatus.textContent=e.message);
   const addReplayMarker=()=>opsPost('/api/replay-markers',{category:markerCategory.value,note:markerNote.value}).then(m=>opsStatus.textContent=`REPLAY MARKED // ${new Date(m.at).toLocaleTimeString()}`).catch(e=>opsStatus.textContent=e.message);
   const generateWatchReport=()=>opsPost('/api/end-watch').then(r=>opsStatus.textContent=`${r.outroMode.toUpperCase()} OUTRO // A ${r.alpha} // B ${r.bravo} // ${r.impounds} IMPOUNDS`).catch(e=>opsStatus.textContent=e.message);
-  const checkOps=async()=>{try{const [h,f]=await Promise.all([fetch('/api/health').then(r=>r.json()),fetch('/api/features').then(r=>r.json())]);healthKick.textContent=h.kick.chat&&h.kick.alerts?'CHAT + ALERTS LIVE':'RECOVERING';healthSpotify.textContent=h.spotify.connected?'CONNECTED':'RECOVERING';healthDelivery.textContent=`${h.tts.ready?'TTS READY':'FALLBACK'} // ${h.delivery.pendingRewards} WAITING`;reputationBoard.textContent=(Object.values(f.reputation||{}).sort((a,b)=>b.points-a.points).slice(0,5).map((p,i)=>`${i+1}. ${p.username} ${p.points}`).join(' // ')||'NO CREDITS LOGGED')}catch{healthDelivery.textContent='RESTART REQUIRED'}};
+  const checkOps=async()=>{try{const [h,f]=await Promise.all([fetch('/api/health').then(r=>r.json()),fetch('/api/features').then(r=>r.json())]);healthTwitch.textContent=h.twitch?.connected?'CHAT + EVENTS LIVE':'REAUTHORIZE / RECOVERING';healthSpotify.textContent=h.spotify.connected?'CONNECTED':'RECOVERING';healthDelivery.textContent=`${h.tts.ready?'TTS READY':'FALLBACK'} // ${h.delivery.eventClients||0} SOURCES`;reputationBoard.textContent=(Object.values(f.reputation||{}).sort((a,b)=>b.points-a.points).slice(0,5).map((p,i)=>`${i+1}. ${p.username} ${p.points}`).join(' // ')||'NO CREDITS LOGGED')}catch{healthDelivery.textContent='RESTART REQUIRED'}};
   setInterval(checkOps,5000);checkOps();
   let streamSettings={},settingsSaveTimer;
   const settingIds=['masterVolume','alertVolume','rewardVolume','ttsVolume','spotifyVolume'];
@@ -169,7 +168,7 @@
   const waitForAlertStream=()=>new Promise((resolve,reject)=>{if(alertEvents?.readyState===EventSource.OPEN)return resolve();const timer=setTimeout(()=>reject(new Error('EVENT STREAM CONNECTION TIMEOUT')),5000);alertEvents?.addEventListener('open',()=>{clearTimeout(timer);resolve()},{once:true});alertEvents?.addEventListener('error',()=>{clearTimeout(timer);reject(new Error('EVENT STREAM DISCONNECTED'))},{once:true})});
   const send=async(type,title,copy)=>{alertReceipt.className='alert-receipt';alertReceipt.textContent='CONNECTING TO LIVE ALERT STREAM...';try{await waitForAlertStream();alertReceipt.textContent=`SENDING ${type.toUpperCase()} // WAITING FOR ALERT SOURCE`;await fire(type,{title,message:document.querySelector('#name').value+' '+copy,user:document.querySelector('#name').value,test:true})}catch(error){alertReceipt.className='alert-receipt bad';alertReceipt.textContent=error.message}};
   const brb=(title,message,detail)=>fire('brb',{visible:true,title,message,detail});
-  const chapter=(title,detail,mode='active')=>fire('chapter',{title,detail,mode,kicker:'ARABWEST // SHIFT CHAPTER'});
+  const chapter=(title,detail,mode='active')=>fire('chapter',{title,detail,mode,kicker:'THE MAMMOTH // SHIFT CHAPTER'});
   const reward=(effect,title,message='')=>fire('reward',{effect,reward:title,user:rewardUser.value,message});
   let interactionBlackout=false;
   const interactionControl=(action,data={})=>fire('interaction-control',{action,...data});
@@ -189,16 +188,15 @@
   const heat=(amount,reason)=>fetch('/api/heat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({amount,reason})});
   const setHeat=async(value,reason)=>{heatStatus.className='alert-receipt';heatStatus.textContent=`SENDING HEAT TEST: ${value} // ${reason}`;const response=await fetch('/api/heat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({value,reason})});if(!response.ok){heatStatus.className='alert-receipt bad';heatStatus.textContent='HEAT TEST FAILED'}};
   const paintShiftScore=(data)=>{shiftScoreStatus.className='alert-receipt good';const vote=data.vote&&!data.vote.verified?` // VERIFYING ${String(data.vote.kind||'').toUpperCase()} ${Number(data.vote.votes||0)}/${Number(data.vote.required||2)}`:'';shiftScoreStatus.textContent=`ALPHA ${Number(data.alpha||0)} // BRAVO ${Number(data.bravo||0)} // DOOR CHECKS ${Number(data.doorcheck||0)}${vote}${data.last?.username?` // LAST: ${String(data.last.kind).toUpperCase()} BY ${String(data.last.username).toUpperCase()}`:''}`};
-  const adjustShift=async(kind,delta)=>{const response=await fetch('/api/shift-score',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'adjust',kind,delta,username:'ARABWEST CONTROL'})});const data=await response.json();response.ok?paintShiftScore(data):(shiftScoreStatus.textContent=data.error||'SHIFT ADJUSTMENT FAILED')};
+  const adjustShift=async(kind,delta)=>{const response=await fetch('/api/shift-score',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'adjust',kind,delta,username:'MAMMOTH CONTROL'})});const data=await response.json();response.ok?paintShiftScore(data):(shiftScoreStatus.textContent=data.error||'SHIFT ADJUSTMENT FAILED')};
   const resetShiftCalls=async()=>{const response=await fetch('/api/shift-score',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'reset'})});paintShiftScore(await response.json())};
   const adjustImpounds=async(delta)=>{const response=await fetch('/api/impounds',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({delta})});const data=await response.json();const count=Number(data.count||0);impoundStatus.className=`alert-receipt ${response.ok?'good':'bad'}`;impoundStatus.textContent=response.ok?`CURRENT IMPOUNDS: ${count} // ECONOMY: $${(count*5000).toLocaleString('en-US')} // ${delta>0?'VEHICLE SECURED':'CORRECTION FILED'}`:(data.error||'IMPOUND UPDATE FAILED')};
-  const connectKick=async()=>{const button=event.currentTarget;button.disabled=true;button.textContent='OPENING KICK…';try{const response=await fetch('/api/kick/oauth/start',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({clientId:kickClientId.value})});const data=await response.json();if(!response.ok)throw new Error(data.error||'Unable to start authorization');location.href=data.url}catch(error){button.disabled=false;button.textContent='AUTHORIZE WITH KICK';kickStatus.querySelector('span').textContent=error.message}};
-  const checkKick=async()=>{try{const s=await fetch('/api/kick/status').then(r=>r.json());const chatReady=s.chatWritable&&s.commandListenerConnected;const ready=chatReady&&s.alertsConnected;kickStatus.classList.toggle('live',ready);kickStatus.querySelector('span').textContent=!s.chatWritable?'REAUTHORIZE KICK ONCE // ARABWEST BOT NEEDS CHAT:WRITE':!s.commandListenerConnected?'COMMAND LISTENER RECONNECTING':ready&&!s.connected?'COMMANDS + CHAT LIVE // KICK API RETRYING':ready?'ARABWEST BOT + REWARDS + ALERTS CONNECTED':s.rewardsConnected?'REWARDS CONNECTED // ALERTS RECONNECTING':(s.error||'NOT CONNECTED')}catch{}};
+  const checkTwitch=async()=>{try{const s=await fetch('/api/twitch/status').then(r=>r.json());twitchStatus.classList.toggle('live',s.connected);const count=Array.isArray(s.subscriptions)?s.subscriptions.length:0;twitchStatus.querySelector('span').textContent=s.connected?`LIVE // ${count} EVENTSUB CHANNELS`:s.error||'RUN NPM RUN SETUP:TWITCH'}catch{twitchStatus.querySelector('span').textContent='TWITCH STATUS UNAVAILABLE'}};
   const checkTts=async()=>{try{const s=await fetch('/api/tts/status').then(r=>r.json());ttsEngineStatus.className=`alert-receipt ${s.ready?'good':''}`;ttsEngineStatus.textContent=s.ready?`${s.engine.toUpperCase()} // ${s.voice.toUpperCase()} // READY`:`WINDOWS FALLBACK ACTIVE // ${s.error||'KOKORO LOADING'}`}catch{}};
   const connectSpotify=async(event)=>{const button=event.currentTarget;button.disabled=true;button.textContent='OPENING SPOTIFY…';try{const response=await fetch('/api/spotify/oauth/start',{method:'POST'});const data=await response.json();if(!response.ok)throw new Error(data.error||'Unable to start Spotify authorization');location.href=data.url}catch(error){button.disabled=false;button.textContent='AUTHORIZE WITH SPOTIFY';spotifyStatus.querySelector('span').textContent=error.message}};
   const checkSpotify=async()=>{try{const response=await fetch('/api/spotify/status');if(!response.ok)throw new Error(response.status===404?'LOCAL SERVICE RESTART REQUIRED':`SPOTIFY STATUS ${response.status}`);const s=await response.json();spotifyStatus.classList.toggle('live',s.connected&&s.playbackControl);spotifyStatus.querySelector('span').textContent=!s.playbackControl?'REAUTHORIZE SPOTIFY // PLAYER CONTROL PERMISSION MISSING':s.connected?'NOW PLAYING + QUEUE CONTROL CONNECTED':s.authorized?'SAVED TOKEN // RECONNECTING':(s.error||'AUTHORIZE ONCE TO ENABLE AUTO-CONNECT')}catch(error){spotifyStatus.classList.remove('live');spotifyStatus.querySelector('span').textContent=error.message||'LOCAL SERVICE RESTART REQUIRED'}};
-  const testSpotify=()=>fire('spotify',{title:'Welcome to Los Santos',artist:'ARABWEST RADIO',cover:'/assets/brand/arabwest-kick-avatar-v1.png',url:'https://open.spotify.com'});
-  const requestSong=async()=>{songQueueStatus.textContent='SEARCHING SPOTIFY…';const response=await fetch('/api/spotify/request',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:songRequest.value,requester:'ARABWEST CONTROL'})});const data=await response.json().catch(()=>({}));songQueueStatus.className=`alert-receipt ${response.ok?'good':'bad'}`;songQueueStatus.textContent=response.ok?`QUEUED: ${data.track.title} — ${data.track.artist}`:(data.error||'REQUEST FAILED')};
+  const testSpotify=()=>fire('spotify',{title:'Welcome to Los Santos',artist:'MAMMOTH RADIO',cover:'/assets/brand/itssivaas-avatar.png',url:'https://open.spotify.com'});
+  const requestSong=async()=>{songQueueStatus.textContent='SEARCHING SPOTIFY…';const response=await fetch('/api/spotify/request',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:songRequest.value,requester:'MAMMOTH CONTROL'})});const data=await response.json().catch(()=>({}));songQueueStatus.className=`alert-receipt ${response.ok?'good':'bad'}`;songQueueStatus.textContent=response.ok?`QUEUED: ${data.track.title} — ${data.track.artist}`:(data.error||'REQUEST FAILED')};
   const skipSong=async()=>{const response=await fetch('/api/spotify/skip',{method:'POST'});const data=await response.json().catch(()=>({}));songQueueStatus.className=`alert-receipt ${response.ok?'good':'bad'}`;songQueueStatus.textContent=response.ok?'CURRENT SONG SKIPPED':(data.error||'SKIP FAILED')};
   const playback=async(action)=>{const response=await fetch('/api/spotify/playback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action})});const data=await response.json().catch(()=>({}));songQueueStatus.className=`alert-receipt ${response.ok?'good':'bad'}`;songQueueStatus.textContent=response.ok?`SPOTIFY ${action.toUpperCase()} SENT`:(data.error||'PLAYBACK COMMAND FAILED')};
   alertEvents=new EventSource('/events');
@@ -212,5 +210,5 @@
   alertEvents.addEventListener('impounds',event=>{const data=JSON.parse(event.data);const count=Number(data.count||0);impoundStatus.className='alert-receipt good';impoundStatus.textContent=`CURRENT IMPOUNDS: ${count} // ECONOMY: $${(count*5000).toLocaleString('en-US')}`});
   alertEvents.addEventListener('interaction-status',event=>paintInteractions(JSON.parse(event.data)));
   alertEvents.addEventListener('settings',event=>paintSettings(JSON.parse(event.data)));
-  checkKick();checkSpotify();checkTts();setInterval(checkKick,5000);setInterval(checkSpotify,5000);setInterval(checkTts,5000);
+  checkTwitch();checkSpotify();checkTts();setInterval(checkTwitch,5000);setInterval(checkSpotify,5000);setInterval(checkTts,5000);
 </script></body></html>

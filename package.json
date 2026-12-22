@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "start": "node server.mjs",
+    "test": "node --test test",
     "setup:twitch": "node scripts/setup-twitch.mjs",
     "setup:spotify": "node scripts/setup-spotify.mjs"
   },

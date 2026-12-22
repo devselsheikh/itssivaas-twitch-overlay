@@ -14,7 +14,14 @@ const redirectUri = "http://localhost:8098/twitch/callback";
 const state = randomBytes(24).toString("hex");
 const verifier = randomBytes(48).toString("base64url");
 const challenge = createHash("sha256").update(verifier).digest("base64url");
-const scopes = ["chat:read", "chat:edit", "channel:read:redemptions", "bits:read", "channel:read:subscriptions"].join(" ");
+const scopes = [
+  "user:read:chat",
+  "user:write:chat",
+  "moderator:read:followers",
+  "channel:read:subscriptions",
+  "bits:read",
+  "channel:read:redemptions",
+].join(" ");
 const authorize = new URL("https://id.twitch.tv/oauth2/authorize");
 authorize.search = new URLSearchParams({ response_type: "code", client_id: clientId, redirect_uri: redirectUri, scope: scopes, state, code_challenge: challenge, code_challenge_method: "S256", force_verify: "true" });
 const server = http.createServer(async (req, res) => {

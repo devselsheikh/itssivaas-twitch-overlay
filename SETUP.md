@@ -20,11 +20,13 @@ The included visual identity is customized for **ITSSIVAAS**, known in PMA as **
 5. Choose **Chat Bot** (or the closest available category), create the app, and open **Manage**.
 6. Copy the Client ID and create/copy the Client Secret. Never send either value in chat or screenshots.
 7. Open a terminal in the overlay folder and run `npm run setup:twitch`.
-8. Enter channel `itssivaas`. For the simplest setup, use `itssivaas` as the bot username too. A separate bot account also works if it has permission to speak in the channel.
-9. Paste the Client ID and Client Secret when prompted, open the printed authorization URL, and approve it while signed into the chosen bot account.
+8. Enter channel `itssivaas` and use `itssivaas` as the bot username.
+9. Paste the Client ID and Client Secret when prompted, open the printed authorization URL, and approve every permission while signed into the **itssivaas broadcaster account**.
 10. A private `private/twitch-config.json` file is created automatically. Restart the overlay.
 
-The Twitch bridge receives live chat, commands, bits, subscriptions, gifted subscriptions, raids, and channel-point messages. Commands such as `!doorcheck`, `!alpha`, `!bravo`, `!songrequest`, `!queue`, and `!watch` use the existing overlay logic. Twitch followers require EventSub and are not part of this first local IRC package.
+The local Twitch EventSub WebSocket bridge receives live chat, followers, commands, bits, subscriptions, gifted subscriptions, raids, and channel-point redemptions. Commands such as `!doorcheck`, `!alpha`, `!bravo`, `!songrequest`, `!queue`, and `!watch` use the existing overlay logic.
+
+If Twitch was authorized with an older version of the package, run `npm run setup:twitch` again. The old IRC token does not include the current EventSub chat and follower permissions.
 
 Check the connection at `http://127.0.0.1:8099/api/twitch/status`.
 
@@ -52,6 +54,10 @@ The requested scopes are current-track reading, playback-state reading, and play
 Create Browser Sources at **1920 × 1080, 60 FPS**. Enable **Shutdown source when not visible** only for scene-specific screens; leave it disabled for gameplay so chat and timed elements stay connected.
 
 - Gameplay: `http://127.0.0.1:8099/gameplay.html`
+- Gameplay without webcam: `http://127.0.0.1:8099/gameplay.html?webcam=0`
+- Webcam only: `http://127.0.0.1:8099/webcam.html`
+- Twitch chat only: `http://127.0.0.1:8099/chat-widget.html`
+- Alerts only: `http://127.0.0.1:8099/alerts.html`
 - Starting Soon: `http://127.0.0.1:8099/starting-street.html`
 - Just Chatting: `http://127.0.0.1:8099/just-chatting.html`
 - BRB: `http://127.0.0.1:8099/brb.html`

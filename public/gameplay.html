@@ -40,7 +40,7 @@
     <span id="milestone-copy">DAVIS NIGHT SHIFT // VERIFIED</span>
   </aside>
   <div class="alert-card" data-type="follow" aria-hidden="true">
-    <div class="alert-cameo"><img id="alert-character" src="assets/street/arabwest-alert-character-v1.webp" alt=""><i></i></div>
+    <div class="alert-cameo"><img id="alert-character" src="assets/brand/itssivaas-avatar.png" alt=""><i></i></div>
     <div class="alert-icon" id="alert-icon">DPD</div>
     <div class="alert-copy"><small>DISPATCH // PRIORITY</small><h1 id="alert-title">NEW SUPPORTER</h1><p id="alert-copy">Welcome to the night shift.</p></div>
   </div>
@@ -110,6 +110,12 @@
     <audio id="reward-audio-jumpscare" preload="auto" src="assets/audio/reward-jumpscare-signal.mp3"></audio>
     <audio id="reward-audio-jumpscare2" preload="auto" src="assets/audio/reward-jumpscare-ambush.mp3"></audio>
   </div>
+  <script>
+    const sourceOptions = new URLSearchParams(location.search);
+    document.body.classList.toggle('mammoth-chat-off', sourceOptions.get('chat') === '0');
+    document.body.classList.toggle('mammoth-alerts-off', sourceOptions.get('alerts') === '0');
+    document.body.classList.toggle('mammoth-webcam-off', sourceOptions.get('webcam') === '0');
+  </script>
   <script src="vendor/zzfx-micro.min.js?v=1.4.0"></script>
   <script src="alert-soundscape.js?v=southside-radio-1"></script>
   <script src="obs-lifecycle.js?v=obs-recovery-1"></script>

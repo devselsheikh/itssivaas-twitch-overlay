@@ -414,12 +414,12 @@ if (document.body.classList.contains("gameplay-view") && $(".alert-card")) {
     const takeover = $(".dispatch-takeover");
     const character = $("#alert-character");
     const characterByType = {
-      follow: "assets/street/arabwest-alert-character-v1.webp",
-      sub: "assets/street/arabwest-alert-character-v1.webp",
-      gift: "assets/street/arabwest-alert-character-v1.webp",
-      support: "assets/street/arabwest-alert-character-v1.webp",
-      raid: "assets/street/arabwest-alert-character-v1.webp",
-      alert: "assets/street/arabwest-alert-character-v1.webp",
+      follow: "assets/brand/itssivaas-avatar.png",
+      sub: "assets/brand/itssivaas-avatar.png",
+      gift: "assets/brand/itssivaas-avatar.png",
+      support: "assets/brand/itssivaas-avatar.png",
+      raid: "assets/brand/itssivaas-avatar.png",
+      alert: "assets/brand/itssivaas-avatar.png",
     };
     if (character) character.src = characterByType[data.sound || type] || characterByType.alert;
     const icon = $("#alert-icon");

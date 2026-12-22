@@ -62,3 +62,58 @@ body{--sa-bone:var(--m-ink);--sa-gold:var(--m-cyan);--sa-red:var(--m-violet);--s
 .activity-chip,.first-chatter-card{border:1px solid rgba(101,159,212,.26)!important;border-radius:13px!important;background:rgba(8,13,30,.92)!important;clip-path:none!important;filter:none!important;box-shadow:0 14px 34px rgba(0,0,0,.26)!important}
 
 @media(prefers-reduced-motion:reduce){.facecam:before{animation:none!important}}
+
+/* Final Mammoth gameplay contract: camera, optional chat, and optional alerts only. */
+.gameplay-view .topline,
+.gameplay-view .bodycam-bar,
+.gameplay-view .patrol-heat,
+.gameplay-view .shift-score,
+.gameplay-view .activity-chip,
+.gameplay-view .first-chatter-card,
+.gameplay-view .chapter-card,
+.gameplay-view .dispatch-takeover,
+.gameplay-view .milestone-card,
+.gameplay-view .break-card,
+.gameplay-view .reward-fx,
+.gameplay-view .reward-aftermath,
+.gameplay-view .emoji-layer,
+.gameplay-view .community-card,
+.gameplay-view .now-playing,
+.gameplay-view .song-queue,
+.gameplay-view .ops-toast,
+.gameplay-view .watch-report,
+.gameplay-view .bodycam-hud,
+.gameplay-view .hud-layer,
+.gameplay-view .aw-ambient,
+.gameplay-view .hud-corners{display:none!important}
+.gameplay-view .facecam{left:30px!important;bottom:82px!important;width:540px!important;height:342px!important;border:0!important;box-shadow:none!important;overflow:visible!important}
+.gameplay-view .facecam:before{content:""!important;position:absolute!important;inset:-3px!important;width:auto!important;height:auto!important;border:0!important;border-radius:22px!important;padding:3px!important;background:linear-gradient(120deg,#36d8ff,#446cff,#9b5cff,#36d8ff)!important;background-size:280% 100%!important;animation:mFrame 14s linear infinite!important;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0)!important;mask-composite:exclude!important;pointer-events:none!important}
+.gameplay-view .facecam:after{content:"THE MAMMOTH"!important;display:block!important;position:absolute!important;left:18px!important;right:auto!important;top:-15px!important;bottom:auto!important;width:auto!important;height:auto!important;padding:5px 12px!important;border:1px solid rgba(54,216,255,.35)!important;border-radius:999px!important;background:#080d1e!important;color:var(--m-cyan)!important;font:800 10px/1 Arial,sans-serif!important;letter-spacing:.18em!important;box-shadow:0 8px 18px rgba(0,0,0,.3)!important;animation:none!important}
+.gameplay-view .game-chat{right:30px!important;bottom:30px!important;width:440px!important;background:transparent!important;border:0!important;box-shadow:none!important;overflow:visible!important}
+.gameplay-view .game-chat:before,.gameplay-view .game-chat footer{display:none!important}
+.gameplay-view .radio-stack{align-items:flex-end!important;gap:8px!important}
+.gameplay-view .radio-message{max-width:430px!important;padding:10px 14px!important;background:rgba(10,15,32,.92)!important;border:1px solid rgba(101,159,212,.25)!important;border-left:3px solid var(--m-violet)!important;box-shadow:0 10px 26px rgba(0,0,0,.24)!important}
+.gameplay-view.mammoth-chat-off .game-chat{display:none!important}
+.gameplay-view.mammoth-alerts-off .alert-card{display:none!important}
+.gameplay-view.mammoth-webcam-off .facecam{display:none!important}
+.gameplay-view .support-rotation{display:grid!important;position:absolute!important;left:0!important;right:0!important;top:100%!important;height:52px!important;grid-template-columns:132px 1fr 72px!important;border-radius:0 0 16px 16px!important;transform:translateY(8px)!important;transition:opacity 220ms var(--m-out),transform 220ms var(--m-out)!important}
+.gameplay-view .support-rotation.is-changing{opacity:0!important;transform:translateY(14px)!important}
+.gameplay-view .support-class{padding:8px 12px!important}.gameplay-view .support-copy{padding:7px 12px!important}.gameplay-view .support-copy strong{font-size:15px!important}.gameplay-view .support-rotation time{padding:8px 10px!important}
+@media(prefers-reduced-motion:reduce){.gameplay-view .support-rotation{transition:none!important}}
+.gameplay-view .alert-card{left:50%!important;right:auto!important;top:42%!important;bottom:auto!important;width:650px!important;min-height:142px!important;grid-template-columns:142px 1fr!important;border:1px solid rgba(101,159,212,.36)!important;border-left:4px solid var(--m-violet)!important;border-radius:20px!important;background:linear-gradient(135deg,rgba(10,15,34,.98),rgba(7,10,23,.96))!important;box-shadow:0 28px 80px rgba(0,0,0,.42),inset 0 1px rgba(255,255,255,.06)!important;clip-path:none!important;opacity:0!important;transform:translate(-50%,-42%) scale(.96)!important;transition:opacity 220ms var(--m-out),transform 320ms var(--m-out)!important;overflow:hidden!important}
+.gameplay-view .alert-card.show{opacity:1!important;transform:translate(-50%,-50%) scale(1)!important}
+.gameplay-view .alert-card:before{content:""!important;position:absolute!important;left:142px!important;right:0!important;top:0!important;height:3px!important;background:linear-gradient(90deg,var(--m-violet),var(--m-cyan),transparent)!important}
+.gameplay-view .alert-cameo{width:142px!important;height:142px!important;display:grid!important;place-items:center!important;background:radial-gradient(circle,rgba(155,92,255,.2),rgba(7,10,23,.96) 70%)!important}
+.gameplay-view .alert-cameo img{width:104px!important;height:104px!important;border-radius:18px!important;object-fit:cover!important;image-rendering:auto!important}
+.gameplay-view .alert-icon{display:none!important}.gameplay-view .alert-copy{padding:24px 28px!important;align-self:center!important}.gameplay-view .alert-copy small{color:var(--m-cyan)!important;font:800 10px/1 Arial!important;letter-spacing:.18em!important}.gameplay-view .alert-copy h1{margin:9px 0 5px!important;font:800 34px/.92 Shoulders,Arial!important;letter-spacing:.035em!important;color:var(--m-ink)!important}.gameplay-view .alert-copy p{font:600 15px/1.3 Arial!important;color:#c8d4e8!important}
+@media(prefers-reduced-motion:reduce){.gameplay-view .alert-card{transition:opacity 160ms ease!important;transform:translate(-50%,-50%)!important}}
+
+/* Dedicated transparent webcam browser source. */
+.mammoth-webcam-source{margin:0;width:600px;height:430px;overflow:hidden;background:transparent!important}
+.mammoth-webcam-source .facecam{position:absolute;left:30px;top:28px;width:540px;height:342px;border-radius:22px;background:transparent;box-sizing:border-box}
+.mammoth-webcam-source .facecam:before{content:"";position:absolute;inset:-3px;border-radius:24px;padding:3px;background:linear-gradient(120deg,#36d8ff,#446cff,#9b5cff,#36d8ff);background-size:280% 100%;animation:mFrame 14s linear infinite;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;pointer-events:none}
+.mammoth-webcam-source .facecam:after{content:"THE MAMMOTH";position:absolute;left:18px;top:-15px;padding:5px 12px;border:1px solid rgba(54,216,255,.35);border-radius:999px;background:#080d1e;color:var(--m-cyan);font:800 10px/1 Arial,sans-serif;letter-spacing:.18em;box-shadow:0 8px 18px rgba(0,0,0,.3)}
+.mammoth-webcam-source .support-rotation{position:absolute;left:0;right:0;top:100%;height:52px;display:grid;grid-template-columns:132px 1fr 72px;box-sizing:border-box;transform:translateY(8px);transition:opacity 220ms var(--m-out),transform 220ms var(--m-out)}
+.mammoth-webcam-source .support-rotation.is-changing{opacity:0;transform:translateY(14px)}
+.mammoth-webcam-source .support-class{padding:8px 12px}.mammoth-webcam-source .support-copy{padding:7px 12px}.mammoth-webcam-source .support-rotation time{padding:8px 10px}
+@media(prefers-reduced-motion:reduce){.mammoth-webcam-source .facecam:before{animation:none}.mammoth-webcam-source .support-rotation{transition:none}}
